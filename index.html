@@ -5449,6 +5449,33 @@
           platformUrl: "https://growth.104-207-80-198.sslip.io/yangsikdang/",
           accessCode: "065cc3a8f96636c52c9eff7f18d80feb0e6d23fb399efedc091f55d0f407c39d",
           memo: "현금 결제 완료. 월 정기구독 (자유 해지). 1일 5회 골든타임 자동발행 가동 중 (11건 완료, 29건 큐 대기)"
+        },
+        {
+          no: 3,
+          customerName: "대전 용인대 현대태권도",
+          industry: "SNS-Threads 콘텐츠 자동화",
+          representative: "최주영",
+          phone: "010-2751-1014",
+          address: "-",
+          instagram: "-",
+          threads: "-",
+          oauthStatus: "온보딩 진행 중",
+          monthlyFee: "190,000원",
+          feeNumber: 190000,
+          setupFee: 100000,
+          planType: "스탠다드 AI 솔루션",
+          isDiscounted: false,
+          commitmentMonths: 0,
+          startDate: "2026-11-29",
+          paymentCycle: "월 정기구독 (의무 약정 없음)",
+          paymentDay: "매월 29일",
+          alertDay: "매월 26일 (D-3 사전 알림)",
+          paymentMethod: "계좌이체 (현금영수증: 이혜림 / 010-5119-9815)",
+          paymentStatus: "입금완료 (11/29 확인 · 319,000원)",
+          updatedAt: "2026-11-30",
+          platformUrl: "",
+          accessCode: "",
+          memo: "11/29 계약 체결 및 당일 입금 완료 (319,000원 VAT포함). 현금영수증 발행 요청(이혜림 / 010-5119-9815)"
         }
       ];
 
@@ -5535,11 +5562,12 @@
           savedList = JSON.parse(localStorage.getItem(CRM_STORAGE_KEY) || '[]');
         } catch (e) { savedList = []; }
 
-        // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건(용인대 단독 테스트 건) 1회성 정리
+        // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건 1회성 정리
+        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh'];
         const cleanedSaved = savedList.filter(c => {
           if (!c || !c.customerName) return false;
           const name = c.customerName.trim();
-          return !isTestClientName(name) && name !== '용인대';
+          return !isTestClientName(name) && !testNames.includes(name);
         });
         if (cleanedSaved.length !== savedList.length) {
           try {
@@ -6077,11 +6105,13 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
 
           const officialNames = new Set(officialClients.map(c => c.customerName));
           const savedMap = new Map(savedList.map(c => [c.customerName, c]));
+          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh'];
           let addedOrUpdated = 0;
 
           data.contracts.forEach(item => {
             const name = (item.customerName || '').trim();
             if (!name || isTestClientName(name) || name === '용인대') return;
+            if (testKeywords.some(k => name === k || name.includes(k))) return;
 
             const feeNum = Number(item.subtotal) || 190000;
             const vatNum = Number(item.vat) || Math.round(feeNum * 0.1);
