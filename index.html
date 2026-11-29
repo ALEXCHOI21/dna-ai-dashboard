@@ -5559,6 +5559,10 @@
 
       // 데이터 로드 & 전자계약 자동 머지 (테스트 계약 건 제외 및 대장 관리)
       function getClientsList() {
+        if (!localStorage.getItem('dna_crm_cleaned_20261130_v2')) {
+          localStorage.removeItem(CRM_STORAGE_KEY);
+          localStorage.setItem('dna_crm_cleaned_20261130_v2', '1');
+        }
         let savedList = [];
         try {
           savedList = JSON.parse(localStorage.getItem(CRM_STORAGE_KEY) || '[]');
