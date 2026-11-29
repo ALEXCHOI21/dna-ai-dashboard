@@ -5563,11 +5563,11 @@
         } catch (e) { savedList = []; }
 
         // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건 1회성 정리
-        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh'];
+        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG'];
         const cleanedSaved = savedList.filter(c => {
           if (!c || !c.customerName) return false;
           const name = c.customerName.trim();
-          return !isTestClientName(name) && !testNames.includes(name);
+          return !isTestClientName(name) && !testNames.includes(name) && (!c.startDate || c.startDate >= '2026-11-29');
         });
         if (cleanedSaved.length !== savedList.length) {
           try {
@@ -6112,6 +6112,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
             const name = (item.customerName || '').trim();
             if (!name || isTestClientName(name) || name === '용인대') return;
             if (testKeywords.some(k => name === k || name.includes(k))) return;
+            if (item.startDate && item.startDate < '2026-11-29') return;
 
             const feeNum = Number(item.subtotal) || 190000;
             const vatNum = Number(item.vat) || Math.round(feeNum * 0.1);
@@ -7394,10 +7395,4 @@ DANI AI 비서 사전 학습 및 내일(D-1) 테스트 발행을 준비하겠습
           document.querySelectorAll('#vip-hub-list .vip-hub-card').forEach(card => {
             const hay = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
             card.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
-          });
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+   
