@@ -1759,19 +1759,15 @@
           <span><strong>아이디어 브레인스토밍 (SparkRoom)</strong><br><small>Tour-Tplace × ChoiGPT AI 기획룸</small></span>
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
-        <a class="service-link" href="https://growth.104-207-80-198.sslip.io/dier/" target="_blank" rel="noopener noreferrer">
-          <span><strong>DNA Growth 통합 포털</strong><br><small>SNS 자동화 SaaS · 디에르치과 단독관</small></span>
-          <span class="launch">정상 운영 (HTTPS 200) · 열기 ↗</span>
-        </a>
-        <a class="service-link" href="https://growth.104-207-80-198.sslip.io/yangsikdang/" target="_blank" rel="noopener noreferrer">
-          <span><strong>양식당 VIP 전용관</strong><br><small>40편 승인 · 실물사진 23장 · 자동 보충</small></span>
-          <span class="launch">정상 운영 (HTTPS 200) · 열기 ↗</span>
+        <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
+          <span><strong style="color:#b45309;">👑 고객사 VIP 전용관 허브 (3개사 운영 중)</strong><br><small style="color:#92400e;">디에르 · 양식당 · 용인대현대태권도 VIP 전용관 통합 관리</small></span>
+          <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
         <a class="service-link" href="https://geo.104-207-80-198.sslip.io/" target="_blank" rel="noopener noreferrer">
           <span><strong>상권·GEO 정밀 진단 플랫폼 (v4.0)</strong><br><small>무환각 실측 엔진 · 네이버 플레이스/블로그 · 4종 PASS</small></span>
           <span class="launch">정상 운영 (HTTPS 200) · 열기 ↗</span>
         </a>
-        <a class="service-link" href="http://104.207.80.198/" target="_blank" rel="noopener noreferrer">
+        <a class="service-link" href="http://104.207.80.198/" target="_blank" rel="noopener noreferrer" style="display:none;">
           <span><strong>DNA Mobility 실서버</strong><br><small>대전↔서울 40석 셔틀 MVP</small></span>
           <span class="launch">가동 중 (200) · 고도화 시나리오 대기 · 열기 ↗</span>
         </a>
@@ -7296,4 +7292,82 @@ DANI AI 비서 사전 학습 및 내일(D-1) 테스트 발행을 준비하겠습
 
 })();
 
-  </scrip
+  </script>
+
+  <!-- 👑 고객사 VIP 전용관 허브 모달 (별도 관리) -->
+  <div id="vip-hub-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#ffffff;border-radius:16px;max-width:760px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);overflow:hidden;">
+      <div style="padding:18px 22px;background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h3 style="margin:0;font-size:17px;font-weight:800;color:#fcd34d;">👑 고객사 VIP 전용관 통합 허브</h3>
+          <p style="margin:4px 0 0;font-size:12px;color:#cbd5e1;">고객사별 SNS 자동화 전용 포털을 한곳에서 검색하고 바로 접속합니다.</p>
+        </div>
+        <button type="button" id="btn-close-vip-hub" style="background:rgba(255,255,255,0.12);border:none;color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px;cursor:pointer;">✕</button>
+      </div>
+      <div style="padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#f8fafc;">
+        <input type="text" id="vip-hub-search" placeholder="🔍 고객사명 또는 업종 검색 (예: 디에르, 양식당, 태권도)..." style="width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;box-sizing:border-box;">
+      </div>
+      <div id="vip-hub-list" style="padding:18px 22px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">
+        <a class="vip-hub-card" data-name="디에르 VIP 전용관 치과의원 수면임플란트" href="https://growth.104-207-80-198.sslip.io/dier/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#0f172a;">디에르 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#64748b;">SNS 자동화 SaaS · 디에르치과 단독관</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
+        </a>
+        <a class="vip-hub-card" data-name="양식당 VIP 전용관 육류 고기요리 다이닝" href="https://growth.104-207-80-198.sslip.io/yangsikdang/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#0f172a;">양식당 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#64748b;">40편 승인 · 실물사진 23장 · 자동 보충</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
+        </a>
+        <a class="vip-hub-card" data-name="용인대현대태권도 VIP 전용관 대전 태권도" href="#vip-onboarding" onclick="alert('용인대현대태권도 VIP 전용관은 현재 온보딩 및 서버 셋팅 중입니다.'); return false;" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#92400e;">용인대현대태권도 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#b45309;font-weight:700;">신규 계약</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#78350f;">대전 용인대 현대태권도 · SNS-Threads 자동화</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#d97706;font-weight:700;">셋팅 준비 중 ⏳</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const modal = document.getElementById('vip-hub-modal');
+      const openBtn = document.getElementById('btn-open-vip-hub');
+      const closeBtn = document.getElementById('btn-close-vip-hub');
+      const searchInput = document.getElementById('vip-hub-search');
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          modal.style.display = 'flex';
+          if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); }
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('#vip-hub-list .vip-hub-card').forEach(card => {
+            const hay = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
+            card.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
