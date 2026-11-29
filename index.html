@@ -1984,6 +1984,7 @@
                 <th>업종 / 진료과목</th>
                 <th>대표자 / 담당자</th>
                 <th>병원/매장 연락처</th>
+                <th>이메일</th>
                 <th>사업장 공식 주소 / 웹사이트</th>
                 <th>인스타그램 (@)</th>
                 <th>쓰레드 (@)</th>
@@ -5456,6 +5457,7 @@
           industry: "SNS-Threads 콘텐츠 자동화",
           representative: "최주영",
           phone: "010-2751-1014",
+          email: "juyoungs58@naver.com",
           address: "-",
           instagram: "-",
           threads: "-",
@@ -5872,6 +5874,7 @@
             <td>${escapeHtml(c.industry || '-')}</td>
             <td>${escapeHtml(c.representative || '-')}</td>
             <td>${escapeHtml(c.phone || '-')}</td>
+            <td style="font-size:12px;color:#475569;">${escapeHtml(c.email || '-')}</td>
             <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.address || '')}">${escapeHtml(c.address || '-')}</td>
             <td>${c.instaAccount && c.instaAccount !== '-' ? `<a href="${c.instaUrl}" target="_blank">${escapeHtml(c.instaAccount)}</a>` : '-'}</td>
             <td>${c.threadsAccount && c.threadsAccount !== '-' ? `<a href="${c.threadsUrl}" target="_blank">${escapeHtml(c.threadsAccount)}</a>` : '-'}</td>
