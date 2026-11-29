@@ -6008,7 +6008,7 @@
         const g2Title = document.getElementById('guide-2-title');
         const d3Text = document.getElementById('d3-template-text');
         if (g2Title) {
-          g2Title.innerHTML = `<span>📱</span> 2. [${escapeHtml(client.customerName)}] 입금 독려 알림 템플릿 (D-3, ${escapeHtml(client.alertDay || '결제 3일 전')})`;
+          g2Title.innerHTML = `<span>📱</span> 1. [${escapeHtml(client.customerName)}] 입금 독려 알림 템플릿 (D-3, ${escapeHtml(client.alertDay || '결제 3일 전')})`;
         }
         if (d3Text) {
           const vatFee = Math.round(fee * 1.1);
