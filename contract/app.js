@@ -3,7 +3,7 @@
 // ==============================================================================
 
 // Google Apps Script 웹 앱 배포 URL (GoogleAppsScript_DriveUploader.js 배포 연동 완료)
-const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyakOUciRN4qCKWtNg5i31qt8ZIhw3JSTVdLTg-lItfXW6x7Z6mgWsKBB5UwPJ4I2CFKg/exec"; 
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx4egYxEbr7iWv_dskwzeC40T5XzrQLXfo2j65IEf-en_vong7B0DdTWvdUi_xMT9hZDg/exec"; 
 
 const form = document.querySelector('#contractForm');
 const panels = [...document.querySelectorAll('.panel')];

@@ -2949,7 +2949,7 @@
     <div id="gas-setting-box" style="display:none;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;padding:12px 16px;">
       <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;">Google Apps Script Web App 엔드포인트 URL</div>
       <div style="display:flex;gap:8px;">
-        <input type="text" id="ob-gas-url" class="ob-input" style="font-size:12px;" value="https://script.google.com/macros/s/AKfycbyakOUciRN4qCKWtNg5i31qt8ZIhw3JSTVdLTg-lItfXW6x7Z6mgWsKBB5UwPJ4I2CFKg/exec">
+        <input type="text" id="ob-gas-url" class="ob-input" style="font-size:12px;" value="https://script.google.com/macros/s/AKfycbx4egYxEbr7iWv_dskwzeC40T5XzrQLXfo2j65IEf-en_vong7B0DdTWvdUi_xMT9hZDg/exec">
         <button type="button" id="btn-save-gas-url" class="btn-ob-sec" style="flex-shrink:0;">저장</button>
       </div>
       <div style="font-size:11px;color:#64748B;margin-top:4px;">* 기본 배포된 Google Apps Script Web App URL입니다. 변경 시 브라우저에 저장됩니다.</div>
@@ -6060,7 +6060,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
       }
 
       // Google Apps Script (구글 시트) 클라우드 CRM 신규 계약 목록 자동 병합 엔진
-      const CRM_GAS_URL = 'https://script.google.com/macros/s/AKfycbyakOUciRN4qCKWtNg5i31qt8ZIhw3JSTVdLTg-lItfXW6x7Z6mgWsKBB5UwPJ4I2CFKg/exec';
+      const CRM_GAS_URL = 'https://script.google.com/macros/s/AKfycbx4egYxEbr7iWv_dskwzeC40T5XzrQLXfo2j65IEf-en_vong7B0DdTWvdUi_xMT9hZDg/exec';
       async function syncCloudCrmFromGas(silent = true) {
         try {
           const gasUrl = localStorage.getItem('dna_custom_gas_url') || CRM_GAS_URL;
@@ -6931,7 +6931,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
   const form = document.getElementById('onboardingMasterForm');
   if (!form) return;
 
-  const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyakOUciRN4qCKWtNg5i31qt8ZIhw3JSTVdLTg-lItfXW6x7Z6mgWsKBB5UwPJ4I2CFKg/exec";
+  const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx4egYxEbr7iWv_dskwzeC40T5XzrQLXfo2j65IEf-en_vong7B0DdTWvdUi_xMT9hZDg/exec";
   const gasInput = document.getElementById('ob-gas-url');
   const btnToggleGas = document.getElementById('btn-toggle-gas-setting');
   const gasSettingBox = document.getElementById('gas-setting-box');
