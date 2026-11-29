@@ -2117,7 +2117,7 @@
 
           <!-- 가이드 2: 입금 독려 알림 메시지 표준 템플릿 -->
           <div class="crm-guide-card" id="guide-card-2">
-            <h4 id="guide-2-title"><span>📱</span> 2. 고객 입금 독려 알림 템플릿 (D-3)</h4>
+            <h4 id="guide-2-title"><span>📱</span> 1. 고객 입금 독려 알림 템플릿 (D-3)</h4>
             <p id="guide-2-desc">선택된 사업장 담당자에게 발송할 맞춤 알림 문구입니다. 버튼을 누르면 클립보드에 복사됩니다.</p>
             <div class="template-box">
               <button type="button" class="btn-copy-template" id="btn-copy-d3-msg">문구 복사</button>
@@ -2146,7 +2146,7 @@
 
           <!-- 가이드 4: 토큰 만료 주기 & 관리자 접속 코드 -->
           <div class="crm-guide-card" id="guide-card-4">
-            <h4 id="guide-4-title"><span>⚙️</span> 4. 플랫폼 관리자 접속 코드 & 토큰 만료 주기</h4>
+            <h4 id="guide-4-title"><span>⚙️</span> 2. 플랫폼 관리자 접속 코드 & 토큰 만료 주기</h4>
             <div id="guide-4-client-link" style="margin-bottom:10px;">
               <!-- 선택된 사업장 전용 플랫폼 바로가기 (JS 동적 갱신) -->
             </div>
@@ -5475,7 +5475,7 @@
           paymentMethod: "계좌이체 (현금영수증: 이혜림 / 010-5119-9815)",
           paymentStatus: "입금완료 (11/29 확인 · 319,000원)",
           updatedAt: "2026-11-30",
-          platformUrl: "",
+          platformUrl: "https://growth.104-207-80-198.sslip.io/yongindae-hyundai/",
           accessCode: "",
           memo: "11/29 계약 체결 및 당일 입금 완료 (319,000원 VAT포함). 현금영수증 발행 요청(이혜림 / 010-5119-9815)"
         }
@@ -6057,7 +6057,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         const g4ClientLink = document.getElementById('guide-4-client-link');
 
         if (g4Title) {
-          g4Title.innerHTML = `<span>⚙️</span> 4. [${escapeHtml(client.customerName)}] 플랫폼 관리자 접속 코드 & 토큰 만료 주기`;
+          g4Title.innerHTML = `<span>⚙️</span> 2. [${escapeHtml(client.customerName)}] 플랫폼 관리자 접속 코드 & 토큰 만료 주기`;
         }
         if (g4CodeLabel) {
           g4CodeLabel.textContent = `[${client.customerName}] 전용 관리자 접속 코드 (외부 공유 엄금):`;
