@@ -2100,7 +2100,7 @@
 
         <div class="crm-guide-grid">
           <!-- 가이드 1: 서비스 공식 가격 정책 및 현장 유연 책정 수칙 -->
-          <div class="crm-guide-card" id="guide-card-1">
+          <div class="crm-guide-card" id="guide-card-1" style="display:none;">
             <h4 id="guide-1-title"><span>💰</span> 1. 서비스 공식 가격 정책 및 현장 유연 책정 수칙</h4>
             <div id="guide-1-client-box" style="margin-bottom:12px;padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;font-size:12.5px;line-height:1.5;">
               <!-- 선택된 사업장 실시간 요금 요약 (JS 동적 갱신) -->
@@ -2134,7 +2134,7 @@
           </div>
 
           <!-- 가이드 3: Meta 공식 OAuth 연동 & 2FA 원칙 -->
-          <div class="crm-guide-card" id="guide-card-3">
+          <div class="crm-guide-card" id="guide-card-3" style="display:none;">
             <h4 id="guide-3-title"><span>🔒</span> 3. Meta 공식 OAuth 2.0 연동 & 2FA 보안 원칙</h4>
             <div id="guide-3-client-box" style="margin-bottom:12px;padding:10px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:12.5px;line-height:1.5;">
               <!-- 선택된 사업장 공식 SNS 및 연동 상태 (JS 동적 갱신) -->
@@ -6063,10 +6063,82 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         });
       }
 
+      // Google Apps Script (구글 시트) 클라우드 CRM 신규 계약 목록 자동 병합 엔진
+      const CRM_GAS_URL = 'https://script.google.com/macros/s/AKfycbyakOUciRN4qCKWtNg5i31qt8ZIhw3JSTVdLTg-lItfXW6x7Z6mgWsKBB5UwPJ4I2CFKg/exec';
+      async function syncCloudCrmFromGas(silent = true) {
+        try {
+          const gasUrl = localStorage.getItem('dna_custom_gas_url') || CRM_GAS_URL;
+          const resp = await fetch(`${gasUrl}?action=crm_list`, {
+            method: 'GET',
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!resp.ok) return 0;
+          const data = await resp.json();
+          if (data.status !== 'success' || !Array.isArray(data.contracts)) return 0;
+
+          let savedList = [];
+          try { savedList = JSON.parse(localStorage.getItem(CRM_STORAGE_KEY) || '[]'); } catch (e) { savedList = []; }
+
+          const officialNames = new Set(officialClients.map(c => c.customerName));
+          const savedMap = new Map(savedList.map(c => [c.customerName, c]));
+          let addedOrUpdated = 0;
+
+          data.contracts.forEach(item => {
+            const name = (item.customerName || '').trim();
+            if (!name || isTestClientName(name) || name === '용인대') return;
+
+            const feeNum = Number(item.subtotal) || 190000;
+            const vatNum = Number(item.vat) || Math.round(feeNum * 0.1);
+            const totalNum = Number(item.total) || (feeNum + vatNum);
+            const dayNum = item.startDate ? parseInt(item.startDate.split('-')[2], 10) || 1 : 1;
+            const alertDayNum = Math.max(1, dayNum - 3);
+
+            if (!officialNames.has(name) && !savedMap.has(name)) {
+              const newRecord = {
+                no: officialClients.length + savedList.length + 1,
+                customerName: name,
+                industry: item.plan || 'SNS 자동화',
+                representative: item.representative || '-',
+                phone: item.phone || '-',
+                address: '-',
+                plan: item.plan || 'SNS-Threads 콘텐츠 자동화',
+                monthlyFee: feeNum.toLocaleString('ko-KR') + '원',
+                feeNumber: feeNum,
+                commitmentMonths: 0,
+                startDate: item.startDate || new Date().toISOString().slice(0, 10),
+                vat: vatNum.toLocaleString('ko-KR') + '원',
+                totalFee: totalNum.toLocaleString('ko-KR') + '원',
+                paymentCycle: '월 정기구독 (의무 약정 없음)',
+                paymentDay: `매월 ${dayNum}일`,
+                alertDay: `매월 ${alertDayNum}일 (D-3 알림)`,
+                paymentMethod: '계좌이체 (카카오뱅크 3333-38-9917516)',
+                paymentStatus: item.paymentStatus || '입금대기 (계약체결완료)',
+                updatedAt: item.startDate || new Date().toISOString().slice(0, 10),
+                platformUrl: item.contractUrl || '',
+                memo: item.memo || '구글 시트 클라우드 자동 동기화'
+              };
+              savedList.push(newRecord);
+              savedMap.set(name, newRecord);
+              addedOrUpdated++;
+            }
+          });
+
+          if (addedOrUpdated > 0) {
+            localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(savedList));
+            renderCrmTable();
+          }
+          return addedOrUpdated;
+        } catch (err) {
+          if (!silent) console.warn('Cloud CRM Sync Notice:', err);
+          return 0;
+        }
+      }
+
       // Supabase 클라우드 실시간 OAuth 및 발행 현황 동기화 엔진
       const CLOUD_GROWTH_API = 'https://bxtrfsjcxknmbopctvaw.supabase.co/functions/v1/growth-platform';
 
       async function syncRealtimeOAuthStatus(silent = false) {
+        await syncCloudCrmFromGas(silent);
         const clients = getClientsList();
         let updatedCount = 0;
 
@@ -7224,6 +7296,4 @@ DANI AI 비서 사전 학습 및 내일(D-1) 테스트 발행을 준비하겠습
 
 })();
 
-  </script>
-</body>
-</html>
+  </scrip
