@@ -1854,4 +1854,32 @@ function verifySecurityGate() {
   if (inputVal === GATE_PASSWORD) {
     if (securityErrorMsg) securityErrorMsg.textContent = '';
     unlockSecurityGate();
-    showToas
+    if (typeof showToast === 'function') showToast('보안 인증이 완료되었습니다.');
+  } else {
+    if (securityErrorMsg) securityErrorMsg.textContent = '비밀번호가 일치하지 않습니다. 다시 확인해 주세요.';
+    if (securityGateCard) {
+      securityGateCard.classList.remove('shake');
+      void securityGateCard.offsetWidth;
+      securityGateCard.classList.add('shake');
+    }
+    if (securityPasswordInput) {
+      securityPasswordInput.value = '';
+      securityPasswordInput.focus();
+    }
+  }
+}
+
+if (btnVerifyPassword) {
+  btnVerifyPassword.addEventListener('click', verifySecurityGate);
+}
+if (securityPasswordInput) {
+  securityPasswordInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      verifySecurityGate();
+    }
+  });
+}
+if (sessionStorage.getItem('dna_contract_auth') === '1121') {
+  unlockSecurityGate();
+}
