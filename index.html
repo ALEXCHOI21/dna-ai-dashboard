@@ -3210,6 +3210,43 @@
     <!-- ONBOARDING INTERACTIVE FORM -->
     <form id="onboardingMasterForm">
 
+      <!-- 🌟 CRM 계약 고객사 정보 자동 불러오기 상단 메뉴 바 -->
+      <div class="ob-module-card" style="border: 2px solid #2563EB; background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%); box-shadow: 0 4px 14px rgba(37,99,235,0.08); margin-bottom: 20px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; border-radius:10px; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 2px 6px rgba(37,99,235,0.3); flex-shrink:0;">
+              📂
+            </div>
+            <div>
+              <div style="font-size:15px; font-weight:800; color:#1E3A8A; display:flex; align-items:center; gap:8px;">
+                <span>CRM 계약 고객사 정보 불러오기</span>
+                <span style="font-size:11px; background:#DBEAFE; color:#1D4ED8; padding:2px 8px; border-radius:999px; font-weight:700;">CRM 실시간 연동</span>
+              </div>
+              <small style="color:#64748B;">우리 CRM 대장에 등록된 계약 고객사를 선택하시면 상호명, 대표자, 연락처, 주소 등이 자동으로 즉시 입력됩니다.</small>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="crm-load-badge" style="display:none; font-size:11.5px; font-weight:700; color:#059669; background:#ECFDF5; padding:4px 12px; border-radius:999px; border:1px solid #A7F3D0;">
+              ✓ CRM 데이터 연동 완료
+            </span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div style="flex:1; min-width:280px;">
+            <select id="select-crm-customer" class="ob-input" style="font-size:13.5px; font-weight:700; color:#0F172A; border:1.5px solid #93C5FD; background:#FFFFFF; cursor:pointer; height:42px;">
+              <option value="">-- [선택] CRM 계약 고객사를 선택하세요 --</option>
+            </select>
+          </div>
+          <button type="button" id="btn-apply-crm-customer" class="btn-ob-primary" style="background:#2563EB; border-color:#1D4ED8; padding:10px 18px; font-size:13px; font-weight:800; display:flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(37,99,235,0.25);">
+            <span>⚡ 고객사 정보 즉시 채우기</span>
+          </button>
+          <button type="button" id="btn-refresh-crm-list" class="btn-ob-sec" style="padding:10px 14px; font-size:12px; height:42px;" title="CRM 대장 최신 목록 동기화">
+            🔄 목록 갱신
+          </button>
+        </div>
+      </div>
+
       <!-- BASIC PROFILE: 기본 매장 식별 정보 -->
       <div class="ob-module-card" style="border-left: 4px solid #F37021;">
         <div class="ob-module-head">
@@ -5838,6 +5875,8 @@
         list.forEach((item, idx) => { item.no = idx + 1; });
         return list;
       }
+      // 전사 대시보드 온보딩 스튜디오 연동을 위해 CRM 고객사 목록 전역 노출
+      window.getDnaCrmClients = getClientsList;
 
       // ------------------------------------------------------------------------
       // 보안 잠금 게이트웨이 (비밀번호를 입력해야 CRM에 입장 가능!)
@@ -7373,6 +7412,165 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
     marketingPainpoint: "치과 공포증이나 과잉 진료 걱정 때문에 방문을 망설이는 잠재 환자분들이 많은데, 20년 무사고와 최소삭제 원칙을 감성적으로 전달해 신뢰를 쌓고 상담 문의를 유치하고 싶습니다.",
     personaType: "Type B (프리미엄 럭셔리 컨시어지)"
   };
+
+  // Demo Data 03: Taekwondo (체육/교육업 실전 데이터)
+  const demoTaekwondo = {
+    storeName: "대전 용인대 현대태권도",
+    ownerName: "최주영 관장",
+    phone: "010-2751-1014",
+    address: "대전 동구 대전로542번길 121, 3층",
+    tel: "010-2751-1014 (입관 문의: 13:00~21:00)",
+    originStory: "체력 단련을 넘어 예의와 바른 인성을 최우선으로 가르칩니다. 용인대학교 석사 출신 지도진이 아이들 한 명 한 명의 눈높이에 맞춰 따뜻하고 올바르게 지도하고 있습니다.",
+    keywords: "1. 대전 태권도장 추천\n2. 대전 동구 유아체육 태권도\n3. 대전 용인대 현대태권도",
+    sig1: "유아·초등부 프리미엄 인성체육 프로그램 (월 190,000원) - 성장판 자극 점핑 운동, 학교체육 및 실전 호신술 연계 지도",
+    sig2: "중고등부 및 성인 단증 취득 & 체력 단련반 (상담 후 안내) - 품새·겨루기 심화 및 체력 증진 코스",
+    usp: "용인대학교 태권도학과 석사 출신 관장의 1:1 세심한 책임 지도와 안심 도어투도어 안전 셔틀 차량 운행",
+    target: "5세~초등부 학부모님, 체력과 자신감이 필요한 성장기 어린이, 품증 취득 희망생",
+    mood: "밝고 활기차며 예의와 배려가 넘치는 안전한 프리미엄 태권도 수련관",
+    parking: "수련관 전용 주차장 및 안심 셔틀차량 승하차존 완비",
+    businessHours: "평일 13:00 ~ 21:00 / 토요일 특별 심사 및 야외 체험학습 (일요일 휴관)",
+    breakTime: "수련부별 50분 수업 후 10분 환기 및 안심 케어",
+    placeUrl: "https://map.naver.com/p/search/대전용인대현대태권도",
+    reservationPolicy: "카카오톡 채널 및 유선 전화 1:1 방문 체험수업 예약제",
+    kakaoUrl: "https://growth.104-207-80-198.sslip.io/yongindae-hyundai/",
+    channels: "공식 밴드 운영, 카카오톡 알림톡, 인스타그램",
+    marketingPainpoint: "신학기 및 방학 시즌 신규 원생 모집 시 학부모님들께 우리 도장만의 차별화된 인성교육과 안전 시스템을 감성적으로 널리 알리고 싶습니다.",
+    personaType: "Type C (트렌디 매장 매니저)"
+  };
+
+  // ----------------------------------------------------------------------------
+  // CRM 계약 고객사 목록 불러오기 & 온보딩 자동 입력 엔진
+  // ----------------------------------------------------------------------------
+  function getCrmClients() {
+    if (typeof window.getDnaCrmClients === 'function') {
+      try {
+        const list = window.getDnaCrmClients();
+        if (Array.isArray(list) && list.length > 0) return list;
+      } catch (e) {
+        console.warn('CRM Client Fetch Note:', e);
+      }
+    }
+    try {
+      const raw = localStorage.getItem('dna_crm_clients');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+
+    return [
+      { no: 1, customerName: "디에르치과", representative: "이정성 대표원장", phone: "042-487-7599", address: "대전 서구 둔산로 20, 대일빌딩 6층", industry: "치과의원 (수면임플란트/라미네이트)", platformUrl: "https://growth.104-207-80-198.sslip.io/dier/" },
+      { no: 2, customerName: "양식당", representative: "김양식 대표", phone: "042-486-8883", address: "대전 서구 둔산중로64번길 26 2층 202호 (위너펠리스)", industry: "육류, 고기요리 (양갈비 화로구이 다이닝)", platformUrl: "https://growth.104-207-80-198.sslip.io/yangsikdang/" },
+      { no: 3, customerName: "대전 용인대 현대태권도", representative: "최주영", phone: "010-2751-1014", address: "대전 동구 대전로542번길 121 3층", industry: "태권도장 (체력단련 · 인성교육)", platformUrl: "https://growth.104-207-80-198.sslip.io/yongindae-hyundai/" }
+    ];
+  }
+
+  function refreshCrmDropdown() {
+    const select = document.getElementById('select-crm-customer');
+    if (!select) return;
+    const currentVal = select.value;
+    const clients = getCrmClients();
+
+    select.innerHTML = '<option value="">-- [선택] CRM 계약 고객사를 선택하세요 --</option>';
+    clients.forEach((c, idx) => {
+      const opt = document.createElement('option');
+      opt.value = c.customerName;
+      opt.textContent = `${idx + 1}. ${c.customerName} (대표: ${c.representative || '-'} · ${c.industry || '일반'})`;
+      if (c.customerName === currentVal) opt.selected = true;
+      select.appendChild(opt);
+    });
+  }
+
+  function applySelectedCrmClient(customerName) {
+    if (!customerName) {
+      alert('불러올 CRM 계약 고객사를 먼저 선택해 주세요.');
+      document.getElementById('select-crm-customer')?.focus();
+      return;
+    }
+    const clients = getCrmClients();
+    const c = clients.find(item => item.customerName === customerName || item.customerName.includes(customerName) || customerName.includes(item.customerName));
+
+    if (!c) {
+      alert(`[${customerName}] 고객사 정보를 CRM에서 찾을 수 없습니다.`);
+      return;
+    }
+
+    // 1. 실전 프리셋 보유 매장 분기 (외식/클리닉/체육 등)
+    if (customerName.includes('양식당')) {
+      populateForm(demoYangsikdang);
+    } else if (customerName.includes('디에르')) {
+      populateForm(demoDier);
+    } else if (customerName.includes('태권도') || customerName.includes('용인대')) {
+      populateForm(demoTaekwondo);
+    } else {
+      // 2. CRM 신규 계약사 자동 매핑
+      const autoData = {
+        storeName: c.customerName,
+        ownerName: c.representative || '',
+        phone: c.phone || '',
+        address: c.address || '',
+        tel: c.phone || '',
+        originStory: c.industry ? `[${c.industry}] 전문 브랜드로서 고객 한 분 한 분께 정직과 신뢰를 바탕으로 최상의 가치를 제공하고 있습니다.` : '',
+        keywords: `1. ${c.customerName}\n2. ${c.industry || '지역 추천 매장'}\n3. 신규 상담 예약`,
+        sig1: `${c.planType || '스탠다드 AI 솔루션'} (${c.monthlyFee || '월 190,000원'}) - 대표 서비스`,
+        sig2: '정기 맞춤형 케어 및 전문 상담',
+        usp: '고객 중심의 책임 있는 1:1 서비스와 신뢰할 수 있는 전문성',
+        target: '지역 핵심 고객층 및 신규 상담/예약 희망 고객',
+        mood: '신뢰할 수 있고 쾌적한 전용 공간',
+        parking: '매장 주차 지원 안내 (방문 전 유선 문의 권장)',
+        businessHours: '정규 운영 시간',
+        breakTime: '브레이크타임 없음',
+        placeUrl: c.platformUrl || '',
+        reservationPolicy: '사전 전화 예약 및 온라인 1:1 상담 접수',
+        kakaoUrl: c.instaUrl || c.instaAccount || c.threadsUrl || '',
+        channels: c.platformUrl ? `전용 포털 운영 중 (${c.platformUrl})` : '',
+        marketingPainpoint: '온라인 검색 노출 극대화 및 24시간 실시간 고객 문의 누수 방지',
+        personaType: 'Type A (베테랑 총괄 실장)'
+      };
+      populateForm(autoData);
+    }
+
+    // 3. 연동 완료 배지 표시
+    const badge = document.getElementById('crm-load-badge');
+    if (badge) {
+      badge.style.display = 'inline-flex';
+      badge.textContent = `✓ CRM [${c.customerName}] 정보 연동 완료 ✨`;
+    }
+
+    // 4. 입력 필드 시각적 포커스 및 하이라이트 효과
+    const storeInput = document.getElementById('ob-store-name');
+    if (storeInput) {
+      storeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      storeInput.style.transition = 'all 0.3s ease';
+      storeInput.style.boxShadow = '0 0 0 3px rgba(37,99,235,0.4)';
+      setTimeout(() => { storeInput.style.boxShadow = ''; }, 1500);
+    }
+  }
+
+  // CRM Dropdown & Button Listeners
+  const selectCrm = document.getElementById('select-crm-customer');
+  if (selectCrm) {
+    selectCrm.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val) applySelectedCrmClient(val);
+    });
+  }
+
+  document.getElementById('btn-apply-crm-customer')?.addEventListener('click', () => {
+    const val = selectCrm?.value;
+    applySelectedCrmClient(val);
+  });
+
+  document.getElementById('btn-refresh-crm-list')?.addEventListener('click', () => {
+    refreshCrmDropdown();
+    alert('CRM 최신 계약 고객사 목록이 갱신되었습니다! 🔄');
+  });
+
+  // 초기 로드 시 및 온보딩 탭 클릭 시 목록 자동 동기화
+  setTimeout(refreshCrmDropdown, 50);
+  document.querySelector('button[data-tab="onboarding"]')?.addEventListener('click', () => {
+    setTimeout(refreshCrmDropdown, 100);
+  });
 
   // Button Listeners: Demo Loaders
   document.getElementById('btn-load-demo-yangsikdang')?.addEventListener('click', () => {
