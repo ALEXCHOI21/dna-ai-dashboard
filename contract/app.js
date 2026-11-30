@@ -202,16 +202,19 @@ function calculatePricing() {
   const threadsPriceInput = document.querySelector('#inputThreadsPrice');
   const threadsSetupInput = document.querySelector('#inputThreadsSetup');
   const consultingPriceInput = document.querySelector('#inputConsultingPrice');
+  const daniPriceInput = document.querySelector('#inputDaniPrice');
 
   const threadsPrice = threadsPriceInput ? (parseInt(threadsPriceInput.value, 10) || 0) : 190000;
   const threadsSetup = threadsSetupInput ? (parseInt(threadsSetupInput.value, 10) || 0) : 100000;
   const consultingPrice = consultingPriceInput ? (parseInt(consultingPriceInput.value, 10) || 0) : 490000;
+  const daniPrice = daniPriceInput ? (parseInt(daniPriceInput.value, 10) || 0) : 99000;
 
   // 카드 내 텍스트 실시간 갱신
   const threadsFirstMonthEl = document.querySelector('#threadsFirstMonthText');
   const threadsMonthlyVatEl = document.querySelector('#threadsMonthlyVatText');
   const threadsSixMonthTotalEl = document.querySelector('#threadsSixMonthTotalText');
   const consultingTotalEl = document.querySelector('#consultingTotalText');
+  const daniMonthlyVatEl = document.querySelector('#daniMonthlyVatText');
 
   if (threadsFirstMonthEl) {
     const firstTotal = Math.round((threadsPrice + threadsSetup) * 1.1);
@@ -229,12 +232,19 @@ function calculatePricing() {
     const conTotal = Math.round(consultingPrice * 1.1);
     consultingTotalEl.textContent = money(conTotal);
   }
+  if (daniMonthlyVatEl) {
+    const daniVat = Math.round(daniPrice * 1.1);
+    daniMonthlyVatEl.textContent = money(daniVat);
+  }
 
   checked.forEach(p => {
     if (p.value === 'threads') {
       recurringSubtotal += threadsPrice;
       oneTimeSubtotal += threadsSetup;
       subtotal += (threadsPrice + threadsSetup);
+    } else if (p.value === 'dani') {
+      recurringSubtotal += daniPrice;
+      subtotal += daniPrice;
     } else {
       oneTimeSubtotal += consultingPrice;
       subtotal += consultingPrice;
@@ -244,7 +254,7 @@ function calculatePricing() {
   const vat = Math.round(subtotal * 0.1);
   const total = subtotal + vat;
 
-  return { subtotal, vat, total, recurringSubtotal, oneTimeSubtotal, checked, threadsPrice, threadsSetup, consultingPrice };
+  return { subtotal, vat, total, recurringSubtotal, oneTimeSubtotal, checked, threadsPrice, threadsSetup, consultingPrice, daniPrice };
 }
 
 function updateLivePricing() {
@@ -263,7 +273,7 @@ form.querySelectorAll('input[name="products"]').forEach(input => {
 });
 
 // 동적 금액 입력창 input 이벤트 연결
-['#inputThreadsPrice', '#inputThreadsSetup', '#inputConsultingPrice'].forEach(sel => {
+['#inputThreadsPrice', '#inputThreadsSetup', '#inputConsultingPrice', '#inputDaniPrice'].forEach(sel => {
   const el = document.querySelector(sel);
   if (el) {
     el.addEventListener('input', updateLivePricing);
@@ -810,6 +820,7 @@ function buildGasCompatible3PHtml({
   threadsPrice,
   threadsSetup,
   consultingPrice,
+  daniPrice,
   now
 }) {
   const korTotal = numberToKorean(total);
@@ -853,12 +864,25 @@ function buildGasCompatible3PHtml({
         `;
         totalQty += 1;
       }
+    } else if (p.value === 'dani') {
+      itemsRows += `
+        <tr>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[선택 플랜] 24/7 SNS 전담 AI 비서 DANI</strong> (월 정기구독료)</td>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${(daniPrice || 99000).toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${(daniPrice || 99000).toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round((daniPrice || 99000) * 0.1).toLocaleString()}</td>
+        </tr>
+      `;
+      totalQty += 1;
     } else {
       itemsRows += `
         <tr>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
-          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>AI 상권분석 및 마케팅 컨설팅</strong> (SEO/GBP/GEO 정밀 처방전)</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[정밀 셋팅] 플레이스 & GEO 패키지</strong> (네이버·구글·AI 추천 턴키)</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
           <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${consultingPrice.toLocaleString()}</td>
           <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${consultingPrice.toLocaleString()}</td>
@@ -1349,7 +1373,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     const email = (fd.get('email') || '').trim();
     const bizNumber = (fd.get('businessNumber') || '').trim() || '개인 고객 (해당없음)';
     const address = (fd.get('businessAddress') || '').trim() || '-';
-    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice } = calculatePricing();
+    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, daniPrice } = calculatePricing();
     const products = checked.map(c => c.dataset.label).join(' + ');
     const hash = document.querySelector('#cryptoHash')?.textContent || '';
     const now = new Date();
@@ -1375,20 +1399,20 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
 
     const hasThreads = checked.some(p => p.value === 'threads');
     const hasConsulting = checked.some(p => p.value === 'consulting');
-    let commitmentDesc = '';
-    if (hasThreads && hasConsulting) {
-      commitmentDesc = `<strong>스탠다드 콘텐츠 자동화: 월 정기구독 (의무 약정 없음 / 자유 해지)</strong> (월 ${money(threadsPrice)}) / <strong>AI 상권분석: 1회성 단건 (약정 없음)</strong>`;
-    } else if (hasThreads) {
-      commitmentDesc = `<strong>월 정기구독 (의무 약정 없음)</strong> (의무 계약기간 없음 / 언제든 자유 해지 가능 / 월 ${money(threadsPrice)})`;
-    } else {
-      commitmentDesc = `<strong>1회성 단건 컨설팅 (약정 없음)</strong>`;
-    }
+    const hasDani = checked.some(p => p.value === 'dani');
+    let commitmentParts = [];
+    if (hasThreads) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독 (의무 약정 없음 / 자유 해지)</strong> (월 ${money(threadsPrice)})`);
+    if (hasDani) commitmentParts.push(`<strong>24/7 전담 비서 DANI: 월 정기구독 (의무 약정 없음)</strong> (월 ${money(daniPrice)})`);
+    if (hasConsulting) commitmentParts.push(`<strong>플레이스 & GEO 패키지: 1회성 단건 (약정 없음)</strong>`);
+    const commitmentDesc = commitmentParts.join(' / ');
 
     const productNames = checked.map(p => {
       if (p.value === 'threads') {
-        return `<strong>${p.dataset.label}</strong> (월 ${money(threadsPrice)} + 설정비 ${money(threadsSetup)})`;
+        return `<strong>${p.dataset.label}</strong> (월 ${money(threadsPrice)} + 셋팅비 ${money(threadsSetup)})`;
+      } else if (p.value === 'dani') {
+        return `<strong>${p.dataset.label}</strong> (월 ${money(daniPrice)})`;
       }
-      return `<strong>${p.dataset.label}</strong> (${money(p.dataset.price)})`;
+      return `<strong>${p.dataset.label}</strong> (${money(consultingPrice)})`;
     }).join('<br>');
 
     const fileName = `${contractFileTitle()}.pdf`;
@@ -1415,6 +1439,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       threadsPrice,
       threadsSetup,
       consultingPrice,
+      daniPrice,
       now
     });
 
@@ -1829,39 +1854,4 @@ function verifySecurityGate() {
   if (inputVal === GATE_PASSWORD) {
     if (securityErrorMsg) securityErrorMsg.textContent = '';
     unlockSecurityGate();
-    showToast('보안 인증 완료! DNA AI 전자계약 시스템에 입장하셨습니다. 🔒');
-  } else {
-    if (securityErrorMsg) {
-      securityErrorMsg.textContent = '비밀번호가 올바르지 않습니다. 관리자에게 문의하세요.';
-    }
-    if (securityGateCard) {
-      securityGateCard.classList.remove('shake');
-      void securityGateCard.offsetWidth;
-      securityGateCard.classList.add('shake');
-    }
-    securityPasswordInput.value = '';
-    securityPasswordInput.focus();
-  }
-}
-
-// 초기 인증 상태 확인 (동일 브라우저 세션 내 자동 유지)
-if (sessionStorage.getItem('dna_contract_auth') === GATE_PASSWORD) {
-  unlockSecurityGate();
-} else {
-  if (securityPasswordInput) {
-    setTimeout(() => securityPasswordInput.focus(), 300);
-  }
-}
-
-if (btnVerifyPassword) {
-  btnVerifyPassword.addEventListener('click', verifySecurityGate);
-}
-
-if (securityPasswordInput) {
-  securityPasswordInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      verifySecurityGate();
-    }
-  });
-}
+    showToas

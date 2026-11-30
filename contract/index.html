@@ -127,13 +127,13 @@
           </div>
 
           <div class="product-grid">
-            <!-- 상품 1: Threads 자동화 (월 정기구독 - 의무 약정 없음) -->
+            <!-- 상품 1: [주력 플랜] SNS 자동 홍보 (월 정기구독 - 의무 약정 없음) -->
             <label class="product-card" id="cardThreads">
-              <input type="checkbox" name="products" value="threads" data-label="SNS-Threads 콘텐츠 자동화" checked>
+              <input type="checkbox" name="products" value="threads" data-label="[주력 플랜] SNS 자동 홍보 (스레드·인스타)" checked>
               <div class="card-check"><span class="check-icon">✓</span></div>
-              <div class="badge-commitment" style="background:#059669;color:#fff;">★ 의무 약정 없는 월 정기구독 (자유 해지)</div>
+              <div class="badge-commitment" style="background:#059669;color:#fff;">★ 주력 플랜 · 의무 약정 없음 (자유 해지)</div>
               <div class="card-badge sub">월 정기구독 (의무 약정 없음)</div>
-              <h2 class="card-title">SNS-Threads 콘텐츠 자동화</h2>
+              <h2 class="card-title">[주력 플랜] SNS 자동 홍보</h2>
 
               <!-- 현장 유연 이용 금액 설정 (영업팀 직접 수정) -->
               <div class="custom-price-control" onclick="event.stopPropagation();">
@@ -149,7 +149,7 @@
                   </div>
                 </div>
                 <div class="price-input-row" style="margin-bottom:0;">
-                  <label for="inputThreadsSetup">초기 셋팅비:</label>
+                  <label for="inputThreadsSetup">최초 셋팅비:</label>
                   <div class="price-input-wrapper">
                     <input type="number" id="inputThreadsSetup" name="customSetupThreads" value="100000" step="10000" class="input-inline-price">
                     <span class="price-unit-tag">원</span>
@@ -165,47 +165,87 @@
                 </div>
               </div>
               <ul class="card-features">
-                <li><strong>약정 조건:</strong> 부담 없는 <strong>의무 약정 기간 없음</strong> (월 단위 자동 갱신, 언제든 자유 해지)</li>
-                <li>1일 5회 골든타임 알고리즘 피드 맞춤 발행</li>
-                <li>브랜드 페르소나 및 헤리티지 심층 학습 카피라이팅</li>
-                <li>발행 전 고객 사전 승인 및 예약 발행 시스템</li>
-                <li>월간 성과 분석 및 유입 지표 리포트 제공</li>
+                <li><strong>약정 조건:</strong> 부담 없는 <strong>의무 약정 기간 없음</strong> (월 단위 자율 갱신)</li>
+                <li>스레드·인스타 1일 3~5회 골든타임 정시 자동 발행</li>
+                <li>사진 기반 감성 여행/맛집/병원 스토리텔링 원고 생성</li>
+                <li>본문 내 플레이스 링크 및 카카오톡 예약 채널 직결</li>
+                <li>Meta 공식 Graph API 기반 안전한 정규 파이프라인</li>
               </ul>
             </label>
 
-            <!-- 상품 2: 마케팅 분석 및 컨설팅 (1회성 단건 - 약정 없음) -->
+            <!-- 상품 2: [정밀 셋팅] 플레이스 & GEO 패키지 (1회성 단건) -->
             <label class="product-card" id="cardConsulting">
-              <input type="checkbox" name="products" value="consulting" data-label="AI 상권분석 및 마케팅 컨설팅">
+              <input type="checkbox" name="products" value="consulting" data-label="[정밀 셋팅] 플레이스 & GEO 패키지">
               <div class="card-check"><span class="check-icon">✓</span></div>
-              <div class="card-badge one" style="background:#475569;">1회성 단건 (약정 없음)</div>
-              <h2 class="card-title">AI 상권분석 및 마케팅 컨설팅</h2>
+              <div class="card-badge one" style="background:#475569;">1회성 정밀 셋팅 (약정 없음)</div>
+              <h2 class="card-title">[정밀 셋팅] 플레이스 &amp; GEO 패키지</h2>
 
               <!-- 현장 유연 컨설팅 견적 설정 (영업팀 직접 수정) -->
               <div class="custom-price-control" onclick="event.stopPropagation();">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-                  <span style="font-size:12px;font-weight:800;color:var(--hermes-orange, #F37021);">✏️ 맞춤 컨설팅 견적 설정</span>
+                  <span style="font-size:12px;font-weight:800;color:var(--hermes-orange, #F37021);">✏️ 맞춤 패키지 견적 설정</span>
                   <span style="font-size:11px;color:#8C867E;background:#FAF9F6;padding:2px 8px;border-radius:4px;border:1px solid #E8E2D8;">현장 직접 입력 가능</span>
                 </div>
                 <div class="price-input-row" style="margin-bottom:6px;">
-                  <label for="inputConsultingPrice">컨설팅 공급가액:</label>
+                  <label for="inputConsultingPrice">패키지 공급가액:</label>
                   <div class="price-input-wrapper">
                     <input type="number" id="inputConsultingPrice" name="customPriceConsulting" value="490000" step="10000" class="input-inline-price">
                     <span class="price-unit-tag">원</span>
                   </div>
                 </div>
-                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ 1회성 심층 진단 리포트 (약정 기간 없음 / 셋팅 요청 시 별도)</div>
+                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ 1회 턴키 구축 (약정 기간 없음 / 지도 &amp; AI 검색망)</div>
               </div>
 
               <div class="card-calc-badge">
                 납부 총액: <strong id="consultingTotalText">539,000원</strong> (VAT 10% 포함)
-                <small>※ 진단 보고서 납품 및 대면/온라인 브리핑 포함 (1회 완결)</small>
+                <small>※ 상권 분석 보고서 및 대면/온라인 브리핑 포함 (1회 완결)</small>
               </div>
               <ul class="card-features">
-                <li><strong>약정 여부:</strong> <strong>약정 없음</strong> (단건 1회 완결 컨설팅)</li>
-                <li>네이버 스마트플레이스 SEO 및 카테고리 실측 진단</li>
-                <li>구글 비즈니스 프로필(GBP) 로컬 트래픽 최적화 가이드</li>
-                <li>차세대 생성형 AI(ChatGPT·Gemini) GEO 추천 팩트 분석</li>
-                <li>상권 반경 3km 내 핵심 경쟁사 포지셔닝 처방전</li>
+                <li><strong>약정 여부:</strong> <strong>약정 없음</strong> (단건 1회 완결 턴키 구축)</li>
+                <li>네이버 스마트플레이스 정밀 SEO 키워드 셋팅</li>
+                <li>구글 비즈니스 프로필(GBP) 외국인/국내 검색 최적화</li>
+                <li>생성형 AI(ChatGPT·Gemini) 로컬 추천 구조 셋팅</li>
+                <li>상권 분석 및 고전환 니치 키워드 보고서 제공</li>
+              </ul>
+            </label>
+
+            <!-- 상품 3: [선택 플랜] 24/7 SNS 전담 AI 비서 DANI (월 정기구독) -->
+            <label class="product-card" id="cardDani">
+              <input type="checkbox" name="products" value="dani" data-label="[선택 플랜] 24/7 SNS 전담 AI 비서 DANI">
+              <div class="card-check"><span class="check-icon">✓</span></div>
+              <div class="badge-commitment" style="background:#B48327;color:#fff;">🤖 선택 플랜 · 스레드 실시간 소통 특화</div>
+              <div class="card-badge sub">월 정기구독 (단독/추가 선택)</div>
+              <h2 class="card-title">[선택 플랜] 24/7 SNS 전담 비서 DANI</h2>
+
+              <!-- 현장 유연 이용 금액 설정 -->
+              <div class="custom-price-control" onclick="event.stopPropagation();">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:12px;font-weight:800;color:var(--hermes-orange, #F37021);">✏️ 맞춤 이용 금액 설정</span>
+                  <span style="font-size:11px;color:#8C867E;background:#FAF9F6;padding:2px 8px;border-radius:4px;border:1px solid #E8E2D8;">현장 직접 입력 가능</span>
+                </div>
+                <div class="price-input-row" style="margin-bottom:6px;">
+                  <label for="inputDaniPrice">월 정기 이용료:</label>
+                  <div class="price-input-wrapper">
+                    <input type="number" id="inputDaniPrice" name="customPriceDani" value="99000" step="1000" class="input-inline-price">
+                    <span class="price-unit-tag">원</span>
+                  </div>
+                </div>
+                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ 단독 또는 주력 플랜과 함께 선택 가능 (의무 약정 없음)</div>
+              </div>
+
+              <div class="card-calc-badge">
+                월 납부액: <strong id="daniMonthlyVatText">108,900원</strong> (VAT 10% 포함)
+                <small>※ 365일 24시간 실시간 댓글·문의 1:1 자동 응대</small>
+                <div style="margin-top:6px;font-size:11.5px;color:#B48327;font-weight:700;border-top:1px dashed #FDE68A;padding-top:4px;">
+                  ✨ 야간·주말 예약 문의 누수 0% 방어 및 네이버 직결
+                </div>
+              </div>
+              <ul class="card-features">
+                <li><strong>약정 조건:</strong> <strong>의무 약정 없음</strong> (단독 또는 병행 구독 가능)</li>
+                <li>365일 24시간 실시간 고객 댓글 1:1 자동 응대 (스레드)</li>
+                <li>봇 티 0%의 맞춤형 페르소나 및 질문 티키타카 소통</li>
+                <li>야간·주말 예약 문의 누수 방어 및 네이버/카톡 직결</li>
+                <li>*인스타그램 댓글/DM은 계정 환경에 맞춰 순차 연동</li>
               </ul>
             </label>
           </div>
