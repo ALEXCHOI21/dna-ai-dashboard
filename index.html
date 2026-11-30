@@ -5454,11 +5454,11 @@
         {
           no: 3,
           customerName: "대전 용인대 현대태권도",
-          industry: "SNS-Threads 콘텐츠 자동화",
+          industry: "태권도장 (체력단련 · 인성교육)",
           representative: "최주영",
           phone: "010-2751-1014",
           email: "juyoungs58@naver.com",
-          address: "-",
+          address: "대전 동구 대전로542번길 121 3층",
           instagram: "-",
           threads: "-",
           oauthStatus: "온보딩 진행 중",
@@ -6131,10 +6131,11 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
               const newRecord = {
                 no: officialClients.length + savedList.length + 1,
                 customerName: name,
-                industry: item.plan || 'SNS 자동화',
+                industry: item.industry || item.category || '-',
                 representative: item.representative || '-',
                 phone: item.phone || '-',
-                address: '-',
+                email: item.email || '-',
+                address: item.address || '-',
                 plan: item.plan || 'SNS-Threads 콘텐츠 자동화',
                 monthlyFee: feeNum.toLocaleString('ko-KR') + '원',
                 feeNumber: feeNum,
@@ -7402,4 +7403,10 @@ DANI AI 비서 사전 학습 및 내일(D-1) 테스트 발행을 준비하겠습
           document.querySelectorAll('#vip-hub-list .vip-hub-card').forEach(card => {
             const hay = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
             card.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
-   
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
