@@ -3998,7 +3998,11 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         }
         if (g4ClientLink) {
           if (client.platformUrl) {
-            const targetUrl = client.accessCode ? `${client.platformUrl}?code=${client.accessCode}` : client.platformUrl;
+            let resolvedUrl = client.platformUrl;
+            if ((client.customerName || '').includes('알프스투어') || resolvedUrl.includes('/contract/')) {
+              resolvedUrl = 'https://growth.104-207-80-198.sslip.io/alps/';
+            }
+            const targetUrl = client.accessCode ? `${resolvedUrl}?code=${client.accessCode}` : resolvedUrl;
             g4ClientLink.innerHTML = `
               <div style="padding:8px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
                 <span style="font-size:12px;color:#1e40af;">🌐 [${escapeHtml(client.customerName)}] 전용 자동화 플랫폼</span>
