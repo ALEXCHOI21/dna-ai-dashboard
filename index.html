@@ -1682,6 +1682,177 @@
       justify-content: center;
     }
   }
+
+  /* Lee Kun-hee Innovation Motto Board */
+  .motto-board {
+    background: linear-gradient(135deg, #1C1917 0%, #292524 60%, #1E1B18 100%);
+    border: 1.5px solid rgba(243, 112, 33, 0.45);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    color: #ffffff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .motto-board::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(243, 112, 33, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .motto-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .motto-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(243, 112, 33, 0.18);
+    border: 1px solid rgba(243, 112, 33, 0.5);
+    color: #FFB380;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .motto-source {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .motto-main-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: center;
+  }
+  .motto-headline-wrap {
+    margin-bottom: 18px;
+  }
+  .motto-sub-lead {
+    font-size: 13px;
+    color: #E8E2D8;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .motto-headline {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .motto-headline span {
+    color: #F37021;
+    text-shadow: 0 0 20px rgba(243, 112, 33, 0.4);
+  }
+  .motto-comment {
+    margin: 0;
+    font-size: 13px;
+    color: #A8A29E;
+    line-height: 1.5;
+  }
+  .motto-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .motto-rule-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 3.5px solid #F37021;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: all 0.2s ease;
+  }
+  .motto-rule-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(243, 112, 33, 0.6);
+    transform: translateY(-2px);
+  }
+  .motto-rule-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #F37021;
+    margin-bottom: 2px;
+    display: block;
+  }
+  .motto-rule-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #F5F5F4;
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+  .motto-rule-desc {
+    font-size: 11.5px;
+    color: #A8A29E;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .motto-img-box {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1.5px solid rgba(243, 112, 33, 0.35);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .motto-img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    display: block;
+  }
+  .motto-img-caption {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #D6D3D1;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .motto-footer-bar {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #E8E2D8;
+  }
+  @media (max-width: 900px) {
+    .motto-main-layout {
+      grid-template-columns: 1fr;
+    }
+    .motto-rules-grid {
+      grid-template-columns: 1fr;
+    }
+    .motto-img {
+      max-height: 220px;
+    }
+  }
 </style>
 
   </style>
@@ -1743,6 +1914,81 @@
   </nav>
 
   <main class="container">
+
+    <!-- 故 이건희 삼성 선대회장 혁신 모토 & 경영 철학 배너 (첫화면 접속시) -->
+    <section class="dash-section" aria-label="이건희 회장 경영 철학 및 혁신 모토">
+      <div class="motto-board">
+        <div class="motto-header">
+          <div class="motto-tag">
+            <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#F37021;"></span>
+            LEADERSHIP MOTTO · DNA AI 핵심 행동 철학
+          </div>
+          <div class="motto-source">
+            故 이건희 삼성 선대회장 (1942~2020)
+          </div>
+        </div>
+
+        <div class="motto-main-layout">
+          <div>
+            <div class="motto-headline-wrap">
+              <div class="motto-sub-lead">
+                <span>🔥 1993 독일 프랑크푸르트 신경영 선언</span>
+              </div>
+              <h2 class="motto-headline">
+                "마누라와 자식 빼고 <span>다 바꿔라</span>"
+              </h2>
+              <p class="motto-comment">
+                극단적인 변화와 자기혁신 없이는 미래도, 생존도 없습니다. 지금 바꾸지 않으면 영원히 2류로 남습니다.
+              </p>
+            </div>
+
+            <!-- 살면서 절대로 반복하면 안 되는 4가지 원칙 -->
+            <div style="font-size:13px;font-weight:800;color:#FFB380;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+              <span>⚠️</span> 살면서 절대로 반복하면 안 되는 4가지 원칙
+            </div>
+            <div class="motto-rules-grid">
+              <div class="motto-rule-card">
+                <span class="motto-rule-num">RULE 01</span>
+                <div class="motto-rule-title">1. 실패하고도 그 원인을 알아보지 않는 것</div>
+                <p class="motto-rule-desc">실패는 뼈아픈 자산이어야 합니다. 철저한 실측과 회고만이 다음 도약의 발판이 됩니다.</p>
+              </div>
+              <div class="motto-rule-card">
+                <span class="motto-rule-num">RULE 02</span>
+                <div class="motto-rule-title">2. 성공했다고 자만하는 것</div>
+                <p class="motto-rule-desc">작은 성과에 안주하는 순간 쇠퇴는 시작됩니다. 초심과 위기의식을 끝까지 유지합니다.</p>
+              </div>
+              <div class="motto-rule-card">
+                <span class="motto-rule-num">RULE 03</span>
+                <div class="motto-rule-title">3. 부족한 점이 있는데도 남의 도움을 받지 않는 것</div>
+                <p class="motto-rule-desc">혼자 모든 걸 해결할 수 없습니다. 최고의 기술과 외부 지혜를 적극 빌려 혁신을 가속합니다.</p>
+              </div>
+              <div class="motto-rule-card">
+                <span class="motto-rule-num">RULE 04</span>
+                <div class="motto-rule-title">4. 세상이 변하는데도 하던 방식만 고집하는 것</div>
+                <p class="motto-rule-desc">AI와 데이터가 주도하는 대격변기, 과거의 관행에 얽매이지 않고 과감하게 판을 바꿉니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="motto-img-box">
+            <img src="lee-kun-hee-photo.jpg" alt="이건희 회장 1993 프랑크푸르트 선언" class="motto-img">
+            <div class="motto-img-caption">
+              1993년 6월 독일 프랑크푸르트 선언 현장<br>
+              <span style="font-size:10px;color:#A8A29E;">"바꾸려면 철저히, 나부터 먼저 바꿔야 한다"</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="motto-footer-bar">
+          <div>
+            <strong style="color:#FFB380;">DNA AI 행동 결의:</strong> 고객사의 본업 집중과 압도적 성장을 위해, 우리는 낡은 마케팅 관행을 혁파하고 24시간 실천합니다.
+          </div>
+          <div style="font-size:11px;color:#A8A29E;">
+            TOUR-TPLACE × DNA AI SUITE
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- QUICK LAUNCHPAD: 6 CORE SERVICES & TOOLS -->
     <section class="dash-section" aria-label="주요 서비스 바로가기">
