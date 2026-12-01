@@ -3806,6 +3806,10 @@
             ? '여행사 (골프투어 · 맞춤여행)'
             : (c.industry || '-');
 
+          const isTkd = (c.customerName || '').includes('용인대') || (c.customerName || '').includes('태권도');
+          const instaAcc = isTkd ? '@dj.hd.tkd1' : (c.instaAccount || '-');
+          const instaLink = isTkd ? 'https://www.instagram.com/dj.hd.tkd1/' : c.instaUrl;
+
           tr.innerHTML = `
             <td><strong>${c.no}</strong></td>
             <td><strong>${escapeHtml(c.customerName)}</strong></td>
@@ -3814,7 +3818,7 @@
             <td>${escapeHtml(c.phone || '-')}</td>
             <td style="font-size:12px;color:#475569;">${escapeHtml(c.email || '-')}</td>
             <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.address || '')}">${escapeHtml(c.address || '-')}</td>
-            <td>${c.instaAccount && c.instaAccount !== '-' ? `<a href="${c.instaUrl}" target="_blank">${escapeHtml(c.instaAccount)}</a>` : '-'}</td>
+            <td>${instaAcc && instaAcc !== '-' ? `<a href="${instaLink}" target="_blank">${escapeHtml(instaAcc)}</a>` : '-'}</td>
             <td>${c.threadsAccount && c.threadsAccount !== '-' ? `<a href="${c.threadsUrl}" target="_blank">${escapeHtml(c.threadsAccount)}</a>` : '-'}</td>
             <td><span class="status-tag ${oauthClass}">${escapeHtml(c.oauthStatus || '연동대기')}</span></td>
             <td>
@@ -4008,6 +4012,8 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
             let resolvedUrl = client.platformUrl;
             if ((client.customerName || '').includes('알프스투어') || resolvedUrl.includes('/contract/')) {
               resolvedUrl = 'https://growth.104-207-80-198.sslip.io/alps/';
+            } else if ((client.customerName || '').includes('용인대') || (client.customerName || '').includes('태권도')) {
+              resolvedUrl = 'https://growth.104-207-80-198.sslip.io/tkd/';
             }
             const targetUrl = client.accessCode ? `${resolvedUrl}?code=${client.accessCode}` : resolvedUrl;
             g4ClientLink.innerHTML = `
