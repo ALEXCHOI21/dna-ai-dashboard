@@ -3799,10 +3799,14 @@
             fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 190000;
           }
 
+          const displayIndustry = ((c.customerName || '').includes('알프스투어') && (!c.industry || c.industry.includes('플랜') || c.industry.includes('자동 홍보')))
+            ? '여행사 (골프투어 · 맞춤여행)'
+            : (c.industry || '-');
+
           tr.innerHTML = `
             <td><strong>${c.no}</strong></td>
             <td><strong>${escapeHtml(c.customerName)}</strong></td>
-            <td>${escapeHtml(c.industry || '-')}</td>
+            <td>${escapeHtml(displayIndustry)}</td>
             <td>${escapeHtml(c.representative || '-')}</td>
             <td>${escapeHtml(c.phone || '-')}</td>
             <td style="font-size:12px;color:#475569;">${escapeHtml(c.email || '-')}</td>
