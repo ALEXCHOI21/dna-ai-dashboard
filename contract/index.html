@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>DNA AI 서비스 전자계약</title>
-  <link rel="stylesheet" href="styles.css?v=20261127_hermes_v1">
+  <link rel="stylesheet" href="styles.css?v=20261201_products_v1">
   <script src="dani-asset.js?v=20261121_smartpass"></script>
 </head>
 <body>
@@ -129,11 +129,11 @@
           <div class="product-grid">
             <!-- 상품 1: [주력 플랜] SNS 자동 홍보 (월 정기구독 - 의무 약정 없음) -->
             <label class="product-card" id="cardThreads">
-              <input type="checkbox" name="products" value="threads" data-label="[주력 플랜] SNS 자동 홍보 (스레드·인스타)" checked>
+              <input type="checkbox" name="products" value="threads" data-label="[핵심 01] 스레드 + 인스타 SNS 자동 홍보" checked>
               <div class="card-check"><span class="check-icon">✓</span></div>
               <div class="badge-commitment" style="background:#059669;color:#fff;">★ 주력 플랜 · 의무 약정 없음 (자유 해지)</div>
               <div class="card-badge sub">월 정기구독 (의무 약정 없음)</div>
-              <h2 class="card-title">[주력 플랜] SNS 자동 홍보</h2>
+              <h2 class="card-title">[핵심 01] 스레드 + 인스타 SNS 자동 홍보</h2>
 
               <!-- 현장 유연 이용 금액 설정 (영업팀 직접 수정) -->
               <div class="custom-price-control" onclick="event.stopPropagation();">
@@ -175,10 +175,10 @@
 
             <!-- 상품 2: [정밀 셋팅] 플레이스 & GEO 패키지 (1회성 단건) -->
             <label class="product-card" id="cardConsulting">
-              <input type="checkbox" name="products" value="consulting" data-label="[정밀 셋팅] 플레이스 & GEO 패키지">
+              <input type="checkbox" name="products" value="consulting" data-label="[핵심 02] 네이버 지도(플레이스) & 구글(GBP) · GEO 정밀 셋팅">
               <div class="card-check"><span class="check-icon">✓</span></div>
               <div class="card-badge one" style="background:#475569;">1회성 정밀 셋팅 (약정 없음)</div>
-              <h2 class="card-title">[정밀 셋팅] 플레이스 &amp; GEO 패키지</h2>
+              <h2 class="card-title">[핵심 02] 네이버 지도(플레이스) &amp; 구글(GBP) · GEO 정밀 셋팅</h2>
 
               <!-- 현장 유연 컨설팅 견적 설정 (영업팀 직접 수정) -->
               <div class="custom-price-control" onclick="event.stopPropagation();">
@@ -209,13 +209,13 @@
               </ul>
             </label>
 
-            <!-- 상품 3: [선택 플랜] 24/7 SNS 전담 AI 비서 DANI (월 정기구독) -->
-            <label class="product-card" id="cardDani">
-              <input type="checkbox" name="products" value="dani" data-label="[선택 플랜] 24/7 SNS 전담 AI 비서 DANI">
+            <!-- 상품 3: [옵션 SaaS 01] 맞춤형 전자계약서 SaaS 프로그램 구축 -->
+            <label class="product-card" id="cardContractSaas">
+              <input type="checkbox" name="products" value="contract_saas" data-label="[옵션 SaaS 01] 맞춤형 전자계약서 SaaS 프로그램 구축">
               <div class="card-check"><span class="check-icon">✓</span></div>
-              <div class="badge-commitment" style="background:#B48327;color:#fff;">🤖 선택 플랜 · 스레드 실시간 소통 특화</div>
-              <div class="card-badge sub">월 정기구독 (단독/추가 선택)</div>
-              <h2 class="card-title">[선택 플랜] 24/7 SNS 전담 비서 DANI</h2>
+              <div class="badge-commitment" style="background:#B48327;color:#fff;">옵션 SaaS 01 · 필요 기능만 선택</div>
+              <div class="card-badge sub">월 정기구독 추가 옵션</div>
+              <h2 class="card-title">맞춤형 전자계약서 SaaS 프로그램 구축</h2>
 
               <!-- 현장 유연 이용 금액 설정 -->
               <div class="custom-price-control" onclick="event.stopPropagation();">
@@ -224,28 +224,59 @@
                   <span style="font-size:11px;color:#8C867E;background:#FAF9F6;padding:2px 8px;border-radius:4px;border:1px solid #E8E2D8;">현장 직접 입력 가능</span>
                 </div>
                 <div class="price-input-row" style="margin-bottom:6px;">
-                  <label for="inputDaniPrice">월 정기 이용료:</label>
+                  <label for="inputContractSaasPrice">월 정기 이용료:</label>
                   <div class="price-input-wrapper">
-                    <input type="number" id="inputDaniPrice" name="customPriceDani" value="99000" step="1000" class="input-inline-price">
+                    <input type="number" id="inputContractSaasPrice" name="customPriceContractSaas" value="100000" step="10000" class="input-inline-price">
                     <span class="price-unit-tag">원</span>
                   </div>
                 </div>
-                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ 단독 또는 주력 플랜과 함께 선택 가능 (의무 약정 없음)</div>
+                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ 고정식 전용 비대면 전자계약 시스템 구축·운영</div>
               </div>
 
               <div class="card-calc-badge">
-                월 납부액: <strong id="daniMonthlyVatText">108,900원</strong> (VAT 10% 포함)
-                <small>※ 365일 24시간 실시간 댓글·문의 1:1 자동 응대</small>
-                <div style="margin-top:6px;font-size:11.5px;color:#B48327;font-weight:700;border-top:1px dashed #FDE68A;padding-top:4px;">
-                  ✨ 야간·주말 예약 문의 누수 0% 방어 및 네이버 직결
-                </div>
+                월 납부액: <strong id="contractSaasMonthlyVatText">110,000원</strong> (VAT 10% 포함)
+                <small>※ 계약 체결·PDF·이메일·Google Drive 보관 자동화</small>
               </div>
               <ul class="card-features">
-                <li><strong>약정 조건:</strong> <strong>의무 약정 없음</strong> (단독 또는 병행 구독 가능)</li>
-                <li>365일 24시간 실시간 고객 댓글 1:1 자동 응대 (스레드)</li>
-                <li>봇 티 0%의 맞춤형 페르소나 및 질문 티키타카 소통</li>
-                <li>야간·주말 예약 문의 누수 방어 및 네이버/카톡 직결</li>
-                <li>*인스타그램 댓글/DM은 계정 환경에 맞춰 순차 연동</li>
+                <li>고객사 전용 비대면 모바일 전자계약 시스템 구축</li>
+                <li>약관·전자서명·자동 PDF 생성 원스톱 처리</li>
+                <li>계약 체결 즉시 이메일 자동 발송</li>
+                <li>Google Drive 및 관리 대장 자동 보관</li>
+              </ul>
+            </label>
+
+            <!-- 상품 4: [옵션 SaaS 02] AI GEO 노출 최적화 홈페이지 구축 -->
+            <label class="product-card" id="cardGeoSite">
+              <input type="checkbox" name="products" value="geo_site" data-label="[옵션 SaaS 02] AI GEO 노출 최적화 홈페이지 구축">
+              <div class="card-check"><span class="check-icon">✓</span></div>
+              <div class="badge-commitment" style="background:#B48327;color:#fff;">옵션 SaaS 02 · 필요 기능만 선택</div>
+              <div class="card-badge sub">월 정기구독 추가 옵션</div>
+              <h2 class="card-title">AI GEO 노출 최적화 홈페이지 구축</h2>
+
+              <div class="custom-price-control" onclick="event.stopPropagation();">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                  <span style="font-size:12px;font-weight:800;color:var(--hermes-orange, #F37021);">✏️ 맞춤 이용 금액 설정</span>
+                  <span style="font-size:11px;color:#8C867E;background:#FAF9F6;padding:2px 8px;border-radius:4px;border:1px solid #E8E2D8;">현장 직접 입력 가능</span>
+                </div>
+                <div class="price-input-row" style="margin-bottom:6px;">
+                  <label for="inputGeoSitePrice">월 정기 이용료:</label>
+                  <div class="price-input-wrapper">
+                    <input type="number" id="inputGeoSitePrice" name="customPriceGeoSite" value="100000" step="10000" class="input-inline-price">
+                    <span class="price-unit-tag">원</span>
+                  </div>
+                </div>
+                <div class="price-notice-text" style="font-size:11px;color:#8C867E;">※ AI 검색엔진 노출 구조와 예약 전환 동선 유지관리</div>
+              </div>
+
+              <div class="card-calc-badge">
+                월 납부액: <strong id="geoSiteMonthlyVatText">110,000원</strong> (VAT 10% 포함)
+                <small>※ 공식 브랜드 홈페이지 구축 및 월간 콘텐츠·노출 유지관리</small>
+              </div>
+              <ul class="card-features">
+                <li>ChatGPT·Gemini·Perplexity 등 AI 검색엔진 최적화(GEO)</li>
+                <li>공식 브랜드 홈페이지와 구조화 데이터(JSON-LD) 구축</li>
+                <li>모바일 예약 랜딩 및 상담 전환 동선 연동</li>
+                <li>월간 콘텐츠·노출 유지관리</li>
               </ul>
             </label>
           </div>
@@ -357,7 +388,7 @@
               <div class="term-body">
                 <p>1. 모든 서비스 비용은 부가가치세(VAT 10%)가 별도로 산정되며, 최종 입금 금액에 합산 청구됩니다.</p>
                 <p>2. <strong>[의무 약정 없음]</strong> 본 서비스는 고객사의 운영 자율성과 편의를 위하여 <strong>의무 계약기간(의무 약정)이 적용되지 않으며</strong>, 월 단위 정기구독 방식으로 운영됩니다. 고객은 언제든 위약금 없이 서비스를 연장 또는 해지할 수 있습니다. (AI 상권분석 컨설팅 또한 1회성 단건 완결 상품입니다.)</p>
-                <p>3. Threads 자동화 월 구독은 계약 체결 시 '초기 설정비 + 1회차 구독료'를 선납하며, 2회차부터 매월 정기 결제일에 계좌 입금 또는 결제로 갱신 청구됩니다.</p>
+                <p>3. 월 구독 상품은 계약 체결 시 1회차 구독료를 선납하며, Threads·인스타 SNS 자동 홍보 상품은 최초 셋팅비가 함께 청구됩니다. 2회차부터 선택한 월 구독 상품의 정기 이용료가 매월 갱신 청구됩니다.</p>
                 <p>4. 입금 확인 즉시 국세청 홈택스 전자세금계산서 또는 현금영수증이 자동 발행됩니다.</p>
                 <p>5. <strong>[48시간 이내 미입금 시 자동 실효 특약]</strong> 본 계약 체결 후 <strong>48시간 이내</strong>에 최종 청구 금액(공급가액 + VAT)이 공식 지정 계좌로 전액 입금되지 않을 경우, 본 계약은 별도의 최고나 해지 통보 절차 없이 <strong>즉시 자동 실효(해제)</strong>되며 모든 법적 효력을 상실합니다. 미입금 기간 동안 공급자의 서비스 셋팅 및 운영 의무는 소급하여 전면 면책됩니다.</p>
               </div>
@@ -1036,6 +1067,6 @@
 
   </div> <!-- /#mainAppWrapper -->
 
-  <script src="app.js?v=20261127_email_v5"></script>
+  <script src="app.js?v=20261201_products_v1"></script>
 </body>
 </html>

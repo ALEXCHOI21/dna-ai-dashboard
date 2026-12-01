@@ -202,19 +202,22 @@ function calculatePricing() {
   const threadsPriceInput = document.querySelector('#inputThreadsPrice');
   const threadsSetupInput = document.querySelector('#inputThreadsSetup');
   const consultingPriceInput = document.querySelector('#inputConsultingPrice');
-  const daniPriceInput = document.querySelector('#inputDaniPrice');
+  const contractSaasPriceInput = document.querySelector('#inputContractSaasPrice');
+  const geoSitePriceInput = document.querySelector('#inputGeoSitePrice');
 
   const threadsPrice = threadsPriceInput ? (parseInt(threadsPriceInput.value, 10) || 0) : 190000;
   const threadsSetup = threadsSetupInput ? (parseInt(threadsSetupInput.value, 10) || 0) : 100000;
   const consultingPrice = consultingPriceInput ? (parseInt(consultingPriceInput.value, 10) || 0) : 490000;
-  const daniPrice = daniPriceInput ? (parseInt(daniPriceInput.value, 10) || 0) : 99000;
+  const contractSaasPrice = contractSaasPriceInput ? (parseInt(contractSaasPriceInput.value, 10) || 0) : 100000;
+  const geoSitePrice = geoSitePriceInput ? (parseInt(geoSitePriceInput.value, 10) || 0) : 100000;
 
   // 카드 내 텍스트 실시간 갱신
   const threadsFirstMonthEl = document.querySelector('#threadsFirstMonthText');
   const threadsMonthlyVatEl = document.querySelector('#threadsMonthlyVatText');
   const threadsSixMonthTotalEl = document.querySelector('#threadsSixMonthTotalText');
   const consultingTotalEl = document.querySelector('#consultingTotalText');
-  const daniMonthlyVatEl = document.querySelector('#daniMonthlyVatText');
+  const contractSaasMonthlyVatEl = document.querySelector('#contractSaasMonthlyVatText');
+  const geoSiteMonthlyVatEl = document.querySelector('#geoSiteMonthlyVatText');
 
   if (threadsFirstMonthEl) {
     const firstTotal = Math.round((threadsPrice + threadsSetup) * 1.1);
@@ -232,20 +235,21 @@ function calculatePricing() {
     const conTotal = Math.round(consultingPrice * 1.1);
     consultingTotalEl.textContent = money(conTotal);
   }
-  if (daniMonthlyVatEl) {
-    const daniVat = Math.round(daniPrice * 1.1);
-    daniMonthlyVatEl.textContent = money(daniVat);
-  }
+  if (contractSaasMonthlyVatEl) contractSaasMonthlyVatEl.textContent = money(Math.round(contractSaasPrice * 1.1));
+  if (geoSiteMonthlyVatEl) geoSiteMonthlyVatEl.textContent = money(Math.round(geoSitePrice * 1.1));
 
   checked.forEach(p => {
     if (p.value === 'threads') {
       recurringSubtotal += threadsPrice;
       oneTimeSubtotal += threadsSetup;
       subtotal += (threadsPrice + threadsSetup);
-    } else if (p.value === 'dani') {
-      recurringSubtotal += daniPrice;
-      subtotal += daniPrice;
-    } else {
+    } else if (p.value === 'contract_saas') {
+      recurringSubtotal += contractSaasPrice;
+      subtotal += contractSaasPrice;
+    } else if (p.value === 'geo_site') {
+      recurringSubtotal += geoSitePrice;
+      subtotal += geoSitePrice;
+    } else if (p.value === 'consulting') {
       oneTimeSubtotal += consultingPrice;
       subtotal += consultingPrice;
     }
@@ -254,7 +258,7 @@ function calculatePricing() {
   const vat = Math.round(subtotal * 0.1);
   const total = subtotal + vat;
 
-  return { subtotal, vat, total, recurringSubtotal, oneTimeSubtotal, checked, threadsPrice, threadsSetup, consultingPrice, daniPrice };
+  return { subtotal, vat, total, recurringSubtotal, oneTimeSubtotal, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice };
 }
 
 function updateLivePricing() {
@@ -273,7 +277,7 @@ form.querySelectorAll('input[name="products"]').forEach(input => {
 });
 
 // 동적 금액 입력창 input 이벤트 연결
-['#inputThreadsPrice', '#inputThreadsSetup', '#inputConsultingPrice', '#inputDaniPrice'].forEach(sel => {
+['#inputThreadsPrice', '#inputThreadsSetup', '#inputConsultingPrice', '#inputContractSaasPrice', '#inputGeoSitePrice'].forEach(sel => {
   const el = document.querySelector(sel);
   if (el) {
     el.addEventListener('input', updateLivePricing);
@@ -538,6 +542,7 @@ function buildTermsDoc(fd, signedAt, sigDataUrl, hash, now) {
 
 // 거래명세표 동적 렌더링 함수
 function buildStatement(fd, subtotal, vat, total, checked, now) {
+  const pricing = calculatePricing();
   const customerName = fd.get('customerName') || '-';
   const representative = fd.get('representative') || '-';
   const email = fd.get('email') || '-';
@@ -584,9 +589,9 @@ function buildStatement(fd, subtotal, vat, total, checked, now) {
         <td>${monthDay}</td>
         <td class="item-title-cell"><strong>SNS-Threads 콘텐츠 자동화</strong> (1회차 월 정기구독료)</td>
         <td>1</td>
-        <td class="price-cell">190,000</td>
-        <td class="price-cell">190,000</td>
-        <td class="price-cell">19,000</td>
+        <td class="price-cell">${pricing.threadsPrice.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${pricing.threadsPrice.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${Math.round(pricing.threadsPrice * 0.1).toLocaleString('ko-KR')}</td>
       `;
       tbody.appendChild(row1);
       totalQty += 1;
@@ -598,23 +603,27 @@ function buildStatement(fd, subtotal, vat, total, checked, now) {
         <td>${monthDay}</td>
         <td class="item-title-cell"><strong>SNS-Threads 초기 환경 셋팅비</strong> (페르소나 기획 및 계정 셋업)</td>
         <td>1</td>
-        <td class="price-cell">100,000</td>
-        <td class="price-cell">100,000</td>
-        <td class="price-cell">10,000</td>
+        <td class="price-cell">${pricing.threadsSetup.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${pricing.threadsSetup.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${Math.round(pricing.threadsSetup * 0.1).toLocaleString('ko-KR')}</td>
       `;
       tbody.appendChild(row2);
       totalQty += 1;
     } else {
-      // 마케팅 컨설팅
+      const item = p.value === 'contract_saas'
+        ? { title: '맞춤형 전자계약서 SaaS 프로그램 구축', detail: '월 정기구독 추가 옵션', price: pricing.contractSaasPrice }
+        : p.value === 'geo_site'
+          ? { title: 'AI GEO 노출 최적화 홈페이지 구축', detail: '월 정기구독 추가 옵션', price: pricing.geoSitePrice }
+          : { title: '플레이스 & GEO 정밀 셋팅', detail: '네이버·구글·AI 추천 턴키', price: pricing.consultingPrice };
       const row = document.createElement('tr');
       row.innerHTML = `
         <td>${itemIndex++}</td>
         <td>${monthDay}</td>
-        <td class="item-title-cell"><strong>AI 상권분석 및 마케팅 컨설팅</strong> (SEO/GBP/GEO 정밀 처방전)</td>
+        <td class="item-title-cell"><strong>${item.title}</strong> (${item.detail})</td>
         <td>1</td>
-        <td class="price-cell">490,000</td>
-        <td class="price-cell">490,000</td>
-        <td class="price-cell">49,000</td>
+        <td class="price-cell">${item.price.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${item.price.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${Math.round(item.price * 0.1).toLocaleString('ko-KR')}</td>
       `;
       tbody.appendChild(row);
       totalQty += 1;
@@ -639,9 +648,12 @@ async function buildSummary() {
 
   const productNames = checked.map(p => {
     if (p.value === 'threads') {
-      return `<strong>${p.dataset.label}</strong> (월 ${money(190000)} + 설정비 ${money(100000)})`;
+      const pricing = calculatePricing();
+      return `<strong>${p.dataset.label}</strong> (월 ${money(pricing.threadsPrice)} + 설정비 ${money(pricing.threadsSetup)})`;
     }
-    return `<strong>${p.dataset.label}</strong> (${money(p.dataset.price)})`;
+    const pricing = calculatePricing();
+    const price = p.value === 'consulting' ? pricing.consultingPrice : p.value === 'contract_saas' ? pricing.contractSaasPrice : pricing.geoSitePrice;
+    return `<strong>${p.dataset.label}</strong> (${p.value === 'consulting' ? '1회 ' : '월 '}${money(price)})`;
   }).join('<br>');
 
   const now = new Date();
@@ -661,15 +673,16 @@ async function buildSummary() {
   const pricing = calculatePricing();
   const hasThreads = checked.some(p => p.value === 'threads');
   const hasConsulting = checked.some(p => p.value === 'consulting');
+  const hasContractSaas = checked.some(p => p.value === 'contract_saas');
+  const hasGeoSite = checked.some(p => p.value === 'geo_site');
   
   let commitmentDesc = '';
-  if (hasThreads && hasConsulting) {
-    commitmentDesc = `<strong>스탠다드 콘텐츠 자동화: 월 정기구독 (의무 약정 없음 / 자유 해지)</strong> (월 ${money(pricing.threadsPrice)}) / <strong>AI 상권분석: 1회성 단건 (약정 없음)</strong>`;
-  } else if (hasThreads) {
-    commitmentDesc = `<strong>월 정기구독 (의무 약정 없음)</strong> (의무 계약기간 없음 / 언제든 자유 해지 가능 / 월 ${money(pricing.threadsPrice)})`;
-  } else {
-    commitmentDesc = `<strong>1회성 단건 컨설팅 (약정 없음)</strong>`;
-  }
+  const commitmentParts = [];
+  if (hasThreads) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독</strong> (월 ${money(pricing.threadsPrice)}, 의무 약정 없음)`);
+  if (hasConsulting) commitmentParts.push('<strong>플레이스·GBP·GEO 정밀 셋팅: 1회성 단건</strong>');
+  if (hasContractSaas) commitmentParts.push(`<strong>전자계약서 SaaS: 월 정기구독</strong> (월 ${money(pricing.contractSaasPrice)})`);
+  if (hasGeoSite) commitmentParts.push(`<strong>GEO 홈페이지 SaaS: 월 정기구독</strong> (월 ${money(pricing.geoSitePrice)})`);
+  commitmentDesc = commitmentParts.join(' / ');
 
   // STEP 5 계약서 요약 DL
   summary.innerHTML = `
@@ -820,7 +833,8 @@ function buildGasCompatible3PHtml({
   threadsPrice,
   threadsSetup,
   consultingPrice,
-  daniPrice,
+  contractSaasPrice,
+  geoSitePrice,
   now
 }) {
   const korTotal = numberToKorean(total);
@@ -864,16 +878,19 @@ function buildGasCompatible3PHtml({
         `;
         totalQty += 1;
       }
-    } else if (p.value === 'dani') {
+    } else if (p.value === 'contract_saas' || p.value === 'geo_site') {
+      const isContract = p.value === 'contract_saas';
+      const optionTitle = isContract ? '맞춤형 전자계약서 SaaS 프로그램 구축' : 'AI GEO 노출 최적화 홈페이지 구축';
+      const optionPrice = isContract ? contractSaasPrice : geoSitePrice;
       itemsRows += `
         <tr>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
-          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[선택 플랜] 24/7 SNS 전담 AI 비서 DANI</strong> (월 정기구독료)</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>${optionTitle}</strong> (월 정기구독 추가 옵션)</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${(daniPrice || 99000).toLocaleString()}</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${(daniPrice || 99000).toLocaleString()}</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round((daniPrice || 99000) * 0.1).toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${optionPrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${optionPrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round(optionPrice * 0.1).toLocaleString()}</td>
         </tr>
       `;
       totalQty += 1;
@@ -1373,7 +1390,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     const email = (fd.get('email') || '').trim();
     const bizNumber = (fd.get('businessNumber') || '').trim() || '개인 고객 (해당없음)';
     const address = (fd.get('businessAddress') || '').trim() || '-';
-    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, daniPrice } = calculatePricing();
+    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice } = calculatePricing();
     const products = checked.map(c => c.dataset.label).join(' + ');
     const hash = document.querySelector('#cryptoHash')?.textContent || '';
     const now = new Date();
@@ -1399,18 +1416,22 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
 
     const hasThreads = checked.some(p => p.value === 'threads');
     const hasConsulting = checked.some(p => p.value === 'consulting');
-    const hasDani = checked.some(p => p.value === 'dani');
+    const hasContractSaas = checked.some(p => p.value === 'contract_saas');
+    const hasGeoSite = checked.some(p => p.value === 'geo_site');
     let commitmentParts = [];
     if (hasThreads) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독 (의무 약정 없음 / 자유 해지)</strong> (월 ${money(threadsPrice)})`);
-    if (hasDani) commitmentParts.push(`<strong>24/7 전담 비서 DANI: 월 정기구독 (의무 약정 없음)</strong> (월 ${money(daniPrice)})`);
+    if (hasContractSaas) commitmentParts.push(`<strong>전자계약서 SaaS: 월 정기구독</strong> (월 ${money(contractSaasPrice)})`);
+    if (hasGeoSite) commitmentParts.push(`<strong>GEO 홈페이지 SaaS: 월 정기구독</strong> (월 ${money(geoSitePrice)})`);
     if (hasConsulting) commitmentParts.push(`<strong>플레이스 & GEO 패키지: 1회성 단건 (약정 없음)</strong>`);
     const commitmentDesc = commitmentParts.join(' / ');
 
     const productNames = checked.map(p => {
       if (p.value === 'threads') {
         return `<strong>${p.dataset.label}</strong> (월 ${money(threadsPrice)} + 셋팅비 ${money(threadsSetup)})`;
-      } else if (p.value === 'dani') {
-        return `<strong>${p.dataset.label}</strong> (월 ${money(daniPrice)})`;
+      } else if (p.value === 'contract_saas') {
+        return `<strong>${p.dataset.label}</strong> (월 ${money(contractSaasPrice)})`;
+      } else if (p.value === 'geo_site') {
+        return `<strong>${p.dataset.label}</strong> (월 ${money(geoSitePrice)})`;
       }
       return `<strong>${p.dataset.label}</strong> (${money(consultingPrice)})`;
     }).join('<br>');
@@ -1439,7 +1460,8 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       threadsPrice,
       threadsSetup,
       consultingPrice,
-      daniPrice,
+      contractSaasPrice,
+      geoSitePrice,
       now
     });
 
@@ -1571,7 +1593,11 @@ function generateGmailData() {
     if (p.value === 'threads') {
       productList.push('SNS-Threads 콘텐츠 자동화 (월 정기구독 / 의무 약정 없음)');
     } else if (p.value === 'consulting') {
-      productList.push('AI 상권분석 및 마케팅 컨설팅 (1회성 단건)');
+      productList.push('네이버 플레이스·구글 GBP·GEO 정밀 셋팅 (1회성 단건)');
+    } else if (p.value === 'contract_saas') {
+      productList.push('맞춤형 전자계약서 SaaS 프로그램 구축 (월 정기구독)');
+    } else if (p.value === 'geo_site') {
+      productList.push('AI GEO 노출 최적화 홈페이지 구축 (월 정기구독)');
     } else {
       productList.push(p.dataset.label || 'DNA AI 솔루션');
     }
