@@ -3184,7 +3184,7 @@
           });
           sections.forEach((sec) => {
             const key = sec.getAttribute('data-section');
-            sec.classList.toggle('hidden', key !== target);
+            const hide = (target === 'all') ? (key === 'crm' || key === 'spending' || key === 'onboarding') : (key !== target); sec.classList.toggle('hidden', hide);
           });
         });
       });
