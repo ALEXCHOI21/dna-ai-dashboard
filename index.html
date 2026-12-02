@@ -5678,3 +5678,37 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
         });
       }
       
+<script>
+  (function () {
+    const INDUSTRY_HINTS = {
+      travel: { label: '✈️ 여행사 (초간단 3문항)', p1: '예: 30년 동안 대전 한자리에서 여행업을 지켜온 진심과 철학...', p2: '1. 대전 여행사\n2. 세종 에버랜드 버스\n3. 수험생 겨울 이벤트' },
+      academy: { label: '🥋 태권도 · 학원 (초간단 3문항)', p1: '예: 아이를 아버지 같은 마음으로 가르치는 교육 철학...', p2: '1. 대전 동구 태권도\n2. 천동 효동 태권도\n3. 인성교육 체력단련' },
+      food: { label: '🍽️ 외식업 · 카페 (초간단 3문항)', p1: '예: 내 가족이 먹는다는 마음으로 매일 손질하는 식재료 고집...', p2: '1. 둔산동 양갈비 맛집\n2. 대전 회식 룸식당\n3. 둔산동 데이트 맛집' },
+      clinic: { label: '🏥 병의원 · 클리닉 (초간단 3문항)', p1: '예: 과잉진료 없이 자연치아 보존을 최우선으로 하는 1:1 책임 진료...', p2: '1. 둔산동 치과\n2. 대전 수면임플란트\n3. 무삭제 라미네이트' },
+      beauty: { label: '💇 뷰티 · 미용 (초간단 3문항)', p1: '예: 고객 한 분의 두상·모질에 맞춘 1:1 전담 케어 철학...', p2: '1. 대전 미용실 추천\n2. 둔산동 레이어드컷\n3. 복구펌 전문' },
+      fitness: { label: '🧘 필라테스 · 피트니스 (초간단 3문항)', p1: '예: 통증 없는 바른 체형과 지속 가능한 운동 습관 지도 철학...', p2: '1. 대전 기구필라테스\n2. 1:1 개인 PT\n3. 체형교정 운동' },
+      retail: { label: '🛍️ 소매 · 유통 (초간단 3문항)', p1: '예: 직접 검수한 정품·고품질 상품만 정직하게 제안하는 원칙...', p2: '1. 대전 편집샵\n2. 지역 특산 선물세트\n3. 오프라인 쇼룸' },
+      pro: { label: '💼 전문직 · 컨설팅 (초간단 3문항)', p1: '예: 의뢰인의 리스크를 먼저 짚고 끝까지 책임지는 실무 철학...', p2: '1. 대전 세무사/법무사\n2. 기업 자문 컨설팅\n3. 상속·증여 상담' }
+    };
+    window.__applyIndustryMode = function (mode) {
+      const cards = Array.from(document.querySelectorAll('.ob-module-card')).filter(c => c.querySelector('.ob-module-num'));
+      const heading = document.getElementById('ob-checklist-heading');
+      const storyEl = document.getElementById('ob-story');
+      const kwEl = document.getElementById('ob-keywords');
+      const isSimple = mode && mode !== 'all';
+      cards.forEach((card) => {
+        const num = parseInt((card.querySelector('.ob-module-num')?.textContent || '0').trim(), 10);
+        card.style.display = (!isSimple || num <= 3) ? '' : 'none';
+      });
+      if (heading) {
+        heading.textContent = isSimple
+          ? '현장 사전 상담 체크리스트 — ' + (INDUSTRY_HINTS[mode]?.label || '초간단 3문항') + ' 활성화'
+          : '현장 사전 상담 체크리스트 (업종별 3문항 / 전체 10선)';
+      }
+      if (isSimple && INDUSTRY_HINTS[mode]) {
+        if (storyEl) storyEl.placeholder = INDUSTRY_HINTS[mode].p1;
+        if (kwEl) kwEl.placeholder = INDUSTRY_HINTS[mode].p2;
+      }
+    };
+  })();
+</script>
