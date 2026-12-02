@@ -2854,7 +2854,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <label for="ob-industry-mode" style="font-size:12px;font-weight:800;color:#c2410c;">업종 맞춤 모드:</label>
-          <select id="ob-industry-mode" style="padding:6px 10px;border:1.5px solid #f97316;border-radius:8px;font-size:12.5px;font-weight:700;background:#fff7ed;color:#9a3412;cursor:pointer;">
+          <select id="ob-industry-mode" onchange="window.__applyIndustryMode && window.__applyIndustryMode(this.value)" style="padding:6px 10px;border:1.5px solid #f97316;border-radius:8px;font-size:12.5px;font-weight:700;background:#fff7ed;color:#9a3412;cursor:pointer;">
             <option value="all">전체 10문항 보기 (기본)</option>
             <option value="travel">✈️ 여행사 (초간단 3문항)</option>
             <option value="academy">🥋 태권도 · 학원 (초간단 3문항)</option>
