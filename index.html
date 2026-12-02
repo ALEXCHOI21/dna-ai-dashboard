@@ -2848,11 +2848,24 @@
       </div>
 
       <!-- 10-POINT CONSULTING CHECKLIST -->
-      <div style="margin:20px 0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #141312;padding-bottom:8px;">
+      <div style="margin:20px 0 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #141312;padding-bottom:10px;">
         <div style="font-size:16px;font-weight:900;color:#141312;display:flex;align-items:center;gap:8px;">
-          <span>📋</span> 현장 사전 상담 체크리스트 10선 (원고 작성 &amp; 컨설팅 팩트 시트)
+          <span>📋</span> <span id="ob-checklist-heading">현장 사전 상담 체크리스트 (업종별 3문항 / 전체 10선)</span>
         </div>
-        <span style="font-size:12px;color:#F37021;font-weight:700;">★ 항목별 팩트 기반 원고·처방전 자동 산출</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label for="ob-industry-mode" style="font-size:12px;font-weight:800;color:#c2410c;">업종 맞춤 모드:</label>
+          <select id="ob-industry-mode" style="padding:6px 10px;border:1.5px solid #f97316;border-radius:8px;font-size:12.5px;font-weight:700;background:#fff7ed;color:#9a3412;cursor:pointer;">
+            <option value="all">전체 10문항 보기 (기본)</option>
+            <option value="travel">✈️ 여행사 (초간단 3문항)</option>
+            <option value="academy">🥋 태권도 · 학원 (초간단 3문항)</option>
+            <option value="food">🍽️ 외식업 · 카페 (초간단 3문항)</option>
+            <option value="clinic">🏥 병의원 · 클리닉 (초간단 3문항)</option>
+            <option value="beauty">💇 뷰티 · 미용 (초간단 3문항)</option>
+            <option value="fitness">🧘 필라테스 · 피트니스 (초간단 3문항)</option>
+            <option value="retail">🛍️ 소매 · 유통 (초간단 3문항)</option>
+            <option value="pro">💼 전문직 · 컨설팅 (초간단 3문항)</option>
+          </select>
+        </div>
       </div>
 
       <!-- 01. 고객사의 경영 철학 / 창업 스토리 -->
@@ -5621,6 +5634,5 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
       }
     })();
   </script>
-</body>
-</html>
-        
+    (function () {
+      
