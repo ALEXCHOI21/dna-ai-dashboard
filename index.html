@@ -3876,7 +3876,8 @@
             const m = (c.monthlyFee || '').match(/^([0-9,]+)/);
             fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 190000;
           }
-          if ((c.customerName || '').includes('알프스투어') && Number(fee) === 290000) {
+          // 첫 달 전자계약 공급가(월 19만 + 초기 셋팅비 10만 = 29만)가 인입된 경우 월 구독료는 190,000원으로 정규화
+          if (Number(fee) === 290000) {
             fee = 190000;
           }
 
