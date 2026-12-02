@@ -2189,6 +2189,16 @@
             <div class="f-val" id="stat-partner-profit" style="color:#059669;">산정 대기</div>
             <div class="f-sub" id="stat-split-detail-sub">영업이익 확정 후 50% 산출</div>
           </div>
+
+          <!-- 누적 초기 셋팅비 (1회성) 항목 -->
+          <div class="finance-card">
+            <div class="f-label">
+              <span>누적 초기 셋팅비 (1회성)</span>
+              <span class="f-tag" style="background:#fef3c7;color:#b45309;">구독료 별도</span>
+            </div>
+            <div class="f-val" id="stat-setup-fee-total" style="color:#d97706;">0원</div>
+            <div class="f-sub" id="stat-setup-fee-sub">초기 환경 셋팅비 별도 집계 (VAT 별도)</div>
+          </div>
         </div>
 
         <!-- 2. 실시간 조작 및 필터 툴바 -->
@@ -3403,7 +3413,7 @@
           oauthStatus: "온보딩 진행 중",
           monthlyFee: "190,000원",
           feeNumber: 190000,
-          setupFee: 0,
+          setupFee: 100000,
           planType: "스탠다드 AI 솔루션 (월 19만 · 최초 셋팅비 10만 별도 완납)",
           isDiscounted: false,
           commitmentMonths: 0,
@@ -3761,6 +3771,8 @@
       const statSixMonthProfitSub = document.getElementById('stat-six-month-profit-sub');
       const statPartnerProfit = document.getElementById('stat-partner-profit');
       const statSplitDetailSub = document.getElementById('stat-split-detail-sub');
+      const statSetupFeeTotal = document.getElementById('stat-setup-fee-total');
+      const statSetupFeeSub = document.getElementById('stat-setup-fee-sub');
       const statLastUpdate = document.getElementById('stat-last-update');
 
       function renderTable(filterKeyword = '') {
@@ -3777,9 +3789,11 @@
           );
         });
 
-        // 1. 총 매출(MRR) 및 연간 환산(ARR) 정밀 집계
+        // 1. 총 매출(MRR), 연간 환산(ARR) 및 1회성 초기 셋팅비 분리 집계
         let monthlyRevenue = 0;
         let sixMonthRevenue = 0;
+        let totalSetupFee = 0;
+        let setupCount = 0;
 
         clients.forEach(c => {
           let fee = c.feeNumber;
@@ -3787,9 +3801,20 @@
             const m = (c.monthlyFee || '').match(/^([0-9,]+)/);
             fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 100000;
           }
+          if (Number(fee) === 290000) {
+            fee = 190000;
+          }
+          const setup = Number(c.setupFee || 0);
+          if (setup > 0) {
+            totalSetupFee += setup;
+            setupCount += 1;
+          }
           monthlyRevenue += fee;
           sixMonthRevenue += (fee * 12); // ARR (연간 환산 예상 매출)
         });
+
+        if (statSetupFeeTotal) statSetupFeeTotal.textContent = totalSetupFee.toLocaleString() + '원';
+        if (statSetupFeeSub) statSetupFeeSub.textContent = `초기 셋팅비 적용 ${setupCount}개사 합산 (월 구독료와 별도)`;
 
         // 2. 고정비 (미입력 시 공란)
         const fixedCost = getFixedCost();
@@ -5652,21 +5677,4 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); }
         });
       }
-      if (closeBtn && modal) {
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-      }
-      if (searchInput) {
-        searchInput.addEventListener('input', () => {
-          const q = searchInput.value.trim().toLowerCase();
-          document.querySelectorAll('#vip-hub-list .vip-hub-card').forEach(card => {
-            const hay = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
-            card.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
-          });
-        });
-      }
-    })();
-  </script>
-  <script>
-    (function () {
       
