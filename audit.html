@@ -7888,27 +7888,33 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
       }
     })();
   </script>
-</bod
-
 <script>
-  window.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.dash-section').forEach(s => s.classList.add('hidden'));
-    const sec = document.getElementById('section-audit');
-    if (sec) {
-      sec.classList.remove('hidden');
-      const quickBar = document.createElement('div');
-      quickBar.style.cssText = 'margin:0 0 18px;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1.5px solid #f59e0b;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;';
-      quickBar.innerHTML = '<div style="font-weight:800;color:#92400e;font-size:14px;">⚡ 1초 빠른 진단 <span style="font-weight:500;font-size:12.5px;color:#78350f;">(지역 + 상호명만 입력 · 예: 대전 동구 상호명)</span></div><div style="display:flex;gap:8px;flex:1;min-width:260px;max-width:480px;"><input id="quick-1s-query" type="text" placeholder="예: 대전 동구 상호명" style="flex:1;padding:9px 12px;border:1.5px solid #f59e0b;border-radius:8px;font-size:13.5px;background:#fff;" /><button id="btn-run-1s-audit" type="button" style="padding:9px 16px;border:none;border-radius:8px;background:#d97706;color:#fff;font-weight:800;cursor:pointer;white-space:nowrap;">1초 진단 실행 →</button></div>';
-      sec.prepend(quickBar);
-      document.getElementById('btn-run-1s-audit')?.addEventListener('click', () => {
-        const q = (document.getElementById('quick-1s-query')?.value || '').trim();
-        if (!q) return alert('지역과 상호명을 입력해 주세요. (예: 대전 동구 상호명)');
-        const nameInput = sec.querySelector('input[id*="store"], input[id*="name"], input[type="text"]:not(#quick-1s-query)');
-        if (nameInput) { nameInput.value = q; nameInput.dispatchEvent(new Event('input', { bubbles: true })); }
-        const runBtn = sec.querySelector('button[id*="run"], button[id*="analyze"], button[id*="start"], .btn-audit-run');
-        if (runBtn) runBtn.click();
-        else window.open('https://map.naver.com/p/search/' + encodeURIComponent(q), '_blank');
+  (function() {
+    function activateAuditOnly() {
+      const auditBtn = document.querySelector('[data-tab="audit"]');
+      if (auditBtn) auditBtn.click();
+      document.querySelectorAll('.dash-section').forEach(s => {
+        if (s.id === 'section-audit') {
+          s.classList.remove('hidden');
+          s.style.display = 'block';
+        } else {
+          s.classList.add('hidden');
+          s.style.display = 'none';
+        }
       });
+      const tabNav = document.querySelector('.tab-nav, .tabs, [role="tablist"]');
+      if (tabNav) {
+        tabNav.innerHTML = '<a href="./index.html" class="tab-btn" style="text-decoration:none;color:#141312;font-weight:800;border-color:#d5cebe;background:#fff;">← 통합 대시보드로 돌아가기</a><span class="tab-btn active" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;cursor:default;">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</span>';
+      }
+      document.title = '⚡ DNA AI 1초 사전정밀진단기 (3대 지도 · GEO/AEO)';
     }
-  });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(activateAuditOnly, 30));
+    } else {
+      setTimeout(activateAuditOnly, 30);
+    }
+    window.addEventListener('load', () => setTimeout(activateAuditOnly, 50));
+  })();
 </script>
+</body>
+</html>
