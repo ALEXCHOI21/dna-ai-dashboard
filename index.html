@@ -3491,6 +3491,38 @@
           platformUrl: "https://growth.104-207-80-198.sslip.io/ever-tour/",
           accessCode: "",
           memo: "12/02 전자계약 체결 및 당일 입금 완료 (319,000원 VAT포함). 공식사이트 evtour.co.kr / 대표번호 042-252-5353. 인스타그램·Threads 계정 권한 및 브랜드 자료 수령 대기"
+        },
+        {
+          no: 6,
+          customerName: "대전하수구막힘",
+          industry: "배관 · 하수구 설비",
+          representative: "박종훈",
+          phone: "010-8548-8730",
+          email: "whdgnslsp@nate.com",
+          address: "대전시 서구 월평동",
+          instagram: "-",
+          threads: "-",
+          oauthStatus: "OAuth 승인 대기",
+          postedCount: 0,
+          approvedCount: 0,
+          draftCount: 0,
+          activeScheduler: false,
+          monthlyFee: "290,000원",
+          feeNumber: 290000,
+          setupFee: 100000,
+          planType: "[01] SNS 자동화(19만) + 플레이스 관리(10만)",
+          isDiscounted: false,
+          commitmentMonths: 0,
+          startDate: "2026-12-03",
+          paymentCycle: "월 정기구독 (의무 약정 없음)",
+          paymentDay: "매월 3일",
+          alertDay: "매월 30일 (D-3 알림)",
+          paymentMethod: "계좌이체",
+          paymentStatus: "입금 확인 필요 (첫달 429,000원)",
+          updatedAt: "2026-12-03",
+          platformUrl: "https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/",
+          accessCode: "",
+          memo: "12/03 전자계약 체결 (사업자번호 109-24-36591). 01 상품(SNS 19만 + 플레이스 관리 10만 = 월 29만, 셋팅비 10만 별도). 전용 포털 /daejeon-hasugumakhim/ 발급 완료."
         }
       ];
 
@@ -3801,7 +3833,7 @@
             const m = (c.monthlyFee || '').match(/^([0-9,]+)/);
             fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 100000;
           }
-          if (Number(fee) === 290000) {
+          if (Number(fee) === 290000 && !(c.planType || '').includes('플레이스') && !(c.planType || '').includes('[01]')) {
             fee = 190000;
           }
           const setup = Number(c.setupFee || 0);
@@ -3902,7 +3934,7 @@
             fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 190000;
           }
           // 첫 달 전자계약 공급가(월 19만 + 초기 셋팅비 10만 = 29만)가 인입된 경우 월 구독료는 190,000원으로 정규화
-          if (Number(fee) === 290000) {
+          if (Number(fee) === 290000 && !(c.planType || '').includes('플레이스') && !(c.planType || '').includes('[01]')) {
             fee = 190000;
           }
 
