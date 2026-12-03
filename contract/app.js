@@ -235,8 +235,10 @@ function calculatePricing() {
     const conTotal = Math.round(consultingPrice * 1.1);
     consultingTotalEl.textContent = money(conTotal);
   }
+  const geoSiteSetupInput = document.querySelector('#inputGeoSiteSetup');
+  const geoSiteSetup = geoSiteSetupInput ? (parseInt(geoSiteSetupInput.value, 10) || 0) : 100000;
   if (contractSaasMonthlyVatEl) contractSaasMonthlyVatEl.textContent = money(Math.round(contractSaasPrice * 1.1));
-  if (geoSiteMonthlyVatEl) geoSiteMonthlyVatEl.textContent = money(Math.round(geoSitePrice * 1.1));
+  if (geoSiteMonthlyVatEl) geoSiteMonthlyVatEl.textContent = money(Math.round((geoSitePrice + geoSiteSetup) * 1.1));
 
   checked.forEach(p => {
     if (p.value === 'threads') {
@@ -248,7 +250,8 @@ function calculatePricing() {
       subtotal += contractSaasPrice;
     } else if (p.value === 'geo_site') {
       recurringSubtotal += geoSitePrice;
-      subtotal += geoSitePrice;
+      oneTimeSubtotal += geoSiteSetup;
+      subtotal += (geoSitePrice + geoSiteSetup);
     } else if (p.value === 'consulting') {
       oneTimeSubtotal += consultingPrice;
       subtotal += consultingPrice;
