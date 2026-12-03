@@ -2213,6 +2213,7 @@
               <input type="text" id="crm-search-input" placeholder="고객사명, 대표자, 업종 검색...">
             </div>
             <button type="button" class="crm-btn success" id="btn-export-crm-csv">📥 엑셀(CSV) 다운로드</button>
+            <button type="button" class="crm-btn" id="btn-export-hometax-csv" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:700;">🧾 홈택스 일괄 CSV</button>
             <button type="button" class="crm-btn" id="btn-refresh-crm">🔄 실시간 동기화</button>
             <a href="./contract/index.html" target="_blank" class="crm-btn primary">➕ 신규 전자계약 체결</a>
           </div>
@@ -2296,6 +2297,89 @@
                 <button type="button" class="crm-btn primary" id="btn-save-price-modal">저장 및 대장 즉시 반영</button>
               </div>
             </form>
+          </div>
+        </div>
+
+        <!-- 고객사 거래명세표 & 세금계산서 발행 정보 모달 -->
+        <div id="statementModal" class="cost-modal" style="z-index:1100;">
+          <div class="cost-modal-box" style="max-width:780px;width:95vw;max-height:92vh;overflow-y:auto;padding:22px 24px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid #e2e8f0;padding-bottom:12px;margin-bottom:14px;">
+              <div>
+                <div style="font-size:11px;font-weight:800;color:#2563eb;letter-spacing:0.04em;margin-bottom:2px;">TAX INVOICE &amp; STATEMENT</div>
+                <h4 style="margin:0;font-size:18px;color:var(--navy);font-weight:800;">🧾 <span id="stmt-title-name">-</span> 거래명세표 &amp; 세금계산서 정보</h4>
+              </div>
+              <button type="button" id="btn-close-stmt-modal" style="background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-muted);">&times;</button>
+            </div>
+
+            <!-- 발행 유형 & 회차 전환 바 -->
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:12px;font-weight:700;color:#334155;">청구 기준:</span>
+                <button type="button" id="btn-stmt-mode-first" class="crm-btn primary" style="padding:5px 10px;font-size:12px;">첫 달 (셋팅비 포함)</button>
+                <button type="button" id="btn-stmt-mode-regular" class="crm-btn" style="padding:5px 10px;font-size:12px;">정기 구독 (월 이용료)</button>
+                <span id="stmt-tax-badge" style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1d4ed8;">세금계산서</span>
+              </div>
+              <button type="button" id="btn-stmt-edit-toggle" class="crm-btn" style="padding:5px 10px;font-size:12px;background:#fff;border-color:#cbd5e1;">✏️ 사업자정보 수정</button>
+            </div>
+
+            <!-- 홈택스 입력용 원클릭 복사 카드 -->
+            <div style="background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13px;color:#1e3a8a;">⚡ 홈택스 발행용 공급받는자 정보 (항목별 클릭 복사)</strong>
+                <span id="stmt-copy-toast" style="font-size:11.5px;font-weight:700;color:#059669;opacity:0;transition:opacity 0.2s;">✓ 복사됨</span>
+              </div>
+              <div id="stmt-quick-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;"></div>
+
+              <!-- 인라인 사업자정보 수정 폼 -->
+              <div id="stmt-edit-panel" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #93c5fd;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:10px;">
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">사업자등록번호</label>
+                    <input type="text" id="stmt-edit-bizno" placeholder="예: 305-81-21194" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;">
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">대표자명</label>
+                    <input type="text" id="stmt-edit-rep" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;">
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">수신 이메일</label>
+                    <input type="email" id="stmt-edit-email" placeholder="tax@company.com" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;">
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">증빙 유형</label>
+                    <select id="stmt-edit-taxtype" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;background:#fff;">
+                      <option value="세금계산서">세금계산서</option>
+                      <option value="현금영수증">현금영수증</option>
+                      <option value="현금 결제">현금 결제 (미발행/확인)</option>
+                    </select>
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">사업장 주소</label>
+                    <input type="text" id="stmt-edit-addr" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;">
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label style="display:block;font-size:11px;font-weight:700;color:#1e3a8a;margin-bottom:3px;">증빙 메모 (현금영수증 번호·담당자 등)</label>
+                    <input type="text" id="stmt-edit-taxnote" placeholder="예: 현금영수증 이혜림 / 010-5119-9815" style="width:100%;padding:6px 8px;border:1px solid #93c5fd;border-radius:6px;font-size:12.5px;">
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:6px;">
+                  <button type="button" id="btn-stmt-edit-cancel" class="crm-btn" style="padding:5px 10px;font-size:12px;">취소</button>
+                  <button type="button" id="btn-stmt-edit-save" class="crm-btn primary" style="padding:5px 12px;font-size:12px;">💾 저장</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 정식 거래명세표 미리보기 -->
+            <div id="stmt-preview-box" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:16px 18px;margin-bottom:16px;"></div>
+
+            <!-- 하단 실행 버튼 -->
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <button type="button" id="btn-stmt-copy-all" class="crm-btn" style="background:#f0fdf4;color:#15803d;border-color:#86efac;font-weight:700;">📋 홈택스용 전체 복사</button>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="btn-stmt-print" class="crm-btn primary">🖨️ 거래명세서 인쇄 / PDF</button>
+                <button type="button" id="btn-stmt-close-bottom" class="crm-btn">닫기</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -3337,6 +3421,9 @@
           customerName: "디에르치과",
           industry: "치과의원 (수면임플란트/라미네이트)",
           representative: "이정성 대표원장",
+          businessNumber: "",
+          taxType: "세금계산서",
+          taxNote: "사업자번호·수신 이메일 확인 후 입력 필요",
           phone: "042-487-7599",
           address: "대전 서구 둔산로 20, 대일빌딩 6층 / dier.kr",
           instaAccount: "@dental_dier",
@@ -3371,6 +3458,9 @@
           customerName: "양식당",
           industry: "육류, 고기요리 (양갈비 화로구이 다이닝)",
           representative: "대표 / 총괄셰프",
+          businessNumber: "",
+          taxType: "현금 결제",
+          taxNote: "현금 결제 (대표님 확인 완료)",
           phone: "042-486-8883",
           address: "대전 서구 둔산중로64번길 26 2층 202호 (위너펠리스)",
           instaAccount: "@yangsikdang_daejeon",
@@ -3405,6 +3495,9 @@
           customerName: "대전 용인대 현대태권도",
           industry: "태권도장 (체력단련 · 인성교육)",
           representative: "최주영",
+          businessNumber: "",
+          taxType: "현금영수증",
+          taxNote: "현금영수증 발행 요청: 이혜림 / 010-5119-9815",
           phone: "010-2751-1014",
           email: "juyoungs58@naver.com",
           address: "대전 동구 대전로542번길 121 3층",
@@ -3433,6 +3526,9 @@
           customerName: "알프스투어&골프(꿈같은 여행)",
           industry: "여행사 (골프투어 · 맞춤여행)",
           representative: "최준규",
+          businessNumber: "305-81-21194",
+          taxType: "세금계산서",
+          taxNote: "전자계약서 원본 실측 확인 (2026-11-30 체결)",
           phone: "010-6421-3631",
           email: "alpst0526@nate.com",
           address: "대전시 서구 계룡로 598(롯데백화점, 9층)",
@@ -3465,6 +3561,9 @@
           customerName: "에버투어",
           industry: "종합여행 · 현장체험학습 · 단체여행",
           representative: "김태영",
+          businessNumber: "305-81-77849",
+          taxType: "세금계산서",
+          taxNote: "전자계약서 원본 실측 확인 (2026-12-02 체결)",
           phone: "010-5428-7970",
           email: "evkty12@naver.com",
           address: "대전광역시 중구 보문로 337 (선화동 151-13)",
@@ -3497,6 +3596,9 @@
           customerName: "대전하수구막힘",
           industry: "배관 · 하수구 설비",
           representative: "박종훈",
+          businessNumber: "109-24-36591",
+          taxType: "세금계산서",
+          taxNote: "전자계약서 실측 확인 (2026-12-03 체결)",
           phone: "010-8548-8730",
           email: "whdgnslsp@nate.com",
           address: "대전시 서구 월평동",
@@ -3638,13 +3740,20 @@
           if (map.has(c.customerName)) {
             const official = map.get(c.customerName);
             // 공식 대장의 paymentStatus, platformUrl, accessCode 및 updatedAt 최신 데이터 우선 적용
+            // 단, 팝업에서 사용자가 수정·저장한 사업자번호/세금계산서 정보는 보존
             map.set(c.customerName, {
               ...c,
               ...official,
               platformUrl: official.platformUrl,
               accessCode: official.accessCode,
               feeNumber: c.feeNumber || official.feeNumber,
-              monthlyFee: c.monthlyFee || official.monthlyFee
+              monthlyFee: c.monthlyFee || official.monthlyFee,
+              businessNumber: c.businessNumber || official.businessNumber || '',
+              representative: c.representative || official.representative || '',
+              email: c.email || official.email || '',
+              address: c.address || official.address || '',
+              taxType: c.taxType || official.taxType || '세금계산서',
+              taxNote: c.taxNote !== undefined && c.taxNote !== '' ? c.taxNote : (official.taxNote || '')
             });
           } else {
             // 신규 정규 계약자: 기본 스탠다드 19만 원 (셋팅비 10만 원 별도)
@@ -3948,7 +4057,13 @@
 
           tr.innerHTML = `
             <td><strong>${c.no}</strong></td>
-            <td><strong>${escapeHtml(c.customerName)}</strong></td>
+            <td>
+              <strong>${escapeHtml(c.customerName)}</strong>
+              <div style="margin-top:4px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+                <button type="button" class="btn-fee-edit btn-open-statement" data-client="${escapeHtml(c.customerName)}" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:700;">🧾 거래명세서</button>
+                ${c.businessNumber ? `<span style="font-size:10px;color:#475569;font-family:monospace;">${escapeHtml(c.businessNumber)}</span>` : ''}
+              </div>
+            </td>
             <td>${escapeHtml(displayIndustry)}</td>
             <td>${escapeHtml(c.representative || '-')}</td>
             <td>${escapeHtml(c.phone || '-')}</td>
@@ -4485,6 +4600,406 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
           closePriceModal();
           renderTable(searchInput ? searchInput.value : '');
           alert(`[${cName}]의 이용료가 월 ${fee.toLocaleString()}원으로 수정되어 대장에 즉시 반영되었습니다.`);
+        });
+      }
+
+      // ------------------------------------------------------------------------
+      // 거래명세표 & 세금계산서 발행 정보 모달 제어
+      // ------------------------------------------------------------------------
+      const SUPPLIER_INFO = {
+        bizNo: '546-12-01988',
+        name: '투어티플레이스 (DNA AI)',
+        rep: '정성윤',
+        address: '대전광역시 유성구 용계동 힐스테이트 2차',
+        bizType: '서비스, IT',
+        bizItem: '소프트웨어 개발, 마케팅 컨설팅',
+        phone: '010-8587-0235',
+        email: 'dani90dna@gmail.com',
+        bank: '카카오뱅크 3333-38-9917516 (예금주: 정성윤 투어티플레이스)'
+      };
+
+      const stmtModal = document.getElementById('statementModal');
+      const stmtTitleName = document.getElementById('stmt-title-name');
+      const stmtQuickGrid = document.getElementById('stmt-quick-grid');
+      const stmtPreviewBox = document.getElementById('stmt-preview-box');
+      const stmtTaxBadge = document.getElementById('stmt-tax-badge');
+      const stmtCopyToast = document.getElementById('stmt-copy-toast');
+      const stmtEditPanel = document.getElementById('stmt-edit-panel');
+      const btnStmtModeFirst = document.getElementById('btn-stmt-mode-first');
+      const btnStmtModeRegular = document.getElementById('btn-stmt-mode-regular');
+      const btnStmtEditToggle = document.getElementById('btn-stmt-edit-toggle');
+      const btnStmtEditCancel = document.getElementById('btn-stmt-edit-cancel');
+      const btnStmtEditSave = document.getElementById('btn-stmt-edit-save');
+      const btnStmtCopyAll = document.getElementById('btn-stmt-copy-all');
+      const btnStmtPrint = document.getElementById('btn-stmt-print');
+      const btnCloseStmtModal = document.getElementById('btn-close-stmt-modal');
+      const btnStmtCloseBottom = document.getElementById('btn-stmt-close-bottom');
+
+      let currentStmtClientName = '';
+      let currentStmtMode = 'first';
+
+      function getNormalizedFee(c) {
+        let fee = Number(c.feeNumber || 0);
+        if (!fee) {
+          const m = (c.monthlyFee || '').match(/^([0-9,]+)/);
+          fee = m ? parseInt(m[1].replace(/,/g, ''), 10) : 190000;
+        }
+        if (fee === 290000 && !(c.planType || '').includes('플레이스') && !(c.planType || '').includes('[01]')) {
+          fee = 190000;
+        }
+        return fee;
+      }
+
+      function computeStatementData(c, mode) {
+        const fee = getNormalizedFee(c);
+        const setup = Number(c.setupFee || 0);
+        const includeSetup = (mode === 'first' && setup > 0);
+        const items = [
+          {
+            no: 1,
+            date: (c.startDate || new Date().toISOString().slice(0, 10)).slice(5).replace('-', '/'),
+            name: `${c.planType || 'DNA AI SNS 자동 홍보'} (${mode === 'first' ? '1회차 월 정기구독료' : '월 정기구독료'})`,
+            qty: 1,
+            unit: fee,
+            supply: fee,
+            vat: Math.round(fee * 0.1)
+          }
+        ];
+        if (includeSetup) {
+          items.push({
+            no: 2,
+            date: (c.startDate || new Date().toISOString().slice(0, 10)).slice(5).replace('-', '/'),
+            name: '초기 환경 셋팅비 (페르소나 기획 및 계정 셋업)',
+            qty: 1,
+            unit: setup,
+            supply: setup,
+            vat: Math.round(setup * 0.1)
+          });
+        }
+        const totalSupply = items.reduce((s, it) => s + it.supply, 0);
+        const totalVat = items.reduce((s, it) => s + it.vat, 0);
+        const grandTotal = totalSupply + totalVat;
+        return { items, totalSupply, totalVat, grandTotal, includeSetup };
+      }
+
+      function showStmtCopyToast(msg) {
+        if (!stmtCopyToast) return;
+        stmtCopyToast.textContent = msg || '✓ 클립보드에 복사되었습니다';
+        stmtCopyToast.style.opacity = '1';
+        clearTimeout(stmtCopyToast._timer);
+        stmtCopyToast._timer = setTimeout(() => { stmtCopyToast.style.opacity = '0'; }, 1800);
+      }
+
+      function copyTextSafe(text, label) {
+        if (!text || text === '-') return;
+        navigator.clipboard.writeText(text).then(() => {
+          showStmtCopyToast(`✓ [${label}] 복사 완료`);
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showStmtCopyToast(`✓ [${label}] 복사 완료`);
+        });
+      }
+
+      function buildStatementHtml(c, mode) {
+        const calc = computeStatementData(c, mode);
+        const issueDate = mode === 'first' ? (c.startDate || new Date().toISOString().slice(0, 10)) : new Date().toISOString().slice(0, 10);
+        const rowsHtml = calc.items.map(it => `
+          <tr>
+            <td style="text-align:center;padding:7px 6px;border:1px solid #cbd5e1;">${it.no}</td>
+            <td style="text-align:center;padding:7px 6px;border:1px solid #cbd5e1;">${escapeHtml(it.date)}</td>
+            <td style="padding:7px 8px;border:1px solid #cbd5e1;">${escapeHtml(it.name)}</td>
+            <td style="text-align:center;padding:7px 6px;border:1px solid #cbd5e1;">${it.qty}</td>
+            <td style="text-align:right;padding:7px 8px;border:1px solid #cbd5e1;">${it.unit.toLocaleString()}</td>
+            <td style="text-align:right;padding:7px 8px;border:1px solid #cbd5e1;font-weight:700;">${it.supply.toLocaleString()}</td>
+            <td style="text-align:right;padding:7px 8px;border:1px solid #cbd5e1;">${it.vat.toLocaleString()}</td>
+          </tr>
+        `).join('');
+
+        return `
+          <div style="font-family:'Pretendard','Noto Sans KR',sans-serif;color:#0f172a;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e3a5f;padding-bottom:8px;margin-bottom:10px;">
+              <div>
+                <div style="font-size:10px;font-weight:700;color:#2563eb;">세무·회계 공식 증빙 (공급받는자 보관용 / 세금계산서 청구 겸용)</div>
+                <div style="font-size:20px;font-weight:800;letter-spacing:0.18em;color:#0f172a;">거 래 명 세 표</div>
+              </div>
+              <div style="font-size:12px;color:#334155;font-weight:700;">작성일자: ${escapeHtml(issueDate)}</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:11.5px;">
+              <table style="width:100%;border-collapse:collapse;">
+                <tr><th colspan="2" style="background:#1e3a5f;color:#fff;padding:5px 8px;text-align:left;font-size:11.5px;">공급자 (발행처)</th></tr>
+                <tr><td style="width:74px;background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">등록번호</td><td style="padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">${SUPPLIER_INFO.bizNo}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">상호/대표</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${SUPPLIER_INFO.name} / ${SUPPLIER_INFO.rep}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">주소</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${SUPPLIER_INFO.address}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">업태/종목</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${SUPPLIER_INFO.bizType} / ${SUPPLIER_INFO.bizItem}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">연락처</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${SUPPLIER_INFO.phone} · ${SUPPLIER_INFO.email}</td></tr>
+              </table>
+
+              <table style="width:100%;border-collapse:collapse;">
+                <tr><th colspan="2" style="background:#2563eb;color:#fff;padding:5px 8px;text-align:left;font-size:11.5px;">공급받는자 (고객사)</th></tr>
+                <tr><td style="width:74px;background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">등록번호</td><td style="padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;color:${c.businessNumber ? '#0f172a' : '#dc2626'};">${escapeHtml(c.businessNumber || '미등록 (수정 버튼으로 입력)')}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">상호/대표</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${escapeHtml(c.customerName)} / ${escapeHtml(c.representative || '-')}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">주소</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${escapeHtml(c.address || '-')}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">수신메일</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${escapeHtml(c.email || '-')}</td></tr>
+                <tr><td style="background:#f8fafc;padding:5px 7px;border:1px solid #cbd5e1;font-weight:700;">연락처</td><td style="padding:5px 7px;border:1px solid #cbd5e1;">${escapeHtml(c.phone || '-')}</td></tr>
+              </table>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:8px;padding:8px 12px;margin-bottom:10px;">
+              <span style="font-size:12.5px;font-weight:800;color:#1e3a8a;">합계금액 (공급가액 + VAT 10%)</span>
+              <span style="font-size:16px;font-weight:900;color:#1d4ed8;">₩ ${calc.grandTotal.toLocaleString()} 원 <small style="font-size:11px;font-weight:600;color:#475569;">(공급가 ${calc.totalSupply.toLocaleString()} + 세액 ${calc.totalVat.toLocaleString()})</small></span>
+            </div>
+
+            <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="width:36px;padding:6px;border:1px solid #cbd5e1;">No</th>
+                  <th style="width:52px;padding:6px;border:1px solid #cbd5e1;">월/일</th>
+                  <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;">품목명 (서비스 내역)</th>
+                  <th style="width:42px;padding:6px;border:1px solid #cbd5e1;">수량</th>
+                  <th style="width:76px;padding:6px;border:1px solid #cbd5e1;text-align:right;">단가</th>
+                  <th style="width:82px;padding:6px;border:1px solid #cbd5e1;text-align:right;">공급가액</th>
+                  <th style="width:72px;padding:6px;border:1px solid #cbd5e1;text-align:right;">세액</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr style="background:#f8fafc;font-weight:800;">
+                  <td colspan="5" style="text-align:center;padding:7px;border:1px solid #cbd5e1;">소계 및 합계 (VAT 포함 ₩ ${calc.grandTotal.toLocaleString()}원)</td>
+                  <td style="text-align:right;padding:7px 8px;border:1px solid #cbd5e1;color:#1e3a8a;">${calc.totalSupply.toLocaleString()}원</td>
+                  <td style="text-align:right;padding:7px 8px;border:1px solid #cbd5e1;color:#1e3a8a;">${calc.totalVat.toLocaleString()}원</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;color:#475569;background:#f8fafc;padding:7px 10px;border-radius:6px;border:1px solid #e2e8f0;">
+              <div><strong>입금 계좌:</strong> ${SUPPLIER_INFO.bank}</div>
+              <div><strong>증빙 구분:</strong> ${escapeHtml(c.taxType || '세금계산서')} ${c.taxNote ? `(${escapeHtml(c.taxNote)})` : ''}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStatementModal() {
+        const clients = getClientsList();
+        const c = clients.find(item => item.customerName === currentStmtClientName);
+        if (!c) return;
+
+        const calc = computeStatementData(c, currentStmtMode);
+        if (stmtTitleName) stmtTitleName.textContent = c.customerName;
+
+        if (btnStmtModeFirst && btnStmtModeRegular) {
+          const hasSetup = Number(c.setupFee || 0) > 0;
+          btnStmtModeFirst.style.display = hasSetup ? '' : 'none';
+          if (!hasSetup && currentStmtMode === 'first') currentStmtMode = 'regular';
+          btnStmtModeFirst.className = currentStmtMode === 'first' ? 'crm-btn primary' : 'crm-btn';
+          btnStmtModeRegular.className = currentStmtMode === 'regular' ? 'crm-btn primary' : 'crm-btn';
+        }
+
+        const taxType = c.taxType || ((c.paymentMethod || '').includes('현금영수증') ? '현금영수증' : ((c.paymentMethod || '').includes('현금') ? '현금 결제' : '세금계산서'));
+        if (stmtTaxBadge) {
+          stmtTaxBadge.textContent = taxType;
+          stmtTaxBadge.style.background = taxType === '세금계산서' ? '#dbeafe' : (taxType === '현금영수증' ? '#fef3c7' : '#f1f5f9');
+          stmtTaxBadge.style.color = taxType === '세금계산서' ? '#1d4ed8' : (taxType === '현금영수증' ? '#b45309' : '#475569');
+        }
+
+        const quickItems = [
+          { label: '사업자등록번호', value: c.businessNumber || '미등록' },
+          { label: '상호 (법인명)', value: c.customerName || '-' },
+          { label: '대표자명', value: c.representative || '-' },
+          { label: '수신 이메일', value: c.email || '미등록' },
+          { label: '공급가액 (VAT별도)', value: String(calc.totalSupply) },
+          { label: '합계금액 (VAT포함)', value: String(calc.grandTotal) }
+        ];
+        if (stmtQuickGrid) {
+          stmtQuickGrid.innerHTML = quickItems.map(item => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#fff;border:1px solid #dbeafe;border-radius:7px;padding:6px 9px;">
+              <div style="min-width:0;">
+                <div style="font-size:10.5px;color:#64748b;font-weight:600;">${item.label}</div>
+                <div style="font-size:12.5px;font-weight:800;color:${item.value === '미등록' ? '#dc2626' : '#0f172a'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.label.includes('금액') || item.label.includes('공급가액') ? Number(item.value).toLocaleString() + '원' : item.value)}</div>
+              </div>
+              <button type="button" class="btn-stmt-copy-item" data-copy="${escapeHtml(item.value)}" data-label="${escapeHtml(item.label)}" ${item.value === '미등록' || item.value === '-' ? 'disabled style="opacity:0.4;cursor:not-allowed;padding:3px 7px;font-size:11px;border-radius:5px;border:1px solid #cbd5e1;background:#f8fafc;"' : 'style="cursor:pointer;padding:3px 8px;font-size:11px;font-weight:700;border-radius:5px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;flex-shrink:0;"'}>복사</button>
+            </div>
+          `).join('');
+        }
+
+        const elBiz = document.getElementById('stmt-edit-bizno');
+        const elRep = document.getElementById('stmt-edit-rep');
+        const elEmail = document.getElementById('stmt-edit-email');
+        const elAddr = document.getElementById('stmt-edit-addr');
+        const elTaxType = document.getElementById('stmt-edit-taxtype');
+        const elTaxNote = document.getElementById('stmt-edit-taxnote');
+        if (elBiz) elBiz.value = c.businessNumber || '';
+        if (elRep) elRep.value = c.representative || '';
+        if (elEmail) elEmail.value = c.email || '';
+        if (elAddr) elAddr.value = c.address || '';
+        if (elTaxType) elTaxType.value = taxType;
+        if (elTaxNote) elTaxNote.value = c.taxNote || '';
+
+        if (stmtPreviewBox) {
+          stmtPreviewBox.innerHTML = buildStatementHtml(c, currentStmtMode);
+        }
+      }
+
+      window.openStatementModal = function(customerName) {
+        const clients = getClientsList();
+        const c = clients.find(item => item.customerName === customerName);
+        if (!c) return;
+        currentStmtClientName = customerName;
+        currentStmtMode = Number(c.setupFee || 0) > 0 ? 'first' : 'regular';
+        if (stmtEditPanel) stmtEditPanel.style.display = 'none';
+        renderStatementModal();
+        if (stmtModal) stmtModal.classList.add('active');
+      };
+
+      function closeStatementModal() {
+        if (stmtModal) stmtModal.classList.remove('active');
+      }
+
+      if (tableBody) {
+        tableBody.addEventListener('click', (e) => {
+          const btn = e.target.closest('.btn-open-statement');
+          if (btn) {
+            e.stopPropagation();
+            const cName = btn.getAttribute('data-client');
+            if (cName) window.openStatementModal(cName);
+          }
+        });
+      }
+
+      if (stmtQuickGrid) {
+        stmtQuickGrid.addEventListener('click', (e) => {
+          const btn = e.target.closest('.btn-stmt-copy-item');
+          if (btn && !btn.disabled) {
+            copyTextSafe(btn.getAttribute('data-copy'), btn.getAttribute('data-label'));
+          }
+        });
+      }
+
+      if (btnCloseStmtModal) btnCloseStmtModal.addEventListener('click', closeStatementModal);
+      if (btnStmtCloseBottom) btnStmtCloseBottom.addEventListener('click', closeStatementModal);
+      if (stmtModal) {
+        stmtModal.addEventListener('click', (e) => {
+          if (e.target === stmtModal) closeStatementModal();
+        });
+      }
+      if (btnStmtModeFirst) {
+        btnStmtModeFirst.addEventListener('click', () => { currentStmtMode = 'first'; renderStatementModal(); });
+      }
+      if (btnStmtModeRegular) {
+        btnStmtModeRegular.addEventListener('click', () => { currentStmtMode = 'regular'; renderStatementModal(); });
+      }
+      if (btnStmtEditToggle && stmtEditPanel) {
+        btnStmtEditToggle.addEventListener('click', () => {
+          stmtEditPanel.style.display = stmtEditPanel.style.display === 'none' ? 'block' : 'none';
+        });
+      }
+      if (btnStmtEditCancel && stmtEditPanel) {
+        btnStmtEditCancel.addEventListener('click', () => { stmtEditPanel.style.display = 'none'; });
+      }
+      if (btnStmtEditSave) {
+        btnStmtEditSave.addEventListener('click', () => {
+          let savedList = [];
+          try { savedList = JSON.parse(localStorage.getItem(CRM_STORAGE_KEY) || '[]'); } catch(e) { savedList = []; }
+          const updateData = {
+            customerName: currentStmtClientName,
+            businessNumber: (document.getElementById('stmt-edit-bizno')?.value || '').trim(),
+            representative: (document.getElementById('stmt-edit-rep')?.value || '').trim(),
+            email: (document.getElementById('stmt-edit-email')?.value || '').trim(),
+            address: (document.getElementById('stmt-edit-addr')?.value || '').trim(),
+            taxType: document.getElementById('stmt-edit-taxtype')?.value || '세금계산서',
+            taxNote: (document.getElementById('stmt-edit-taxnote')?.value || '').trim()
+          };
+          const idx = savedList.findIndex(item => item.customerName === currentStmtClientName);
+          if (idx >= 0) savedList[idx] = { ...savedList[idx], ...updateData };
+          else savedList.push(updateData);
+          localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(savedList));
+          if (stmtEditPanel) stmtEditPanel.style.display = 'none';
+          renderTable(searchInput ? searchInput.value : '');
+          renderStatementModal();
+          showStmtCopyToast('✓ 사업자정보 저장 완료');
+        });
+      }
+
+      if (btnStmtCopyAll) {
+        btnStmtCopyAll.addEventListener('click', () => {
+          const clients = getClientsList();
+          const c = clients.find(item => item.customerName === currentStmtClientName);
+          if (!c) return;
+          const calc = computeStatementData(c, currentStmtMode);
+          const summary = [
+            `[세금계산서 발행 정보 - ${c.customerName}]`,
+            `증빙유형: ${c.taxType || '세금계산서'}`,
+            `사업자등록번호: ${c.businessNumber || '미등록'}`,
+            `상호: ${c.customerName}`,
+            `대표자: ${c.representative || '-'}`,
+            `사업장주소: ${c.address || '-'}`,
+            `수신 이메일: ${c.email || '-'}`,
+            `공급가액: ${calc.totalSupply.toLocaleString()}원`,
+            `부가세(10%): ${calc.totalVat.toLocaleString()}원`,
+            `합계금액: ${calc.grandTotal.toLocaleString()}원`,
+            c.taxNote ? `메모: ${c.taxNote}` : ''
+          ].filter(Boolean).join('\n');
+          copyTextSafe(summary, '홈택스용 전체 정보');
+        });
+      }
+
+      if (btnStmtPrint) {
+        btnStmtPrint.addEventListener('click', () => {
+          const clients = getClientsList();
+          const c = clients.find(item => item.customerName === currentStmtClientName);
+          if (!c) return;
+          const htmlBody = buildStatementHtml(c, currentStmtMode);
+          const win = window.open('', '_blank', 'width=860,height=980');
+          if (!win) { alert('팝업 차단을 해제한 뒤 다시 눌러주세요.'); return; }
+          win.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${escapeHtml(c.customerName)}_거래명세표</title><style>@page{size:A4 portrait;margin:14mm;}body{margin:0;padding:18px;font-family:'Pretendard','Noto Sans KR',sans-serif;}@media print{body{padding:0;}}</style></head><body>${htmlBody}<div style="margin-top:26px;text-align:right;font-size:13px;font-weight:700;color:#0f172a;">위 금액을 정히 영수(청구)합니다. &nbsp;&nbsp; 투어티플레이스 대표 정성윤 (인)</div><script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+          win.document.close();
+        });
+      }
+
+      const btnExportHometaxCsv = document.getElementById('btn-export-hometax-csv');
+      if (btnExportHometaxCsv) {
+        btnExportHometaxCsv.addEventListener('click', () => {
+          const clients = getClientsList();
+          const headers = ['No', '증빙유형', '사업자등록번호', '상호', '대표자', '사업장주소', '수신이메일', '작성일자', '품목', '첫달공급가액', '첫달부가세', '첫달합계', '월정기공급가액', '월정기부가세', '월정기합계', '비고'];
+          let csv = '\uFEFF' + headers.join(',') + '\n';
+          clients.forEach(c => {
+            const firstCalc = computeStatementData(c, Number(c.setupFee || 0) > 0 ? 'first' : 'regular');
+            const regCalc = computeStatementData(c, 'regular');
+            const row = [
+              c.no,
+              `"${(c.taxType || '세금계산서').replace(/"/g, '""')}"`,
+              `"${(c.businessNumber || '').replace(/"/g, '""')}"`,
+              `"${(c.customerName || '').replace(/"/g, '""')}"`,
+              `"${(c.representative || '').replace(/"/g, '""')}"`,
+              `"${(c.address || '').replace(/"/g, '""')}"`,
+              `"${(c.email || '').replace(/"/g, '""')}"`,
+              `"${(c.startDate || '').replace(/"/g, '""')}"`,
+              `"${(c.planType || 'DNA AI SNS 자동 홍보').replace(/"/g, '""')}"`,
+              firstCalc.totalSupply,
+              firstCalc.totalVat,
+              firstCalc.grandTotal,
+              regCalc.totalSupply,
+              regCalc.totalVat,
+              regCalc.grandTotal,
+              `"${(c.taxNote || c.paymentMethod || '').replace(/"/g, '""')}"`
+            ];
+            csv += row.join(',') + '\n';
+          });
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `DNA_AI_홈택스_세금계산서_발행목록_${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
         });
       }
 
@@ -5686,100 +6201,4 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <strong style="font-size:14.5px;color:#92400e;">알프스투어&amp;골프 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 준비</span>
-            </div>
-            <p style="margin:0;font-size:12px;color:#78350f;">꿈같은 여행 · SNS-Threads 자동화</p>
-          </div>
-          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
-        </a>
-        <a class="vip-hub-card" data-name="에버투어 VIP 전용관 종합여행 현장체험학습 에버랜드 대전 여행사" href="https://growth.104-207-80-198.sslip.io/ever-tour/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <strong style="font-size:14.5px;color:#92400e;">에버투어 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 준비</span>
-            </div>
-            <p style="margin:0;font-size:12px;color:#78350f;">대전·세종 에버랜드 투어 · SNS-Threads 자동화</p>
-          </div>
-          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
-        </a>
-        <a class="vip-hub-card" data-name="대전하수구막힘 VIP 전용관 배관 하수구 설비 대전" href="https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <strong style="font-size:14.5px;color:#92400e;">대전하수구막힘 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">온보딩 중</span>
-            </div>
-            <p style="margin:0;font-size:12px;color:#78350f;">대전하수구막힘 · SNS-Threads 자동화</p>
-          </div>
-          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function() {
-      const modal = document.getElementById('vip-hub-modal');
-      const openBtn = document.getElementById('btn-open-vip-hub');
-      const closeBtn = document.getElementById('btn-close-vip-hub');
-      const searchInput = document.getElementById('vip-hub-search');
-      if (openBtn && modal) {
-        openBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          modal.style.display = 'flex';
-          if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); }
-        });
-      }
-      if (closeBtn && modal) {
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-      }
-      if (modal) {
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-      }
-      if (searchInput) {
-        searchInput.addEventListener('input', () => {
-          const q = searchInput.value.trim().toLowerCase();
-          document.querySelectorAll('.vip-hub-card').forEach((card) => {
-            const txt = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
-            card.style.display = (!q || txt.includes(q)) ? 'flex' : 'none';
-          });
-        });
-      }
-    })();
-  </script>
-  <script>
-  (function () {
-    const INDUSTRY_HINTS = {
-      travel: { label: '✈️ 여행사 (초간단 3문항)', p1: '예: 30년 동안 대전 한자리에서 여행업을 지켜온 진심과 철학...', p2: '1. 대전 여행사\n2. 세종 에버랜드 버스\n3. 수험생 겨울 이벤트' },
-      academy: { label: '🥋 태권도 · 학원 (초간단 3문항)', p1: '예: 아이를 아버지 같은 마음으로 가르치는 교육 철학...', p2: '1. 대전 동구 태권도\n2. 천동 효동 태권도\n3. 인성교육 체력단련' },
-      food: { label: '🍽️ 외식업 · 카페 (초간단 3문항)', p1: '예: 내 가족이 먹는다는 마음으로 매일 손질하는 식재료 고집...', p2: '1. 둔산동 양갈비 맛집\n2. 대전 회식 룸식당\n3. 둔산동 데이트 맛집' },
-      clinic: { label: '🏥 병의원 · 클리닉 (초간단 3문항)', p1: '예: 과잉진료 없이 자연치아 보존을 최우선으로 하는 1:1 책임 진료...', p2: '1. 둔산동 치과\n2. 대전 수면임플란트\n3. 무삭제 라미네이트' },
-      beauty: { label: '💇 뷰티 · 미용 (초간단 3문항)', p1: '예: 고객 한 분의 두상·모질에 맞춘 1:1 전담 케어 철학...', p2: '1. 대전 미용실 추천\n2. 둔산동 레이어드컷\n3. 복구펌 전문' },
-      fitness: { label: '🧘 필라테스 · 피트니스 (초간단 3문항)', p1: '예: 통증 없는 바른 체형과 지속 가능한 운동 습관 지도 철학...', p2: '1. 대전 기구필라테스\n2. 1:1 개인 PT\n3. 체형교정 운동' },
-      retail: { label: '🛍️ 소매 · 유통 (초간단 3문항)', p1: '예: 직접 검수한 정품·고품질 상품만 정직하게 제안하는 원칙...', p2: '1. 대전 편집샵\n2. 지역 특산 선물세트\n3. 오프라인 쇼룸' },
-      pro: { label: '💼 전문직 · 컨설팅 (초간단 3문항)', p1: '예: 의뢰인의 리스크를 먼저 짚고 끝까지 책임지는 실무 철학...', p2: '1. 대전 세무사/법무사\n2. 기업 자문 컨설팅\n3. 상속·증여 상담' }
-    };
-    window.__applyIndustryMode = function (mode) {
-      const cards = Array.from(document.querySelectorAll('.ob-module-card')).filter(c => c.querySelector('.ob-module-num'));
-      const heading = document.getElementById('ob-checklist-heading');
-      const storyEl = document.getElementById('ob-story');
-      const kwEl = document.getElementById('ob-keywords');
-      const isSimple = mode && mode !== 'all';
-      cards.forEach((card) => {
-        const num = parseInt((card.querySelector('.ob-module-num')?.textContent || '0').trim(), 10);
-        card.style.display = (!isSimple || num <= 3) ? '' : 'none';
-      });
-      if (heading) {
-        heading.textContent = isSimple
-          ? '현장 사전 상담 체크리스트 — ' + (INDUSTRY_HINTS[mode]?.label || '초간단 3문항') + ' 활성화'
-          : '현장 사전 상담 체크리스트 (업종별 3문항 / 전체 10선)';
-      }
-      if (isSimple && INDUSTRY_HINTS[mode]) {
-        if (storyEl) storyEl.placeholder = INDUSTRY_HINTS[mode].p1;
-        if (kwEl) kwEl.placeholder = INDUSTRY_HINTS[mode].p2;
-      }
-    };
-  })();
-</script>
+        <a class="vip-hub-card" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;just
