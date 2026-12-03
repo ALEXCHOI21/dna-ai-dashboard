@@ -2011,7 +2011,7 @@
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
         <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
-          <span><strong style="color:#b45309;">👑 고객사 VIP 전용관 허브 (5개사 등록 · 2개사 운영)</strong><br><small style="color:#92400e;">디에르·양식당 운영 · 용인대·알프스 온보딩</small></span>
+          <span><strong style="color:#b45309;">👑 고객사 VIP 전용관 허브 (6개사 등록 · 2개사 운영)</strong><br><small style="color:#92400e;">디에르·양식당 운영 · 용인대·알프스·에버투어·대전하수구막힘 온보딩</small></span>
           <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
         <a class="service-link" href="http://104.207.80.198/" target="_blank" rel="noopener noreferrer" style="display:none;">
@@ -6201,4 +6201,80 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;just
+        <a class="vip-hub-card" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#0f172a;">알프스투어&amp;골프 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#64748b;">골프·해외투어 전문 · SNS 자동화 준비</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
+        </a>
+        <a class="vip-hub-card" data-name="에버투어 (주)에버투어 VIP 전용관 여행 현장체험학습 단체여행" href="https://growth.104-207-80-198.sslip.io/ever-tour/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#0f172a;">㈜에버투어 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#64748b;">현장체험학습·단체여행 · SNS 자동화 준비</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
+        </a>
+        <a class="vip-hub-card" data-name="대전하수구막힘 VIP 전용관 설비 배관 하수구 대전" href="https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:14.5px;color:#0f172a;">대전하수구막힘 VIP 전용관</strong>
+              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+            </div>
+            <p style="margin:0;font-size:12px;color:#64748b;">대전 배관·하수구 긴급출동 · SNS 자동화 준비</p>
+          </div>
+          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const modal = document.getElementById('vip-hub-modal');
+      const openBtn = document.getElementById('btn-open-vip-hub');
+      const closeBtn = document.getElementById('btn-close-vip-hub');
+      const searchInput = document.getElementById('vip-hub-search');
+      function openModal() {
+        if (!modal) return;
+        modal.style.display = 'flex';
+        if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); searchInput.focus(); }
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.style.display = 'none';
+        if (window.location.hash === '#vip-hub') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal();
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') closeModal(); });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('#vip-hub-list .vip-hub-card').forEach(card => {
+            const hay = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
+            card.style.display = (!q || hay.includes(q)) ? 'flex' : 'none';
+          });
+        });
+      }
+      if (window.location.hash === '#vip-hub') openModal();
+      window.addEventListener('hashchange', () => { if (window.location.hash === '#vip-hub') openModal(); });
+    })();
+  </script>
+</body>
+</html>
