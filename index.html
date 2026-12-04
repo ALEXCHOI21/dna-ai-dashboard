@@ -2011,9 +2011,27 @@
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
         <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
-          <span><strong style="color:#b45309;">👑 고객사 VIP 전용관 허브 (6개사 등록 · 2개사 운영)</strong><br><small style="color:#92400e;">디에르·양식당 운영 · 용인대·알프스·에버투어·대전하수구막힘 온보딩</small></span>
+          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (실시간 집계 중...)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘 온보딩</small></span>
           <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
+        <script>
+        (function(){
+          var VIP_NAMES = ['디에르치과','양식당','용인대현대태권도','알프스투어&골프','(주)에버투어','대전하수구막힘'];
+          var SHORT = {'디에르치과':'디에르','양식당':'양식당','용인대현대태권도':'용인대','알프스투어&골프':'알프스','(주)에버투어':'에버투어','대전하수구막힘':'대전하수구막힘'};
+          fetch('https://bxtrfsjcxknmbopctvaw.supabase.co/functions/v1/growth-platform?action=monitor_status')
+            .then(function(r){ return r.ok ? r.json() : null; })
+            .then(function(rows){
+              if(!Array.isArray(rows)) return;
+              var matched = rows.filter(function(c){ return VIP_NAMES.indexOf(c.name) !== -1; });
+              var activeList = matched.filter(function(c){ return c.active; }).map(function(c){ return SHORT[c.name] || c.name; });
+              var waitList = matched.filter(function(c){ return !c.active; }).map(function(c){ return SHORT[c.name] || c.name; });
+              var t = document.getElementById('vip-hub-title');
+              var d = document.getElementById('vip-hub-desc');
+              if(t) t.textContent = '👑 고객사 VIP 전용관 허브 (' + matched.length + '개사 등록 · ' + activeList.length + '개사 운영)';
+              if(d) d.textContent = (activeList.length ? activeList.join('·') + ' 운영' : '') + (activeList.length && waitList.length ? ' · ' : '') + (waitList.length ? waitList.join('·') + ' 대기/온보딩' : '');
+            }).catch(function(){});
+        })();
+        </script>
         <a class="service-link" href="http://104.207.80.198/" target="_blank" rel="noopener noreferrer" style="display:none;">
           <span><strong>DNA Mobility 실서버</strong><br><small>대전↔서울 40석 셔틀 MVP</small></span>
           <span class="launch">가동 중 (200) · 고도화 시나리오 대기 · 열기 ↗</span>
