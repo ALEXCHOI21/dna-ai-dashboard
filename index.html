@@ -2029,6 +2029,26 @@
               var d = document.getElementById('vip-hub-desc');
               if(t) t.textContent = '👑 고객사 VIP 전용관 허브 (' + matched.length + '개사 등록 · ' + activeList.length + '개사 운영)';
               if(d) d.textContent = (activeList.length ? activeList.join('·') + ' 운영' : '') + (activeList.length && waitList.length ? ' · ' : '') + (waitList.length ? waitList.join('·') + ' 대기/온보딩' : '');
+              var byName = {};
+              matched.forEach(function(c){ byName[c.name] = c; });
+              document.querySelectorAll('#vip-hub-list a.vip-hub-card[data-client-name]').forEach(function(card){
+                var c = byName[card.getAttribute('data-client-name')];
+                var badge = card.querySelector('.vip-status-badge');
+                if(!c || !badge) return;
+                if(c.active){
+                  badge.textContent = '운영 중';
+                  badge.style.background = '#dcfce7';
+                  badge.style.color = '#166534';
+                } else if(c.last_error){
+                  badge.textContent = '점검 필요';
+                  badge.style.background = '#fee2e2';
+                  badge.style.color = '#991b1b';
+                } else {
+                  badge.textContent = c.threads_name ? '대기 중' : '온보딩';
+                  badge.style.background = '#fef3c7';
+                  badge.style.color = '#92400e';
+                }
+              });
             }).catch(function(){});
         })();
         </script>
@@ -6200,63 +6220,63 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
         <input type="text" id="vip-hub-search" placeholder="🔍 고객사명 또는 업종 검색 (예: 디에르, 양식당, 태권도)..." style="width:100%;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;box-sizing:border-box;">
       </div>
       <div id="vip-hub-list" style="padding:18px 22px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">
-        <a class="vip-hub-card" data-name="디에르 VIP 전용관 치과의원 수면임플란트" href="https://growth.104-207-80-198.sslip.io/dier/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="디에르치과" data-name="디에르 VIP 전용관 치과의원 수면임플란트" href="https://growth.104-207-80-198.sslip.io/dier/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">디에르 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
             </div>
             <p style="margin:0;font-size:12px;color:#64748b;">SNS 자동화 SaaS · 디에르치과 단독관</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="양식당 VIP 전용관 육류 고기요리 다이닝" href="https://growth.104-207-80-198.sslip.io/yangsikdang/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="양식당" data-name="양식당 VIP 전용관 육류 고기요리 다이닝" href="https://growth.104-207-80-198.sslip.io/yangsikdang/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">양식당 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
             </div>
             <p style="margin:0;font-size:12px;color:#64748b;">40편 승인 · 실물사진 23장 · 자동 보충</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="용인대현대태권도 VIP 전용관 대전 태권도" href="https://growth.104-207-80-198.sslip.io/yongindae-hyundai/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="용인대현대태권도" data-name="용인대현대태권도 VIP 전용관 대전 태권도" href="https://growth.104-207-80-198.sslip.io/yongindae-hyundai/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #fde68a;border-radius:10px;text-decoration:none;background:#fffbeb;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#92400e;">용인대현대태권도 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 준비</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">대기 중</span>
             </div>
             <p style="margin:0;font-size:12px;color:#78350f;">대전 용인대 현대태권도 · SNS-Threads 자동화</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="알프스투어&골프" data-name="알프스투어&골프 꿈같은 여행 VIP 전용관 골프투어 대전 여행사" href="https://growth.104-207-80-198.sslip.io/alps/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">알프스투어&amp;골프 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
             </div>
-            <p style="margin:0;font-size:12px;color:#64748b;">골프·해외투어 전문 · SNS 자동화 준비</p>
+            <p style="margin:0;font-size:12px;color:#64748b;">골프·해외투어 전문 · SNS 자동화 운영</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="에버투어 (주)에버투어 VIP 전용관 여행 현장체험학습 단체여행" href="https://growth.104-207-80-198.sslip.io/ever-tour/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="(주)에버투어" data-name="에버투어 (주)에버투어 VIP 전용관 여행 현장체험학습 단체여행" href="https://growth.104-207-80-198.sslip.io/ever-tour/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">㈜에버투어 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;">운영 중</span>
             </div>
-            <p style="margin:0;font-size:12px;color:#64748b;">현장체험학습·단체여행 · SNS 자동화 준비</p>
+            <p style="margin:0;font-size:12px;color:#64748b;">현장체험학습·에버랜드 정기버스 · 12월 자동화 운영</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-name="대전하수구막힘 으랏차차토탈클린 뚫어박 care_clean8730 VIP 전용관 설비 배관 하수구 대전" href="https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="대전하수구막힘" data-name="대전하수구막힘 으랏차차토탈클린 뚫어박 care_clean8730 VIP 전용관 설비 배관 하수구 대전" href="https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">대전하수구막힘 VIP 전용관</strong>
-              <span style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
+              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
             </div>
-            <p style="margin:0;font-size:12px;color:#64748b;">으랏차차토탈클린(뚫어박) · @care_clean8730 · SNS 자동화 준비</p>
+            <p style="margin:0;font-size:12px;color:#64748b;">으랏차차토탈클린(뚫어박) · @care_clean8730 · 원고 7건 검토 대기</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
