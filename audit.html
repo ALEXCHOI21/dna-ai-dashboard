@@ -2441,7 +2441,7 @@
       <div class="no-print" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;box-shadow:0 4px 15px -3px rgba(15,23,42,0.06);margin-bottom:24px;">
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <input type="text" id="audit-input-url" placeholder="카카오맵, 네이버 플레이스, 또는 구글 지도 링크를 입력하세요 (예: https://place.map.kakao.com/503157844)" 
-                 value="https://place.map.kakao.com/26912720"
+                 value="대전 동구 용인대현대태권도"
                  style="flex:1;min-width:260px;padding:12px 16px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s;" />
           <select id="audit-actual-industry" title="실제 업종 선택 (추상적 상호명 판별용)"
                   style="padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;font-weight:600;color:#0f172a;background:#f8fafc;cursor:pointer;">
@@ -2472,7 +2472,7 @@
           <span style="font-weight:700;color:#0f172a;">⚡ 빠른 프리셋 매장:</span>
           <button type="button" class="audit-preset-btn active" data-url="https://place.map.kakao.com/26912720" data-name="용인대현대태권도"
                   style="background:#fefce8;border:1px solid #fde047;color:#854d0e;font-weight:700;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;">
-            🥋 [대전동구효동] 용인대현대태권도 (태권도장)
+            🥋 [대전동구천동] 용인대현대태권도 (태권도장)
           </button>
           <button type="button" class="audit-preset-btn" data-url="https://place.map.kakao.com/503157844" data-name="신라고등어"
                   style="background:#f0fdf4;border:1px solid #86efac;color:#166534;font-weight:700;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:12px;">
@@ -7890,6 +7890,13 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
   </script>
 <script>
   (function() {
+    const isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
+    function notifyHeight() {
+      if (!isEmbed || window.parent === window) return;
+      const sec = document.getElementById('section-audit');
+      const h = Math.max(sec ? sec.scrollHeight + 48 : 0, document.body.scrollHeight + 32, 900);
+      window.parent.postMessage({ type: 'DNA_AUDIT_HEIGHT', height: h }, '*');
+    }
     function activateAuditOnly() {
       const auditBtn = document.querySelector('[data-tab="audit"]');
       if (auditBtn) auditBtn.click();
@@ -7902,18 +7909,43 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           s.style.display = 'none';
         }
       });
-      const tabNav = document.querySelector('.tab-nav, .tabs, [role="tablist"]');
-      if (tabNav) {
-        tabNav.innerHTML = '<a href="./index.html" class="tab-btn" style="text-decoration:none;color:#141312;font-weight:800;border-color:#d5cebe;background:#fff;">← 통합 대시보드로 돌아가기</a><span class="tab-btn active" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;cursor:default;">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</span>';
+      // Move footer to bottom of main if present
+      const main = document.querySelector('main');
+      const footer = document.querySelector('footer[role="contentinfo"], footer');
+      if (main && footer) main.appendChild(footer);
+
+      if (isEmbed) {
+        document.querySelectorAll('header, .hero, .tab-bar, .tab-nav, .tabs, [role="tablist"], footer').forEach(el => {
+          el.style.display = 'none';
+        });
+        document.body.style.background = 'transparent';
+        if (main) {
+          main.style.padding = '4px 0 24px 0';
+          main.style.maxWidth = '100%';
+          main.style.margin = '0';
+        }
+      } else {
+        const tabNav = document.querySelector('.tab-nav, .tabs, [role="tablist"]');
+        if (tabNav) {
+          tabNav.innerHTML = '<a href="./index.html" class="tab-btn" style="text-decoration:none;color:#141312;font-weight:800;border-color:#d5cebe;background:#fff;">← 통합 대시보드로 돌아가기</a><span class="tab-btn active" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;cursor:default;">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</span>';
+        }
       }
       document.title = '⚡ DNA AI 1초 사전정밀진단기 (3대 지도 · GEO/AEO)';
+      notifyHeight();
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => setTimeout(activateAuditOnly, 30));
     } else {
       setTimeout(activateAuditOnly, 30);
     }
-    window.addEventListener('load', () => setTimeout(activateAuditOnly, 50));
+    window.addEventListener('load', () => {
+      setTimeout(activateAuditOnly, 50);
+      if (isEmbed && typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => notifyHeight());
+        ro.observe(document.body);
+      }
+      if (isEmbed) setInterval(notifyHeight, 800);
+    });
   })();
 </script>
 </body>

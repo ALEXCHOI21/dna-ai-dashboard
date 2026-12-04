@@ -1918,7 +1918,7 @@
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all">🚀 전체 한눈에 보기</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="crm" style="color:#1d4ed8;font-weight:800;border-color:#93c5fd;background:#eff6ff;box-shadow:0 1px 3px rgba(37,99,235,0.12);">🔒 고객사 통합 관리 대장 (CRM &amp; 영업이익)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spending" style="display:none;color:#059669;font-weight:800;border-color:#6ee7b7;background:#ecfdf5;box-shadow:0 1px 3px rgba(16,185,129,0.15);">🎯 상권 소비패턴 &amp; 비포마케팅</button>
-        <a href="./audit.html" target="_blank" rel="noopener noreferrer" class="tab-btn" style="text-decoration:none;color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,0.15);">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI) ↗</a>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="audit" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,0.15);">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="onboarding" style="display:none;color:#c2410c;font-weight:800;border-color:#fb923c;background:#fff7ed;box-shadow:0 1px 3px rgba(194,65,12,0.12);">📝 현장 3대 사전 상담 &amp; 온보딩 (구글 드라이브 연동)</button>
 
       </div>
@@ -2806,7 +2806,18 @@
     </section>
 
   <!-- SECTION: D-2 ONBOARDING STUDIO -->
-<section class="dash-section hidden" data-section="onboarding" id="section-onboarding">
+<section class="dash-section hidden" data-section="audit" id="section-audit" style="padding:0;">
+      <iframe id="audit-embed-frame" src="./audit.html?embed=1&amp;v=261204b" title="DNA AI 1초 사전정밀진단기" style="width:100%;height:1400px;min-height:1100px;border:none;border-radius:16px;background:transparent;display:block;" loading="lazy"></iframe>
+    </section>
+    <script>
+      window.addEventListener('message', function(e) {
+        if (e.data && e.data.type === 'DNA_AUDIT_HEIGHT' && typeof e.data.height === 'number') {
+          var f = document.getElementById('audit-embed-frame');
+          if (f) f.style.height = Math.max(1000, Math.ceil(e.data.height)) + 'px';
+        }
+      });
+    </script>
+    <section class="dash-section hidden" data-section="onboarding" id="section-onboarding">
   <div class="onboarding-wrap">
 
     <!-- 1. DANI Mascot Interactive Welcome Card -->
@@ -3278,7 +3289,7 @@
           });
           sections.forEach((sec) => {
             const key = sec.getAttribute('data-section');
-            const hide = (target === 'all') ? (key === 'crm' || key === 'spending' || key === 'onboarding') : (key !== target); sec.classList.toggle('hidden', hide);
+            const hide = (target === 'all') ? (key === 'crm' || key === 'spending' || key === 'onboarding' || key === 'audit') : (key !== target); sec.classList.toggle('hidden', hide);
           });
         });
       });
