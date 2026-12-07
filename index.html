@@ -4133,9 +4133,9 @@
 
       // 데이터 로드 & 전자계약 자동 머지 (테스트 계약 건 제외 및 대장 관리)
       function getClientsList() {
-        if (!localStorage.getItem('dna_crm_cleaned_20261206_v3')) {
+        if (!localStorage.getItem('dna_crm_cleaned_20261208_v4')) {
           localStorage.removeItem(CRM_STORAGE_KEY);
-          localStorage.setItem('dna_crm_cleaned_20261206_v3', '1');
+          localStorage.setItem('dna_crm_cleaned_20261208_v4', '1');
         }
         let savedList = [];
         try {
@@ -4143,7 +4143,7 @@
         } catch (e) { savedList = []; }
 
         // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건 1회성 정리
-        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG'];
+        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG', '필라'];
         const cleanedSaved = savedList.filter(c => {
           if (!c || !c.customerName) return false;
           const name = c.customerName.trim();
@@ -4739,7 +4739,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
 
           const officialNames = new Set(officialClients.map(c => c.customerName));
           const savedMap = new Map(savedList.map(c => [c.customerName, c]));
-          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh'];
+          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh', '필라'];
           let addedOrUpdated = 0;
 
           data.contracts.forEach(item => {
