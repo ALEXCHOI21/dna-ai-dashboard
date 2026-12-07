@@ -1917,6 +1917,7 @@
       <div class="tab-bar" role="tablist">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all">🚀 전체 한눈에 보기</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="crm" style="color:#1d4ed8;font-weight:800;border-color:#93c5fd;background:#eff6ff;box-shadow:0 1px 3px rgba(37,99,235,0.12);">🔒 고객사 통합 관리 대장 (CRM &amp; 영업이익)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="schedule" style="color:#6d28d9;font-weight:800;border-color:#c4b5fd;background:#f5f3ff;box-shadow:0 1px 3px rgba(109,40,217,0.12);">📅 12월 스케줄 (사내 공유)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spending" style="display:none;color:#059669;font-weight:800;border-color:#6ee7b7;background:#ecfdf5;box-shadow:0 1px 3px rgba(16,185,129,0.15);">🎯 상권 소비패턴 &amp; 비포마케팅</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="audit" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,0.15);">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="onboarding" style="display:none;color:#c2410c;font-weight:800;border-color:#fb923c;background:#fff7ed;box-shadow:0 1px 3px rgba(194,65,12,0.12);">📝 현장 3대 사전 상담 &amp; 온보딩 (구글 드라이브 연동)</button>
@@ -2011,44 +2012,68 @@
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
         <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
-          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (6개사 등록 · 4개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘 대기/온보딩</small></span>
+          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (7개사 등록 · 4개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘·바른길치과 대기/온보딩</small></span>
           <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
         <script>
         (function(){
-          var VIP_NAMES = ['디에르치과','양식당','용인대현대태권도','알프스투어&골프','(주)에버투어','대전하수구막힘'];
-          var SHORT = {'디에르치과':'디에르','양식당':'양식당','용인대현대태권도':'용인대','알프스투어&골프':'알프스','(주)에버투어':'에버투어','대전하수구막힘':'대전하수구막힘'};
+          var EXCLUDED = ['한영컴퍼니','플랫폼 검증 전용 업체','DANI AI'];
+          var SHORT = {'디에르치과':'디에르','양식당':'양식당','용인대현대태권도':'용인대','알프스투어&골프':'알프스','(주)에버투어':'에버투어','대전하수구막힘':'대전하수구막힘','바른길치과':'바른길치과'};
+          function badgeMeta(c){
+            if(c.active) return { text:'운영 중', bg:'#dcfce7', fg:'#166534' };
+            if(c.last_error) return { text:'점검 필요', bg:'#fee2e2', fg:'#991b1b' };
+            return { text: c.threads_name ? '대기 중' : '온보딩', bg:'#fef3c7', fg:'#92400e' };
+          }
+          function escHtml(s){
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+              return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+            });
+          }
           fetch('https://growth.104-207-80-198.sslip.io/api/growth-platform?action=monitor_status')
             .then(function(r){ return r.ok ? r.json() : null; })
             .then(function(rows){
               if(!Array.isArray(rows)) return;
-              var matched = rows.filter(function(c){ return VIP_NAMES.indexOf(c.name) !== -1; });
+              var matched = rows.filter(function(c){
+                return c && c.name && EXCLUDED.indexOf(c.name) === -1 && !/테스트|test|sample/i.test(c.name);
+              });
               var activeList = matched.filter(function(c){ return c.active; }).map(function(c){ return SHORT[c.name] || c.name; });
               var waitList = matched.filter(function(c){ return !c.active; }).map(function(c){ return SHORT[c.name] || c.name; });
               var t = document.getElementById('vip-hub-title');
               var d = document.getElementById('vip-hub-desc');
               if(t) t.textContent = '👑 고객사 VIP 전용관 허브 (' + matched.length + '개사 등록 · ' + activeList.length + '개사 운영)';
-              if(d) d.textContent = (activeList.length ? activeList.join('·') + ' 운영' : '') + (activeList.length && waitList.length ? ' · ' : '') + (waitList.length ? waitList.join('·') + ' 대기/온보딩' : '');
+              if(d) d.textContent = (activeList.length ? activeList.join('·') + ' 운영' : '') + (activeList.length && waitList.length ? ' · ' : '') + (waitList.length ? waitList.join('·') + ' 대기/점검' : '');
               var byName = {};
               matched.forEach(function(c){ byName[c.name] = c; });
+              var existingNames = {};
+              var hubList = document.getElementById('vip-hub-list');
               document.querySelectorAll('#vip-hub-list a.vip-hub-card[data-client-name]').forEach(function(card){
-                var c = byName[card.getAttribute('data-client-name')];
+                var cname = card.getAttribute('data-client-name');
+                existingNames[cname] = true;
+                var c = byName[cname];
                 var badge = card.querySelector('.vip-status-badge');
                 if(!c || !badge) return;
-                if(c.active){
-                  badge.textContent = '운영 중';
-                  badge.style.background = '#dcfce7';
-                  badge.style.color = '#166534';
-                } else if(c.last_error){
-                  badge.textContent = '점검 필요';
-                  badge.style.background = '#fee2e2';
-                  badge.style.color = '#991b1b';
-                } else {
-                  badge.textContent = c.threads_name ? '대기 중' : '온보딩';
-                  badge.style.background = '#fef3c7';
-                  badge.style.color = '#92400e';
-                }
+                var bm = badgeMeta(c);
+                badge.textContent = bm.text;
+                badge.style.background = bm.bg;
+                badge.style.color = bm.fg;
               });
+              if(hubList){
+                matched.forEach(function(c){
+                  if(existingNames[c.name]) return;
+                  var bm = badgeMeta(c);
+                  var a = document.createElement('a');
+                  a.className = 'vip-hub-card';
+                  a.setAttribute('data-client-name', c.name);
+                  a.setAttribute('data-name', c.name + ' VIP 전용관 ' + (c.threads_name || '신규 온보딩'));
+                  a.href = 'https://growth.104-207-80-198.sslip.io/monitor/';
+                  a.target = '_blank';
+                  a.rel = 'noopener noreferrer';
+                  a.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #93c5fd;border-radius:10px;text-decoration:none;background:#f8fbff;transition:all 0.15s;';
+                  var sub = (c.threads_name ? '@' + c.threads_name + ' · ' : '스레드 연동 대기 · ') + '실시간 자동 등록 신규 고객사';
+                  a.innerHTML = '<div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><strong style="font-size:14.5px;color:#0f172a;">' + escHtml(c.name) + ' VIP 전용관</strong><span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:' + bm.bg + ';color:' + bm.fg + ';font-weight:700;">' + bm.text + '</span></div><p style="margin:0;font-size:12px;color:#475569;">' + escHtml(sub) + '</p></div><span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">모니터링/전용관 확인 ↗</span>';
+                  hubList.appendChild(a);
+                });
+              }
             }).catch(function(){});
         })();
         </script>
@@ -2529,6 +2554,313 @@
         </div>
 
       </div>
+    </section>
+
+    <!-- ============================================================================== -->
+    <!-- SECTION: INTERNAL DECEMBER 2026 SCHEDULE (FAMILY SHARED CALENDAR)              -->
+    <!-- ============================================================================== -->
+    <section class="dash-section hidden" data-section="schedule" id="section-schedule">
+      <style>
+        .sched-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:22px; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+        .sched-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+        .sched-view-group { display:inline-flex; background:#f1f5f9; border-radius:10px; padding:4px; gap:4px; }
+        .sched-view-btn { border:none; background:transparent; padding:7px 14px; border-radius:8px; font-size:13px; font-weight:700; color:#475569; cursor:pointer; transition:all .15s; }
+        .sched-view-btn.active { background:#6d28d9; color:#fff; box-shadow:0 2px 6px rgba(109,40,217,0.25); }
+        .sched-filter-group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+        .sched-search { padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; min-width:190px; }
+        .sched-toggle-btn { padding:8px 12px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; font-size:12.5px; font-weight:700; color:#334155; cursor:pointer; }
+        .sched-toggle-btn.active { background:#ede9fe; border-color:#8b5cf6; color:#5b21b6; }
+        .sched-cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; }
+        .sched-cal-dow { text-align:center; font-size:12px; font-weight:800; padding:8px 4px; color:#475569; background:#f8fafc; border-radius:8px; }
+        .sched-cal-dow.sun { color:#dc2626; }
+        .sched-cal-dow.sat { color:#2563eb; }
+        .sched-cal-cell { min-height:102px; border:1px solid #e2e8f0; border-radius:10px; padding:7px; background:#fff; display:flex; flex-direction:column; gap:4px; transition:border-color .15s; }
+        .sched-cal-cell.empty { background:#f8fafc; border-style:dashed; border-color:#e2e8f0; }
+        .sched-cal-cell.today { border:2px solid #7c3aed; background:#faf5ff; }
+        .sched-cal-date { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; color:#1e293b; margin-bottom:2px; }
+        .sched-cal-date.sun { color:#dc2626; }
+        .sched-cal-date.sat { color:#2563eb; }
+        .sched-today-badge { font-size:10px; background:#7c3aed; color:#fff; padding:1px 6px; border-radius:999px; font-weight:800; }
+        .sched-chip { font-size:11px; line-height:1.3; padding:3px 6px; border-radius:6px; font-weight:700; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; border-left:3px solid #7c3aed; background:#f5f3ff; color:#4c1d95; }
+        .sched-chip.work { border-left-color:#2563eb; background:#eff6ff; color:#1e40af; }
+        .sched-chip.family { border-left-color:#db2777; background:#fdf2f8; color:#9d174d; }
+        .sched-chip.social { border-left-color:#d97706; background:#fffbeb; color:#92400e; }
+        .sched-chip:hover { filter:brightness(0.95); }
+        .sched-list { display:flex; flex-direction:column; gap:10px; }
+        .sched-list-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+        .sched-list-item.past { opacity:0.65; background:#f8fafc; }
+        .sched-list-item.today { border-color:#8b5cf6; background:#faf5ff; }
+        .sched-detail-box { margin-top:16px; padding:16px; border-radius:12px; background:#f8fafc; border:1px solid #cbd5e1; display:none; }
+        @media (max-width: 768px) {
+          .sched-cal-grid { gap:3px; }
+          .sched-cal-cell { min-height:74px; padding:4px; }
+          .sched-chip { font-size:10px; padding:2px 4px; }
+        }
+      </style>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📅 2026년 12월 대표 스케줄 (가족 일정공유 · 사내 전용)</h2>
+          <span class="section-note">Google Calendar [가족 일정공유] 2026-12-07 실측 동기화 · 총 31건 · 회사 내부 열람 전용</span>
+        </div>
+        <button type="button" id="btn-lock-schedule" style="display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-size:12.5px;font-weight:800;cursor:pointer;">🔒 스케줄 잠그기</button>
+      </div>
+
+      <!-- 사내 보안 게이트 -->
+      <div id="schedule-gate-locked" class="sched-card" style="text-align:center;padding:42px 24px;max-width:520px;margin:0 auto;">
+        <div style="font-size:40px;margin-bottom:10px;">🔐</div>
+        <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#1e293b;">사내 전용 12월 스케줄 보안 게이트</h3>
+        <p style="margin:0 0 20px;font-size:13.5px;color:#64748b;line-height:1.6;">
+          대표 개인·가족 공유 일정이 포함되어 있어 회사 내부 인가자만 열람할 수 있습니다.<br>
+          사내 보안 비밀번호를 입력해 주세요.
+        </p>
+        <div style="display:flex;justify-content:center;gap:8px;max-width:320px;margin:0 auto;">
+          <input type="password" id="schedule-pass-input" placeholder="사내 비밀번호 입력" style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;text-align:center;" />
+          <button type="button" id="btn-unlock-schedule" style="padding:10px 18px;border:none;border-radius:10px;background:#6d28d9;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">열람</button>
+        </div>
+      </div>
+
+      <!-- 인증 후 표시되는 12월 스케줄 본문 -->
+      <div id="schedule-content-unlocked" class="sched-card" style="display:none;">
+        <div class="sched-toolbar">
+          <div class="sched-view-group">
+            <button type="button" class="sched-view-btn active" data-sched-view="calendar">🗓️ 월간 캘린더</button>
+            <button type="button" class="sched-view-btn" data-sched-view="list">📋 리스트 보기</button>
+          </div>
+          <div class="sched-filter-group">
+            <input type="text" id="sched-search-input" class="sched-search" placeholder="일정·장소 검색..." />
+            <button type="button" id="sched-upcoming-toggle" class="sched-toggle-btn">📌 오늘(12/7) 이후만</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:12px;font-weight:700;color:#475569;">
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2563eb;margin-right:4px;"></span>강의·감독·외부업무</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#d97706;margin-right:4px;"></span>송년회·모임·회식</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#db2777;margin-right:4px;"></span>가족·개인 일정</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7c3aed;margin-right:4px;"></span>기타 일정</span>
+        </div>
+
+        <div id="sched-calendar-view"></div>
+        <div id="sched-list-view" class="sched-list" style="display:none;"></div>
+        <div id="sched-detail-box" class="sched-detail-box"></div>
+      </div>
+
+      <script>
+        (function() {
+          const DEC_2026_EVENTS = [
+            { date: '2026-12-01', endDate: '2026-12-01', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-02', endDate: '2026-12-02', time: '08:00 ~ 09:00', title: '회식', location: '', cat: 'social' },
+            { date: '2026-12-02', endDate: '2026-12-02', time: '08:20 ~ 12:00', title: '[시험감독] 3D프린터운용기능사 실기', location: '한국폴리텍대학 청주캠퍼스(대학본부)', cat: 'work' },
+            { date: '2026-12-03', endDate: '2026-12-03', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-03', endDate: '2026-12-03', time: '08:00 ~ 09:00', title: '연말 모임', location: '', cat: 'social' },
+            { date: '2026-12-04', endDate: '2026-12-04', time: '08:00 ~ 09:00', title: '제네시스 송년회', location: '', cat: 'social' },
+            { date: '2026-12-05', endDate: '2026-12-05', time: '08:00 ~ 09:00', title: '윤영 진료(조이병원)', location: '조이병원', cat: 'family' },
+            { date: '2026-12-05', endDate: '2026-12-05', time: '18:00 ~ 19:00', title: '모임 오후 6시', location: '', cat: 'social' },
+            { date: '2026-12-07', endDate: '2026-12-07', time: '종일', title: '심포지움, 회식', location: '', cat: 'social' },
+            { date: '2026-12-07', endDate: '2026-12-07', time: '종일', title: '과정평가형 제4회 외부평가 감독위원 (자동화설비산업기사)', location: '합덕제철고등학교', cat: 'work' },
+            { date: '2026-12-08', endDate: '2026-12-08', time: '19:00 ~ 20:00', title: '주형진 저녁 오후 7시', location: '', cat: 'social' },
+            { date: '2026-12-09', endDate: '2026-12-09', time: '08:00 ~ 09:00', title: '헌신자훈련7시반', location: '', cat: 'family' },
+            { date: '2026-12-10', endDate: '2026-12-10', time: '18:00 ~ 19:00', title: '동아마이스터고 송년회 오후 6시', location: '', cat: 'social' },
+            { date: '2026-12-11', endDate: '2026-12-11', time: '종일', title: '동탄 동문', location: '', cat: 'social' },
+            { date: '2026-12-12', endDate: '2026-12-12', time: '종일', title: '철도공단 송년회', location: '', cat: 'social' },
+            { date: '2026-12-14', endDate: '2026-12-14', time: '09:40 ~ 11:20', title: '내동중', location: '내동중학교', cat: 'work' },
+            { date: '2026-12-14', endDate: '2026-12-14', time: '18:00 ~ 19:00', title: '저녁 모임', location: '', cat: 'social' },
+            { date: '2026-12-15', endDate: '2026-12-15', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-15', endDate: '2026-12-15', time: '08:00 ~ 09:00', title: '저녁약속정란정현', location: '', cat: 'social' },
+            { date: '2026-12-16', endDate: '2026-12-16', time: '08:00 ~ 09:00', title: '헌신자훈련7시반', location: '', cat: 'family' },
+            { date: '2026-12-17', endDate: '2026-12-17', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-17', endDate: '2026-12-17', time: '종일', title: '청년브릿지 송년회', location: '', cat: 'social' },
+            { date: '2026-12-18', endDate: '2026-12-18', time: '종일', title: '심포지움, 회식', location: '', cat: 'social' },
+            { date: '2026-12-21', endDate: '2026-12-21', time: '14:30 ~ 20:30', title: '대전 × AI 120분 해커톤', location: 'IBS 기초과학연구원 과학문화센터 (대전 유성구 엑스포로 55)', cat: 'work' },
+            { date: '2026-12-22', endDate: '2026-12-22', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-22', endDate: '2026-12-24', time: '12/22 08:00 ~ 12/24 09:00', title: '한영 기말고사', location: '', cat: 'family' },
+            { date: '2026-12-24', endDate: '2026-12-24', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-27', endDate: '2026-12-27', time: '08:00 ~ 09:00 (오후5시)', title: '고메스퀘어 오후5시', location: '고메스퀘어', cat: 'family' },
+            { date: '2026-12-28', endDate: '2026-12-28', time: '종일', title: '장모님 생신', location: '', cat: 'family' },
+            { date: '2026-12-29', endDate: '2026-12-29', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' },
+            { date: '2026-12-31', endDate: '2026-12-31', time: '종일', title: '동아마이스터고 프로그래밍 수업', location: '', cat: 'work' }
+          ];
+
+          const TODAY_STR = '2026-12-07';
+          let schedAuthed = false;
+          let currentView = 'calendar';
+          let upcomingOnly = false;
+          let searchQuery = '';
+
+          const gateEl = document.getElementById('schedule-gate-locked');
+          const contentEl = document.getElementById('schedule-content-unlocked');
+          const passEl = document.getElementById('schedule-pass-input');
+          const unlockBtn = document.getElementById('btn-unlock-schedule');
+          const lockBtn = document.getElementById('btn-lock-schedule');
+          const calViewEl = document.getElementById('sched-calendar-view');
+          const listViewEl = document.getElementById('sched-list-view');
+          const detailEl = document.getElementById('sched-detail-box');
+          const searchEl = document.getElementById('sched-search-input');
+          const upcomingBtn = document.getElementById('sched-upcoming-toggle');
+
+          function getFilteredEvents() {
+            return DEC_2026_EVENTS.filter((ev) => {
+              if (upcomingOnly && ev.endDate < TODAY_STR) return false;
+              if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                return ev.title.toLowerCase().includes(q) || (ev.location || '').toLowerCase().includes(q);
+              }
+              return true;
+            });
+          }
+
+          function showDetail(ev) {
+            if (!detailEl) return;
+            detailEl.style.display = 'block';
+            detailEl.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                <div>
+                  <div style="font-size:12px;font-weight:800;color:#6d28d9;margin-bottom:4px;">📅 ${ev.date}${ev.endDate !== ev.date ? ' ~ ' + ev.endDate : ''} · ${ev.time}</div>
+                  <div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:4px;">${ev.title}</div>
+                  ${ev.location ? `<div style="font-size:13px;color:#475569;">📍 장소: ${ev.location}</div>` : ''}
+                </div>
+                <button type="button" onclick="document.getElementById('sched-detail-box').style.display='none'" style="border:none;background:#e2e8f0;color:#334155;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;">닫기</button>
+              </div>
+            `;
+          }
+
+          function renderCalendar() {
+            if (!calViewEl) return;
+            const filtered = getFilteredEvents();
+            const dows = ['일', '월', '화', '수', '목', '금', '토'];
+            let html = '<div class="sched-cal-grid">';
+            dows.forEach((d, idx) => {
+              const cls = idx === 0 ? 'sun' : (idx === 6 ? 'sat' : '');
+              html += `<div class="sched-cal-dow ${cls}">${d}</div>`;
+            });
+            // 2026-12-01 is Tuesday (day index 2)
+            for (let i = 0; i < 2; i++) {
+              html += '<div class="sched-cal-cell empty"></div>';
+            }
+            for (let day = 1; day <= 31; day++) {
+              const ds = `2026-12-${String(day).padStart(2, '0')}`;
+              const dow = (2 + day - 1) % 7;
+              const dowCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
+              const isToday = ds === TODAY_STR;
+              const dayEvents = filtered.filter((ev) => ev.date <= ds && ds <= ev.endDate);
+              html += `<div class="sched-cal-cell ${isToday ? 'today' : ''}">`;
+              html += `<div class="sched-cal-date ${dowCls}"><span>${day}</span>${isToday ? '<span class="sched-today-badge">오늘</span>' : ''}</div>`;
+              dayEvents.forEach((ev) => {
+                const idx = DEC_2026_EVENTS.indexOf(ev);
+                html += `<div class="sched-chip ${ev.cat}" data-ev-idx="${idx}" title="${ev.time} ${ev.title}">${ev.title}</div>`;
+              });
+              html += '</div>';
+            }
+            html += '</div>';
+            calViewEl.innerHTML = html;
+            calViewEl.querySelectorAll('.sched-chip').forEach((chip) => {
+              chip.addEventListener('click', () => {
+                const ev = DEC_2026_EVENTS[Number(chip.getAttribute('data-ev-idx'))];
+                if (ev) showDetail(ev);
+              });
+            });
+          }
+
+          function renderList() {
+            if (!listViewEl) return;
+            const filtered = getFilteredEvents();
+            if (!filtered.length) {
+              listViewEl.innerHTML = '<div style="text-align:center;padding:30px;color:#64748b;font-size:13.5px;">조건에 맞는 12월 일정이 없습니다.</div>';
+              return;
+            }
+            const dowNames = ['일', '월', '화', '수', '목', '금', '토'];
+            listViewEl.innerHTML = filtered.map((ev) => {
+              const d = new Date(ev.date + 'T00:00:00+09:00');
+              const dow = dowNames[d.getDay()];
+              const isPast = ev.endDate < TODAY_STR;
+              const isToday = ev.date <= TODAY_STR && TODAY_STR <= ev.endDate;
+              const badgeColor = ev.cat === 'work' ? '#2563eb' : (ev.cat === 'family' ? '#db2777' : '#d97706');
+              return `
+                <div class="sched-list-item ${isPast ? 'past' : ''} ${isToday ? 'today' : ''}">
+                  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                    <div style="min-width:110px;font-size:13px;font-weight:800;color:#1e293b;">
+                      ${ev.date.slice(5)} (${dow})${ev.endDate !== ev.date ? ' ~ ' + ev.endDate.slice(5) : ''}
+                      ${isToday ? '<span class="sched-today-badge" style="margin-left:6px;">오늘</span>' : ''}
+                    </div>
+                    <div style="border-left:3px solid ${badgeColor};padding-left:10px;">
+                      <div style="font-size:14.5px;font-weight:800;color:#0f172a;">${ev.title}</div>
+                      <div style="font-size:12.5px;color:#64748b;margin-top:2px;">🕒 ${ev.time}${ev.location ? ' · 📍 ' + ev.location : ''}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          function renderSchedule() {
+            if (!schedAuthed) return;
+            if (currentView === 'calendar') {
+              calViewEl.style.display = 'block';
+              listViewEl.style.display = 'none';
+              renderCalendar();
+            } else {
+              calViewEl.style.display = 'none';
+              listViewEl.style.display = 'flex';
+              renderList();
+            }
+          }
+
+          function updateScheduleGate() {
+            if (gateEl) gateEl.style.display = schedAuthed ? 'none' : 'block';
+            if (contentEl) contentEl.style.display = schedAuthed ? 'block' : 'none';
+            if (lockBtn) lockBtn.style.display = schedAuthed ? 'inline-flex' : 'none';
+            if (schedAuthed) {
+              renderSchedule();
+            } else if (passEl) {
+              passEl.value = '';
+            }
+          }
+
+          if (unlockBtn) {
+            unlockBtn.addEventListener('click', () => {
+              if ((passEl.value || '').trim() === '1121') {
+                schedAuthed = true;
+                updateScheduleGate();
+              } else {
+                alert('비밀번호가 일치하지 않습니다. 사내 관리자에게 문의하세요.');
+                passEl.value = '';
+                passEl.focus();
+              }
+            });
+          }
+          if (passEl) {
+            passEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && unlockBtn) unlockBtn.click();
+            });
+          }
+          if (lockBtn) {
+            lockBtn.addEventListener('click', () => {
+              schedAuthed = false;
+              updateScheduleGate();
+            });
+          }
+          document.querySelectorAll('.sched-view-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              currentView = btn.getAttribute('data-sched-view');
+              document.querySelectorAll('.sched-view-btn').forEach((b) => b.classList.toggle('active', b === btn));
+              renderSchedule();
+            });
+          });
+          if (searchEl) {
+            searchEl.addEventListener('input', (e) => {
+              searchQuery = (e.target.value || '').trim();
+              renderSchedule();
+            });
+          }
+          if (upcomingBtn) {
+            upcomingBtn.addEventListener('click', () => {
+              upcomingOnly = !upcomingOnly;
+              upcomingBtn.classList.toggle('active', upcomingOnly);
+              renderSchedule();
+            });
+          }
+        })();
+      </script>
     </section>
 
     <!-- ============================================================================== -->
@@ -3327,7 +3659,7 @@
           });
           sections.forEach((sec) => {
             const key = sec.getAttribute('data-section');
-            const hide = (target === 'all') ? (key === 'crm' || key === 'spending' || key === 'onboarding' || key === 'audit') : (key !== target); sec.classList.toggle('hidden', hide);
+            const hide = (target === 'all') ? (key === 'crm' || key === 'spending' || key === 'onboarding' || key === 'audit' || key === 'schedule') : (key !== target); sec.classList.toggle('hidden', hide);
           });
         });
       });
@@ -3683,6 +4015,43 @@
           platformUrl: "https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/",
           accessCode: "",
           memo: "12/03 전자계약 체결 · 12/06 입금 완료 (429,000원 VAT포함 · 사업자번호 109-24-36591). 으랏차차토탈클린(뚫어박) · Threads/IG @care_clean8730. 01 상품(월 29만, 셋팅비 10만 별도). 전용 포털 /daejeon-hasugumakhim/ 발급 완료."
+        },
+        {
+          no: 7,
+          customerName: "바른길치과",
+          industry: "치과의원",
+          representative: "윤혜선",
+          businessNumber: "314-86-60314",
+          taxType: "세금계산서",
+          taxNote: "전자계약서 실측 확인 (2026-12-07 체결)",
+          phone: "010-8999-2162",
+          email: "qeqe012@naver.com",
+          address: "대전 서구 계룡로 595",
+          instaAccount: "@_____h_hye_s",
+          instaUrl: "https://www.instagram.com/_____h_hye_s/",
+          threadsAccount: "@_____h_hye_s",
+          threadsUrl: "https://www.threads.com/@_____h_hye_s",
+          oauthStatus: "Meta 테스터 초대 발송 완료 (고객 수락 대기)",
+          postedCount: 0,
+          approvedCount: 0,
+          draftCount: 0,
+          activeScheduler: false,
+          monthlyFee: "190,000원",
+          feeNumber: 190000,
+          setupFee: 100000,
+          planType: "[02] 스레드 + 인스타 SNS 자동 홍보 (월 19만)",
+          isDiscounted: false,
+          commitmentMonths: 0,
+          startDate: "2026-12-07",
+          paymentCycle: "월 정기구독 (의무 약정 없음)",
+          paymentDay: "매월 7일",
+          alertDay: "매월 4일 (D-3 알림)",
+          paymentMethod: "계좌이체",
+          paymentStatus: "입금대기 (12/07 계약 · 319,000원)",
+          updatedAt: "2026-12-07",
+          platformUrl: "",
+          accessCode: "",
+          memo: "12/07 12:47 전자계약 체결 (공급가 290,000원 / VAT 29,000원 / 합계 319,000원 · 사업자번호 314-86-60314). [02] SNS 자동 홍보(월 19만 + 최초 셋팅비 10만). 스레드 @_____h_hye_s (H.S Yun) Meta Threads 테스터 초대 발송 완료(수락 대기)."
         }
       ];
 
@@ -4435,7 +4804,8 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         '대전 용인대 현대태권도': '용인대현대태권도',
         '알프스투어&골프(꿈같은 여행)': '알프스투어&골프',
         '에버투어': '(주)에버투어',
-        '대전하수구막힘': '대전하수구막힘'
+        '대전하수구막힘': '대전하수구막힘',
+        '바른길치과': '바른길치과'
       };
 
       function formatKstShort(iso) {
