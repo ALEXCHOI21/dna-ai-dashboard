@@ -612,12 +612,37 @@ function buildStatement(fd, subtotal, vat, total, checked, now) {
       `;
       tbody.appendChild(row2);
       totalQty += 1;
+    } else if (p.value === 'geo_site') {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${itemIndex++}</td>
+        <td>${monthDay}</td>
+        <td class="item-title-cell"><strong>[02] 스레드 + 인스타 SNS 자동 홍보</strong> (월 정기구독 · 의무 약정 없음)</td>
+        <td>1</td>
+        <td class="price-cell">${pricing.geoSitePrice.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${pricing.geoSitePrice.toLocaleString('ko-KR')}</td>
+        <td class="price-cell">${Math.round(pricing.geoSitePrice * 0.1).toLocaleString('ko-KR')}</td>
+      `;
+      tbody.appendChild(row);
+      totalQty += 1;
+      if (pricing.geoSiteSetup > 0) {
+        const rowSetup = document.createElement('tr');
+        rowSetup.innerHTML = `
+          <td>${itemIndex++}</td>
+          <td>${monthDay}</td>
+          <td class="item-title-cell"><strong>SNS 자동 홍보 초기 환경 셋팅비</strong> (페르소나 기획 및 계정 셋업)</td>
+          <td>1</td>
+          <td class="price-cell">${pricing.geoSiteSetup.toLocaleString('ko-KR')}</td>
+          <td class="price-cell">${pricing.geoSiteSetup.toLocaleString('ko-KR')}</td>
+          <td class="price-cell">${Math.round(pricing.geoSiteSetup * 0.1).toLocaleString('ko-KR')}</td>
+        `;
+        tbody.appendChild(rowSetup);
+        totalQty += 1;
+      }
     } else {
       const item = p.value === 'contract_saas'
-        ? { title: '맞춤형 전자계약서 SaaS 프로그램 구축', detail: '월 정기구독 추가 옵션', price: pricing.contractSaasPrice }
-        : p.value === 'geo_site'
-          ? { title: 'AI GEO 노출 최적화 홈페이지 구축', detail: '월 정기구독 추가 옵션', price: pricing.geoSitePrice }
-          : { title: '플레이스 & GEO 정밀 셋팅', detail: '네이버·구글·AI 추천 턴키', price: pricing.consultingPrice };
+        ? { title: '[04] 맞춤형 전자계약서 SaaS 구축', detail: '월 정기구독 추가 옵션', price: pricing.contractSaasPrice }
+        : { title: '[03] GEO AI 최적화 홈페이지 개발', detail: '1회 일시불 턴키 구축', price: pricing.consultingPrice };
       const row = document.createElement('tr');
       row.innerHTML = `
         <td>${itemIndex++}</td>
@@ -684,7 +709,7 @@ async function buildSummary() {
   if (hasThreads) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독</strong> (월 ${money(pricing.threadsPrice)}, 의무 약정 없음)`);
   if (hasConsulting) commitmentParts.push('<strong>플레이스·GBP·GEO 정밀 셋팅: 1회성 단건</strong>');
   if (hasContractSaas) commitmentParts.push(`<strong>전자계약서 SaaS: 월 정기구독</strong> (월 ${money(pricing.contractSaasPrice)})`);
-  if (hasGeoSite) commitmentParts.push(`<strong>GEO 홈페이지 SaaS: 월 정기구독</strong> (월 ${money(pricing.geoSitePrice)})`);
+  if (hasGeoSite) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독 (의무 약정 없음)</strong> (월 ${money(pricing.geoSitePrice)})`);
   commitmentDesc = commitmentParts.join(' / ');
 
   // STEP 5 계약서 요약 DL
@@ -881,19 +906,43 @@ function buildGasCompatible3PHtml({
         `;
         totalQty += 1;
       }
-    } else if (p.value === 'contract_saas' || p.value === 'geo_site') {
-      const isContract = p.value === 'contract_saas';
-      const optionTitle = isContract ? '맞춤형 전자계약서 SaaS 프로그램 구축' : 'AI GEO 노출 최적화 홈페이지 구축';
-      const optionPrice = isContract ? contractSaasPrice : geoSitePrice;
+    } else if (p.value === 'geo_site') {
       itemsRows += `
         <tr>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
-          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>${optionTitle}</strong> (월 정기구독 추가 옵션)</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[02] 스레드 + 인스타 SNS 자동 홍보</strong> (월 정기구독 · 의무 약정 없음)</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${optionPrice.toLocaleString()}</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${optionPrice.toLocaleString()}</td>
-          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round(optionPrice * 0.1).toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${geoSitePrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${geoSitePrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round(geoSitePrice * 0.1).toLocaleString()}</td>
+        </tr>
+      `;
+      totalQty += 1;
+      if (geoSiteSetup > 0) {
+        itemsRows += `
+          <tr>
+            <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
+            <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>SNS 자동 홍보 초기 환경 셋팅비</strong> (페르소나 기획 및 계정 셋업)</td>
+            <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
+            <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${geoSiteSetup.toLocaleString()}</td>
+            <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${geoSiteSetup.toLocaleString()}</td>
+            <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round(geoSiteSetup * 0.1).toLocaleString()}</td>
+          </tr>
+        `;
+        totalQty += 1;
+      }
+    } else if (p.value === 'contract_saas') {
+      itemsRows += `
+        <tr>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[04] 맞춤형 전자계약서 SaaS 구축</strong> (월 정기구독 추가 옵션)</td>
+          <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${contractSaasPrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${contractSaasPrice.toLocaleString()}</td>
+          <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${Math.round(contractSaasPrice * 0.1).toLocaleString()}</td>
         </tr>
       `;
       totalQty += 1;
@@ -902,7 +951,7 @@ function buildGasCompatible3PHtml({
         <tr>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${itemIndex++}</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${monthDay}</td>
-          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[정밀 셋팅] 플레이스 & GEO 패키지</strong> (네이버·구글·AI 추천 턴키)</td>
+          <td style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px; text-align: left;"><strong>[03] GEO AI 최적화 홈페이지 개발</strong> (1회 일시불 턴키 구축)</td>
           <td align="center" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">1</td>
           <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${consultingPrice.toLocaleString()}</td>
           <td align="right" style="border: 1px solid #cbd5e1; padding: 6px; font-size: 10px;">${consultingPrice.toLocaleString()}</td>
@@ -1424,8 +1473,8 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     let commitmentParts = [];
     if (hasThreads) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독 (의무 약정 없음 / 자유 해지)</strong> (월 ${money(threadsPrice)})`);
     if (hasContractSaas) commitmentParts.push(`<strong>전자계약서 SaaS: 월 정기구독</strong> (월 ${money(contractSaasPrice)})`);
-    if (hasGeoSite) commitmentParts.push(`<strong>GEO 홈페이지 SaaS: 월 정기구독</strong> (월 ${money(geoSitePrice)})`);
-    if (hasConsulting) commitmentParts.push(`<strong>플레이스 & GEO 패키지: 1회성 단건 (약정 없음)</strong>`);
+    if (hasGeoSite) commitmentParts.push(`<strong>SNS 자동 홍보: 월 정기구독 (의무 약정 없음)</strong> (월 ${money(geoSitePrice)})`);
+    if (hasConsulting) commitmentParts.push(`<strong>GEO AI 최적화 홈페이지 개발: 1회 일시불 (약정 없음)</strong>`);
     const commitmentDesc = commitmentParts.join(' / ');
 
     const productNames = checked.map(p => {
@@ -1594,13 +1643,13 @@ function generateGmailData() {
   const productList = [];
   checked.forEach(p => {
     if (p.value === 'threads') {
-      productList.push('SNS-Threads 콘텐츠 자동화 (월 정기구독 / 의무 약정 없음)');
+      productList.push('[01] SNS 자동화 + 플레이스·지도 정돈 관리 (월 정기구독 / 의무 약정 없음)');
     } else if (p.value === 'consulting') {
-      productList.push('네이버 플레이스·구글 GBP·GEO 정밀 셋팅 (1회성 단건)');
+      productList.push('[03] GEO AI 최적화 홈페이지 개발 (1회 일시불 구축)');
     } else if (p.value === 'contract_saas') {
-      productList.push('맞춤형 전자계약서 SaaS 프로그램 구축 (월 정기구독)');
+      productList.push('[04] 맞춤형 전자계약서 SaaS 구축 (월 정기구독)');
     } else if (p.value === 'geo_site') {
-      productList.push('AI GEO 노출 최적화 홈페이지 구축 (월 정기구독)');
+      productList.push('[02] 스레드 + 인스타 SNS 자동 홍보 (월 정기구독 / 의무 약정 없음)');
     } else {
       productList.push(p.dataset.label || 'DNA AI 솔루션');
     }
