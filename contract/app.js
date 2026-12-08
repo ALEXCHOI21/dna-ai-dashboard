@@ -1459,12 +1459,16 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       return;
     }
 
-    // [철통 방어 2] 이미 동일한 계약 무결성 해시로 업로드되었거나 업로드 진행 중이면 2중 중복 파일 생성 원천 차단!
-    if (isGoogleDriveUploading || (lastUploadedContractHash && lastUploadedContractHash === hash)) {
-      console.log('[중복 방어] 이미 Google 드라이브에 동일 계약(' + hash + ') 완결본이 보관되어 있어 중복 전송을 차단합니다. (Trigger:', triggerSource, ')');
+    // [철통 방어 2] 이미 동일한 계약 무결성 해시 또는 동일 고객사·일자(localStorage)로 업로드되었으면 2중 중복 파일 생성 원천 차단!
+    const uploadDateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
+    const localUploadGuardKey = `dna_contract_uploaded_${customerName.trim()}_${uploadDateKey}`;
+    const prevUploadTs = Number(localStorage.getItem(localUploadGuardKey) || 0);
+    if (isGoogleDriveUploading || (lastUploadedContractHash && lastUploadedContractHash === hash) || (prevUploadTs && Date.now() - prevUploadTs < 86400000)) {
+      console.log('[중복 방어] 이미 Google 드라이브에 동일 계약(' + localUploadGuardKey + ') 완결본이 보관되어 있어 중복 전송을 차단합니다. (Trigger:', triggerSource, ')');
       return;
     }
     isGoogleDriveUploading = true;
+    try { localStorage.setItem(localUploadGuardKey, String(Date.now())); } catch (e) {}
 
     const hasThreads = checked.some(p => p.value === 'threads');
     const hasConsulting = checked.some(p => p.value === 'consulting');
