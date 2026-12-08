@@ -4845,9 +4845,9 @@
               ${isCash ? '<span style="font-size:10.5px;color:#d97706;font-weight:700;display:block;margin-top:2px;">(현금 결제)</span>' : ''}
             </td>
             <td>${escapeHtml(c.updatedAt || cycle.start)}</td>
-            <td>${c.platformUrl ? `<a href="${c.platformUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'}</td>
+            <td>${(() => { const pUrl = c.platformUrl || ({ '바른길치과': 'https://growth.104-207-80-198.sslip.io/bareungil/', '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
             <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.memo || '')}">${escapeHtml(c.memo || '-')}</td>
-            <td><a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 ↗</a></td>
+            <td>${(() => { const pdfMap = { '용인대현대태권도': 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk', '알프스투어&골프': 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk', '(주)에버투어': 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk', '대전하수구막힘': 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk', '바른길치과': 'https://drive.google.com/file/d/1VJUL3IfcztlkgBxTkycn6hjwd1Yobq_C/view?usp=drivesdk' }; const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || pdfMap[c.customerName] || ''; return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
           `;
           tableBody.appendChild(tr);
         });
@@ -5087,7 +5087,8 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
                 paymentMethod: '계좌이체 (카카오뱅크 3333-38-9917516)',
                 paymentStatus: item.paymentStatus || '입금대기 (계약체결완료)',
                 updatedAt: item.startDate || new Date().toISOString().slice(0, 10),
-                platformUrl: item.contractUrl || '',
+                contractPdfUrl: item.contractUrl || '',
+                platformUrl: item.platformUrl || '',
                 memo: item.memo || '구글 시트 클라우드 자동 동기화'
               };
               savedList.push(newRecord);
