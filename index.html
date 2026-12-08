@@ -1918,6 +1918,7 @@
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all">🚀 전체 한눈에 보기</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="crm" style="color:#1d4ed8;font-weight:800;border-color:#93c5fd;background:#eff6ff;box-shadow:0 1px 3px rgba(37,99,235,0.12);">🔒 고객사 통합 관리 대장 (CRM &amp; 영업이익)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="schedule" style="color:#6d28d9;font-weight:800;border-color:#c4b5fd;background:#f5f3ff;box-shadow:0 1px 3px rgba(109,40,217,0.12);">📅 12월 스케줄 (사내 공유)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="process" style="color:#0f766e;font-weight:800;border-color:#99f6e4;background:#f0fdfa;box-shadow:0 1px 3px rgba(15,118,110,0.12);">📋 자동화 프로세스 (사내 공유)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spending" style="display:none;color:#059669;font-weight:800;border-color:#6ee7b7;background:#ecfdf5;box-shadow:0 1px 3px rgba(16,185,129,0.15);">🎯 상권 소비패턴 &amp; 비포마케팅</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="audit" style="color:#B45309;font-weight:800;border-color:#FCD34D;background:#FFFBEB;box-shadow:0 1px 3px rgba(245,158,11,0.15);">⚡ 1초 사전정밀진단기 (3대 지도·GEO AI)</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="onboarding" style="display:none;color:#c2410c;font-weight:800;border-color:#fb923c;background:#fff7ed;box-shadow:0 1px 3px rgba(194,65,12,0.12);">📝 현장 3대 사전 상담 &amp; 온보딩 (구글 드라이브 연동)</button>
@@ -2872,6 +2873,295 @@
               renderSchedule();
             });
           }
+        })();
+      </script>
+    </section>
+
+    <!-- ============================================================================== -->
+    <!-- SECTION: INTERNAL AUTOMATION PROCESS GUIDE (CONTRACT -> AUTO PUBLISHING)       -->
+    <!-- ============================================================================== -->
+    <section class="dash-section hidden" data-section="process" id="section-process">
+      <style>
+        .proc-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:22px; box-shadow:0 4px 16px rgba(15,23,42,0.05); margin-bottom:18px; }
+        .proc-summary { background:linear-gradient(135deg,#f0fdfa 0%,#ecfeff 100%); border:1.5px solid #99f6e4; border-left:5px solid #0f766e; border-radius:14px; padding:16px 20px; margin-bottom:20px; }
+        .proc-filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; align-items:center; justify-content:space-between; }
+        .proc-filter-group { display:flex; flex-wrap:wrap; gap:6px; }
+        .proc-filter-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; padding:7px 14px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; transition:all .15s; }
+        .proc-filter-btn.active { background:#0f766e; color:#fff; border-color:#0f766e; box-shadow:0 2px 6px rgba(15,118,110,0.25); }
+        .proc-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; margin-bottom:20px; }
+        .proc-step { border:1.5px solid #e2e8f0; border-radius:14px; padding:18px; background:#fff; display:flex; flex-direction:column; gap:8px; transition:transform .15s, box-shadow .15s; }
+        .proc-step:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(15,23,42,0.07); }
+        .proc-step.is-auto { border-color:#93c5fd; background:#f8fbff; }
+        .proc-step.is-safe { border-color:#86efac; background:#f5fdf7; }
+        .proc-step-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+        .proc-pill { font-size:11px; font-weight:800; padding:3px 10px; border-radius:999px; background:#0f172a; color:#fff; }
+        .proc-pill.auto { background:#1d4ed8; }
+        .proc-pill.safe { background:#15803d; }
+        .proc-owner { font-size:11.5px; font-weight:700; color:#475569; background:#f1f5f9; padding:3px 9px; border-radius:6px; }
+        .proc-step h3 { margin:2px 0 0; font-size:15px; font-weight:800; color:#0f172a; }
+        .proc-step ul { margin:0; padding-left:18px; font-size:13px; color:#334155; line-height:1.65; }
+        .proc-step li { margin-bottom:4px; }
+        .proc-table-wrap { overflow-x:auto; }
+        .proc-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .proc-table th, .proc-table td { border:1px solid #e2e8f0; padding:11px 14px; text-align:left; vertical-align:top; line-height:1.55; }
+        .proc-table th { background:#0f172a; color:#fff; font-weight:700; }
+        .proc-table tr:nth-child(even) td { background:#f8fafc; }
+        .proc-rule-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+        .proc-rule-box { border:1.5px solid #fed7aa; background:#fffbeb; border-radius:12px; padding:14px 16px; }
+        .proc-rule-box strong { display:block; font-size:13.5px; color:#9a3412; margin-bottom:5px; }
+        .proc-rule-box p { margin:0; font-size:12.5px; color:#451a03; line-height:1.55; }
+        .proc-quick-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+        .proc-qlink { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:12.5px; font-weight:700; text-decoration:none; }
+        .proc-qlink:hover { background:#f1f5f9; }
+        @media (max-width: 820px) {
+          .proc-grid, .proc-rule-grid { grid-template-columns:1fr; }
+        }
+      </style>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">📋 신규 계약 → 자동화 전체 프로세스 (사내 공유용)</h2>
+          <span class="section-note">2026-12-08 최신 실가동 기준 · 영업·운영·기술팀 전사 공유 표준 매뉴얼 · 회사 내부 열람 전용</span>
+        </div>
+        <button type="button" id="btn-lock-process" style="display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-size:12.5px;font-weight:800;cursor:pointer;">🔒 프로세스 잠그기</button>
+      </div>
+
+      <!-- 사내 보안 게이트 -->
+      <div id="process-gate-locked" class="proc-card" style="text-align:center;padding:42px 24px;max-width:520px;margin:0 auto;">
+        <div style="font-size:40px;margin-bottom:10px;">🔐</div>
+        <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#1e293b;">사내 전용 자동화 프로세스 보안 게이트</h3>
+        <p style="margin:0 0 20px;font-size:13.5px;color:#64748b;line-height:1.6;">
+          내부 자동화 파이프라인 및 팀별 운영 표준(SOP)이 포함되어 있어 회사 내부 인가자만 열람할 수 있습니다.<br>
+          사내 보안 비밀번호를 입력해 주세요.
+        </p>
+        <div style="display:flex;justify-content:center;gap:8px;max-width:320px;margin:0 auto;">
+          <input type="password" id="process-pass-input" placeholder="사내 비밀번호 입력" style="flex:1;padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;text-align:center;" />
+          <button type="button" id="btn-unlock-process" style="padding:10px 18px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">열람</button>
+        </div>
+      </div>
+
+      <!-- 인증 후 표시되는 프로세스 본문 -->
+      <div id="process-content-unlocked" style="display:none;">
+        <div class="proc-summary">
+          <div style="font-size:13px;font-weight:800;color:#0f766e;margin-bottom:4px;">💡 전사 공유 한 줄 요약</div>
+          <p style="margin:0;font-size:13.5px;color:#0f172a;line-height:1.6;">
+            영업팀이 <strong>전자계약서 체결</strong>만 완료하면 <strong>5분 이내에 고객 전용 폴더·관리대장·전용 검토 포털·OAuth 링크가 자동 생성</strong>됩니다.
+            이후 운영팀이 <strong>샘플 원고 5편</strong>을 올리고, 고객사 대표님이 <strong>포털 승인 + 본인 휴대폰 OAuth [허용] 1회</strong>만 누르시면 계정 보호 규칙에 맞춘 자동 홍보가 즉시 시작됩니다.
+          </p>
+        </div>
+
+        <div class="proc-filter-bar">
+          <div style="font-size:15px;font-weight:800;color:#0f172a;">1. 신규 계약 → 자동 발행 6단계 파이프라인</div>
+          <div class="proc-filter-group" id="proc-filter-group">
+            <button type="button" class="proc-filter-btn active" data-proc-filter="all">전체 6단계</button>
+            <button type="button" class="proc-filter-btn" data-proc-filter="sales">영업팀</button>
+            <button type="button" class="proc-filter-btn" data-proc-filter="ops">운영·기술팀</button>
+            <button type="button" class="proc-filter-btn" data-proc-filter="auto">시스템 자동</button>
+          </div>
+        </div>
+
+        <div class="proc-grid" id="proc-steps-grid">
+          <div class="proc-step" data-role="sales">
+            <div class="proc-step-head">
+              <span class="proc-pill">STEP 1 · 계약 &amp; 자료수령</span>
+              <span class="proc-owner">담당: 영업팀</span>
+            </div>
+            <h3>사전 진단 · 전자계약 체결 · 3대 자료 수령</h3>
+            <ul>
+              <li>필요 시 <strong>10초 사전정밀진단기</strong>로 네이버 플레이스·구글 지도 현황 실측 진단</li>
+              <li>전자계약서에서 공식 4대 상품([01] 올인원 29만 / [02] SNS 19만 / [03] GEO홈페이지 49만 / [04] 전자계약 10만) 체결 및 입금 확인</li>
+              <li>현장에서 대표님께 <strong>핵심 3가지</strong> 수령: ① 사장님 철학·강점 ② 주력 상품·이벤트 ③ 원본 사진</li>
+            </ul>
+          </div>
+
+          <div class="proc-step is-auto" data-role="auto">
+            <div class="proc-step-head">
+              <span class="proc-pill auto">STEP 2 · 완전 자동 (5분 내)</span>
+              <span class="proc-owner">담당: GAS + Supabase + VPS</span>
+            </div>
+            <h3>계약서 감지 → 온보딩 인프라 자동 생성</h3>
+            <ul>
+              <li>드라이브 계약서 PDF 인입 시 <code>gas_drive_trigger.gs</code> 5분 주기 감지 (중복·테스트 자동 차단)</li>
+              <li><strong>사진 폴더 · 원고 백업시트 · 통합관리대장</strong> 자동 생성 및 행 추가</li>
+              <li>Supabase 독립 계정 + <strong>64자리 보안키</strong> + 격리 포털 URL(<code>/portal/?code=...</code>) + 영구 OAuth 링크 발급</li>
+              <li>담당자(<code>to: cdrhy219</code>, <code>cc: haramtour83</code>) 완료 메일 및 <strong>카톡 안내문 초안</strong> 자동 발송</li>
+            </ul>
+          </div>
+
+          <div class="proc-step" data-role="ops">
+            <div class="proc-step-head">
+              <span class="proc-pill">STEP 3 · 원고 검수 &amp; 확장</span>
+              <span class="proc-owner">담당: 운영팀 + 고객사</span>
+            </div>
+            <h3>팩트 기반 샘플 5편 제작 · 고객 인라인 승인</h3>
+            <ul>
+              <li>수령한 팩트·사진으로 <strong>확인된 사실 100% 기반</strong> 시드(Seed) 원고 5편 제작 및 포털 적재</li>
+              <li>고객사 대표님이 전용 포털에서 <strong>인라인 원고 수정(저장 / 저장 후 승인)</strong> 및 <strong>승인</strong> 처리</li>
+              <li>승인된 5편의 말투(Tone)를 고정 학습해 나머지 35편을 확장, <strong>총 40편 운영 큐</strong> 완성</li>
+            </ul>
+          </div>
+
+          <div class="proc-step" data-role="ops">
+            <div class="proc-step-head">
+              <span class="proc-pill">STEP 4 · 계정 안전 연동</span>
+              <span class="proc-owner">담당: 운영팀 + 고객사</span>
+            </div>
+            <h3>Meta 테스터 초대 &amp; 고객 본인 폰 OAuth</h3>
+            <ul>
+              <li>운영팀이 Meta <code>Threads_Auto</code> 앱에 고객 스레드 계정 테스터 초대 <em>(앱 라이브 검수 완료 시 생략)</em></li>
+              <li>고객사 대표님이 <strong>본인 휴대폰(LTE/5G)</strong>에서 공식 OAuth 링크 클릭 → <strong>[허용] 1회</strong></li>
+              <li>Supabase에 60일 공식 토큰 안전 저장 (<strong>대행사 PC 비밀번호 로그인 0회</strong> 원칙)</li>
+            </ul>
+          </div>
+
+          <div class="proc-step is-safe" data-role="auto">
+            <div class="proc-step-head">
+              <span class="proc-pill safe">STEP 5 · 안티밴 자동 가동</span>
+              <span class="proc-owner">담당: Edge Worker 자동</span>
+            </div>
+            <h3>계정 보호 워밍업 &amp; 단계별 자동 발행</h3>
+            <ul>
+              <li><strong>워밍업 일일 상한:</strong> 1주차 최대 2편/일 → 2주차 3편/일 → 3주차~ 최대 5편/일 안전 확대</li>
+              <li><strong>랜덤 지터(0~10분):</strong> 정시 발행 패턴을 회피해 사람처럼 자연스럽게 분산 게시</li>
+              <li><strong>장애 방어:</strong> 연속 외부 URL 차단, 동영상 120초 인코딩 폴링, Meta <code>4279009</code> 전파 지연 3초 자동 재시도</li>
+            </ul>
+          </div>
+
+          <div class="proc-step" data-role="ops">
+            <div class="proc-step-head">
+              <span class="proc-pill">STEP 6 · 관제 &amp; 정산</span>
+              <span class="proc-owner">담당: 운영·기술팀</span>
+            </div>
+            <h3>실시간 모니터링 · 텔레그램 관제 · 월간 정산</h3>
+            <ul>
+              <li><strong>실시간 스레드 모니터링(<code>/monitor/</code>):</strong> 전 고객사 발행·승인·오류(<code>uncertain</code>) 통합 확인</li>
+              <li><strong>텔레그램 관제 봇(<code>dna_ai_monitor_bot</code>):</strong> 이상 징후 알림 및 매일 오전 7시 리포트 수신</li>
+              <li><strong>통합 CRM 정산:</strong> 고객사별 A4 거래명세표 PDF 출력 및 <strong>홈택스 일괄 CSV</strong> 원클릭 생성</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="proc-card">
+          <h3 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#0f172a;">2. 팀별 역할 분담표 (R&amp;R Matrix)</h3>
+          <div class="proc-table-wrap">
+            <table class="proc-table">
+              <thead>
+                <tr>
+                  <th style="width:16%;">구분</th>
+                  <th style="width:48%;">직접 해야 할 일</th>
+                  <th style="width:36%;">신경 쓰지 않아도 되는 일 (시스템 자동화)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>영업팀</strong></td>
+                  <td>① 전자계약 체결 및 입금 확인<br>② 현장에서 대표님 핵심 자료 3종(철학·주력상품·사진) 수령</td>
+                  <td>드라이브 폴더 생성, 엑셀 대장 기입, 전용 포털 제작</td>
+                </tr>
+                <tr>
+                  <td><strong>운영팀</strong></td>
+                  <td>① 팩트 기반 샘플 5편 제작·업로드<br>② Meta 테스터 초대 및 OAuth 링크 안내<br>③ <code>/monitor/</code> 발행 상태 점검 및 월간 정산</td>
+                  <td>매일 수동 포스팅, 시간 분산 계산, 40편 반복 작성</td>
+                </tr>
+                <tr>
+                  <td><strong>고객사 대표님</strong></td>
+                  <td>① 전용 포털에서 샘플 5편 확인·수정·승인<br>② <strong>본인 휴대폰</strong>에서 공식 연결 [허용] 1회 클릭</td>
+                  <td>매일 글쓰기, 사진 편집, 업로드 시간 맞추기</td>
+                </tr>
+                <tr>
+                  <td><strong>DNA AI 시스템</strong></td>
+                  <td>계약서 감지, 폴더·시트·포털·OAuth 자동 발급, 워밍업·지터 적용 자동 발행, 관제 알림</td>
+                  <td>타 고객사 데이터 혼입 원천 차단 (완전 테넌트 격리)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="proc-card" style="margin-bottom:0;">
+          <h3 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#0f172a;">3. 전사 필수 준수 4대 절대 원칙</h3>
+          <div class="proc-rule-grid">
+            <div class="proc-rule-box">
+              <strong>① 고객 데이터 완전 격리 (Zero Cross-Tenant)</strong>
+              <p>신규 고객은 독립 슬러그와 64자리 보안키로 완전 격리하며, 타 고객사명·전화번호·문구·수치가 단 1건도 섞이지 않아야 합니다.</p>
+            </div>
+            <div class="proc-rule-box">
+              <strong>② 대행사 PC 직접 로그인 금지</strong>
+              <p>계정 정지(블록) 방지를 위해 고객 비밀번호를 받아 대행사 PC에서 로그인하지 않고, 반드시 고객 본인 휴대폰(LTE/5G) 공식 OAuth로만 연동합니다.</p>
+            </div>
+            <div class="proc-rule-box">
+              <strong>③ 단계 분리 보고 (허위 완료 금지)</strong>
+              <p>포털 생성, OAuth 연동, 원고 승인, 실제 첫 발행은 모두 별개 단계입니다. 연동 전에는 항상 자동 발행을 “정지”로 표기합니다.</p>
+            </div>
+            <div class="proc-rule-box">
+              <strong>④ 무환각 팩트 원칙 (Fact-First)</strong>
+              <p>고객이 제공하지 않은 업력·성과·가격·이벤트는 절대 임의로 작성하지 않으며, 확인된 공식 사실만 원고와 포털에 반영합니다.</p>
+            </div>
+          </div>
+
+          <div class="proc-quick-links">
+            <a class="proc-qlink" href="./contract/index.html" target="_blank" rel="noopener">📝 전자계약서 바로가기 ↗</a>
+            <a class="proc-qlink" href="https://geo.104-207-80-198.sslip.io/" target="_blank" rel="noopener">🔍 10초 사전정밀진단기 ↗</a>
+            <a class="proc-qlink" href="https://growth.104-207-80-198.sslip.io/monitor/" target="_blank" rel="noopener">📡 실시간 스레드 모니터링 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          let procAuthed = false;
+          const gateEl = document.getElementById('process-gate-locked');
+          const contentEl = document.getElementById('process-content-unlocked');
+          const passEl = document.getElementById('process-pass-input');
+          const unlockBtn = document.getElementById('btn-unlock-process');
+          const lockBtn = document.getElementById('btn-lock-process');
+
+          function updateProcessGate() {
+            if (gateEl) gateEl.style.display = procAuthed ? 'none' : 'block';
+            if (contentEl) contentEl.style.display = procAuthed ? 'block' : 'none';
+            if (lockBtn) lockBtn.style.display = procAuthed ? 'inline-flex' : 'none';
+            if (!procAuthed && passEl) passEl.value = '';
+          }
+
+          if (unlockBtn) {
+            unlockBtn.addEventListener('click', () => {
+              if ((passEl.value || '').trim() === '1121') {
+                procAuthed = true;
+                updateProcessGate();
+              } else {
+                alert('비밀번호가 일치하지 않습니다. 사내 관리자에게 문의하세요.');
+                passEl.value = '';
+                passEl.focus();
+              }
+            });
+          }
+          if (passEl) {
+            passEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && unlockBtn) unlockBtn.click();
+            });
+          }
+          if (lockBtn) {
+            lockBtn.addEventListener('click', () => {
+              procAuthed = false;
+              updateProcessGate();
+            });
+          }
+
+          document.querySelectorAll('.proc-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const role = btn.getAttribute('data-proc-filter');
+              document.querySelectorAll('.proc-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+              document.querySelectorAll('#proc-steps-grid .proc-step').forEach((card) => {
+                if (role === 'all' || card.getAttribute('data-role') === role) {
+                  card.style.display = 'flex';
+                } else {
+                  card.style.display = 'none';
+                }
+              });
+            });
+          });
+
+          updateProcessGate();
         })();
       </script>
     </section>
