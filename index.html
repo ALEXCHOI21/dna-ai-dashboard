@@ -4330,15 +4330,15 @@
           phone: "010-8999-2162",
           email: "qeqe012@naver.com",
           address: "대전 서구 계룡로 595",
-          instaAccount: "@_____h_hye_s",
-          instaUrl: "https://www.instagram.com/_____h_hye_s/",
-          threadsAccount: "@_____h_hye_s",
-          threadsUrl: "https://www.threads.com/@_____h_hye_s",
-          oauthStatus: "Meta 테스터 초대 발송 완료 (고객 수락 대기)",
+          instaAccount: "@dentalqueen_81",
+          instaUrl: "https://www.instagram.com/dentalqueen_81/",
+          threadsAccount: "@dentalqueen_81",
+          threadsUrl: "https://www.threads.com/@dentalqueen_81",
+          oauthStatus: "자동발행 가동 중 (실시간 연동)",
           postedCount: 0,
           approvedCount: 0,
           draftCount: 0,
-          activeScheduler: false,
+          activeScheduler: true,
           monthlyFee: "190,000원",
           feeNumber: 190000,
           setupFee: 100000,
@@ -4446,7 +4446,7 @@
         } catch (e) { savedList = []; }
 
         // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건 1회성 정리
-        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG', '필라'];
+        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG', '필라', '테스터'];
         const cleanedSaved = savedList.filter(c => {
           if (!c || !c.customerName) return false;
           const name = c.customerName.trim();
@@ -4511,6 +4511,14 @@
         list.forEach((item, idx) => { item.no = idx + 1; });
         return list;
       }
+      function saveClientsList(list) {
+        try {
+          localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.warn('CRM 저장 실패:', e);
+        }
+      }
+
       // 전사 대시보드 온보딩 스튜디오 연동을 위해 CRM 고객사 목록 전역 노출
       window.getDnaCrmClients = getClientsList;
 
@@ -5042,7 +5050,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
 
           const officialNames = new Set(officialClients.map(c => c.customerName));
           const savedMap = new Map(savedList.map(c => [c.customerName, c]));
-          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh', '필라'];
+          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh', '필라', '테스터'];
           let addedOrUpdated = 0;
 
           data.contracts.forEach(item => {
