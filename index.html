@@ -2013,12 +2013,12 @@
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
         <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
-          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (7개사 등록 · 4개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘·바른길치과 대기/온보딩</small></span>
+          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (6개사 등록 · 4개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘 대기/온보딩</small></span>
           <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
         <script>
         (function(){
-          var EXCLUDED = ['한영컴퍼니','플랫폼 검증 전용 업체','DANI AI','Meta Reviewer Demo'];
+          var EXCLUDED = ['한영컴퍼니','플랫폼 검증 전용 업체','DANI AI','Meta Reviewer Demo','바른길치과'];
           var SHORT = {'디에르치과':'디에르','양식당':'양식당','용인대현대태권도':'용인대','알프스투어&골프':'알프스','(주)에버투어':'에버투어','대전하수구막힘':'대전하수구막힘'};
           function badgeMeta(c){
             if(c.active) return { text:'운영 중', bg:'#dcfce7', fg:'#166534' };
@@ -4318,43 +4318,6 @@
           platformUrl: "https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/",
           accessCode: "",
           memo: "12/03 전자계약 체결 · 12/06 입금 완료 (429,000원 VAT포함 · 사업자번호 109-24-36591). 으랏차차토탈클린(뚫어박) · Threads/IG @care_clean8730. 01 상품(월 29만, 셋팅비 10만 별도). 전용 포털 /daejeon-hasugumakhim/ 발급 완료."
-        },
-        {
-          no: 7,
-          customerName: "바른길치과",
-          industry: "치과의원",
-          representative: "윤혜선",
-          businessNumber: "314-86-60314",
-          taxType: "세금계산서",
-          taxNote: "전자계약서 실측 확인 (2026-12-07 체결)",
-          phone: "010-8999-2162",
-          email: "qeqe012@naver.com",
-          address: "대전 서구 계룡로 595",
-          instaAccount: "@dentalqueen_81",
-          instaUrl: "https://www.instagram.com/dentalqueen_81/",
-          threadsAccount: "@dentalqueen_81",
-          threadsUrl: "https://www.threads.com/@dentalqueen_81",
-          oauthStatus: "자동발행 가동 중 (실시간 연동)",
-          postedCount: 0,
-          approvedCount: 0,
-          draftCount: 0,
-          activeScheduler: true,
-          monthlyFee: "190,000원",
-          feeNumber: 190000,
-          setupFee: 100000,
-          planType: "[02] 스레드 + 인스타 SNS 자동 홍보 (월 19만)",
-          isDiscounted: false,
-          commitmentMonths: 0,
-          startDate: "2026-12-07",
-          paymentCycle: "월 정기구독 (의무 약정 없음)",
-          paymentDay: "매월 7일",
-          alertDay: "매월 4일 (D-3 알림)",
-          paymentMethod: "계좌이체",
-          paymentStatus: "입금완료 (12/08 확인 · 319,000원)",
-          updatedAt: "2026-12-08",
-          platformUrl: "",
-          accessCode: "",
-          memo: "12/07 12:47 전자계약 체결 · 12/08 입금 완료 (공급가 290,000원 / VAT 29,000원 / 합계 319,000원 · 사업자번호 314-86-60314). [02] SNS 자동 홍보(월 19만 + 최초 셋팅비 10만). 스레드 @dentalqueen_81 OAuth 실연동 완료."
         }
       ];
 
@@ -4436,9 +4399,9 @@
 
       // 데이터 로드 & 전자계약 자동 머지 (테스트 계약 건 제외 및 대장 관리)
       function getClientsList() {
-        if (!localStorage.getItem('dna_crm_cleaned_20261208_v4')) {
+        if (!localStorage.getItem('dna_crm_cleaned_20261209_v5')) {
           localStorage.removeItem(CRM_STORAGE_KEY);
-          localStorage.setItem('dna_crm_cleaned_20261208_v4', '1');
+          localStorage.setItem('dna_crm_cleaned_20261209_v5', '1');
         }
         let savedList = [];
         try {
@@ -4446,7 +4409,7 @@
         } catch (e) { savedList = []; }
 
         // 로컬 저장소 내 '테스트'/'test' 및 기존 임시 테스트 건 1회성 정리
-        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG', '필라', '테스터'];
+        const testNames = ['용인대', '주식회사홍길동', '(주)알파비전', '투어', '대도집', '두두', 'gh', '주식회사용인대', '(주)제주오션팰리스호텔', '제주 호텔', '제주오션', 'HANYOUNG', '필라', '테스터', '바른길치과'];
         const cleanedSaved = savedList.filter(c => {
           if (!c || !c.customerName) return false;
           const name = c.customerName.trim();
@@ -4845,9 +4808,9 @@
               ${isCash ? '<span style="font-size:10.5px;color:#d97706;font-weight:700;display:block;margin-top:2px;">(현금 결제)</span>' : ''}
             </td>
             <td>${escapeHtml(c.updatedAt || cycle.start)}</td>
-            <td>${(() => { const pUrl = c.platformUrl || ({ '바른길치과': 'https://growth.104-207-80-198.sslip.io/bareungil/', '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
+            <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
             <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.memo || '')}">${escapeHtml(c.memo || '-')}</td>
-            <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['바른길', 'https://drive.google.com/file/d/1VJUL3IfcztlkgBxTkycn6hjwd1Yobq_C/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
+            <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
           `;
           tableBody.appendChild(tr);
         });
@@ -5050,7 +5013,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
 
           const officialNames = new Set(officialClients.map(c => c.customerName));
           const savedMap = new Map(savedList.map(c => [c.customerName, c]));
-          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh', '필라', '테스터'];
+          const testKeywords = ['홍길동', '알파비전', '투어', '대도집', '두두', 'gh', '필라', '테스터', '바른길'];
           let addedOrUpdated = 0;
 
           data.contracts.forEach(item => {
@@ -5116,8 +5079,7 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         '대전 용인대 현대태권도': '용인대현대태권도',
         '알프스투어&골프(꿈같은 여행)': '알프스투어&골프',
         '에버투어': '(주)에버투어',
-        '대전하수구막힘': '대전하수구막힘',
-        '바른길치과': '바른길치과'
+        '대전하수구막힘': '대전하수구막힘'
       };
 
       function formatKstShort(iso) {
