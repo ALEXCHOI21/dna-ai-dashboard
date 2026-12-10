@@ -2059,6 +2059,18 @@
                 badge.style.color = bm.fg;
               });
               if(hubList){
+                var KNOWN_PORTAL_MAP = {
+                  '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/',
+                  '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/',
+                  '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/',
+                  '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/',
+                  '에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/',
+                  '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/',
+                  '소망투어': 'https://growth.104-207-80-198.sslip.io/somang/',
+                  '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/',
+                  '룰루데이지 카페': 'https://growth.104-207-80-198.sslip.io/luludaisy/'
+                };
+                var isValidClientPortal = function(u){ return typeof u === 'string' && /^https?:\/\//.test(u) && !/\/monitor\/?($|\?)/.test(u); };
                 matched.forEach(function(c){
                   if(existingNames[c.name]) return;
                   var bm = badgeMeta(c);
@@ -2066,25 +2078,36 @@
                   a.className = 'vip-hub-card';
                   a.setAttribute('data-client-name', c.name);
                   a.setAttribute('data-name', c.name + ' VIP 전용관 ' + (c.threads_name || '신규 온보딩'));
-                  var portalHref = 'https://growth.104-207-80-198.sslip.io/monitor/';
-                  var ctaLabel = '모니터링/전용관 확인 ↗';
-                  try {
-                    var crmRaw = localStorage.getItem('dna_ai_clients_v1');
-                    if (crmRaw) {
-                      var crmArr = JSON.parse(crmRaw);
-                      var found = Array.isArray(crmArr) && crmArr.find(function(x){ return x && (x.customerName === c.name || (x.customerName && x.customerName.replace(/^\(주\)|^㈜/g,'') === c.name.replace(/^\(주\)|^㈜/g,''))); });
-                      if (found && found.platformUrl && /^https?:\/\//.test(found.platformUrl)) {
-                        portalHref = found.platformUrl;
-                        ctaLabel = '전용관 열기 ↗';
+                  var cleanName = String(c.name || '').replace(/^\(주\)|^㈜/g, '').trim();
+                  var portalHref = '';
+                  if (isValidClientPortal(c.portal_url)) {
+                    portalHref = c.portal_url;
+                  } else if (KNOWN_PORTAL_MAP[c.name] || KNOWN_PORTAL_MAP[cleanName]) {
+                    portalHref = KNOWN_PORTAL_MAP[c.name] || KNOWN_PORTAL_MAP[cleanName];
+                  } else {
+                    try {
+                      var crmRaw = localStorage.getItem('dna_ai_clients_v1');
+                      if (crmRaw) {
+                        var crmArr = JSON.parse(crmRaw);
+                        var found = Array.isArray(crmArr) && crmArr.find(function(x){ return x && (x.customerName === c.name || (x.customerName && x.customerName.replace(/^\(주\)|^㈜/g,'').trim() === cleanName)); });
+                        if (found && isValidClientPortal(found.platformUrl)) {
+                          portalHref = found.platformUrl;
+                        }
                       }
-                    }
-                  } catch(_e){}
-                  a.href = portalHref;
-                  a.target = '_blank';
-                  a.rel = 'noopener noreferrer';
+                    } catch(_e){}
+                  }
+                  var ctaLabel = portalHref ? '전용관 열기 ↗' : '전용관 URL 세팅 대기';
+                  if (portalHref) {
+                    a.href = portalHref;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                  } else {
+                    a.href = 'javascript:void(0)';
+                    a.addEventListener('click', function(ev){ ev.preventDefault(); alert(c.name + ' 고객사의 전용 포털 URL이 아직 등록되지 않았습니다.'); });
+                  }
                   a.style.cssText = 'display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #93c5fd;border-radius:10px;text-decoration:none;background:#f8fbff;transition:all 0.15s;';
                   var sub = (c.threads_name ? '@' + c.threads_name + ' · ' : '스레드 연동 대기 · ') + '실시간 자동 등록 신규 고객사';
-                  a.innerHTML = '<div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><strong style="font-size:14.5px;color:#0f172a;">' + escHtml(c.name) + ' VIP 전용관</strong><span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:' + bm.bg + ';color:' + bm.fg + ';font-weight:700;">' + bm.text + '</span></div><p style="margin:0;font-size:12px;color:#475569;">' + escHtml(sub) + '</p></div><span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">' + ctaLabel + '</span>';
+                  a.innerHTML = '<div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><strong style="font-size:14.5px;color:#0f172a;">' + escHtml(c.name) + ' VIP 전용관</strong><span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:' + bm.bg + ';color:' + bm.fg + ';font-weight:700;">' + bm.text + '</span></div><p style="margin:0;font-size:12px;color:#475569;">' + escHtml(sub) + '</p></div><span style="margin-top:10px;font-size:12px;color:' + (portalHref ? '#2563eb' : '#94a3b8') + ';font-weight:700;">' + ctaLabel + '</span>';
                   hubList.appendChild(a);
                 });
               }

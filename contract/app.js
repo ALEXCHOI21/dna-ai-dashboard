@@ -1442,7 +1442,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     const email = (fd.get('email') || '').trim();
     const bizNumber = (fd.get('businessNumber') || '').trim() || '개인 고객 (해당없음)';
     const address = (fd.get('businessAddress') || '').trim() || '-';
-    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice } = calculatePricing();
+    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice, geoSiteSetup } = calculatePricing();
     const products = checked.map(c => c.dataset.label).join(' + ');
     const hash = document.querySelector('#cryptoHash')?.textContent || '';
     const now = new Date();
@@ -1459,16 +1459,12 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       return;
     }
 
-    // [철통 방어 2] 이미 동일한 계약 무결성 해시 또는 동일 고객사·일자(localStorage)로 업로드되었으면 2중 중복 파일 생성 원천 차단!
-    const uploadDateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(now);
-    const localUploadGuardKey = `dna_contract_uploaded_${customerName.trim()}_${uploadDateKey}`;
-    const prevUploadTs = Number(localStorage.getItem(localUploadGuardKey) || 0);
-    if (isGoogleDriveUploading || (lastUploadedContractHash && lastUploadedContractHash === hash) || (prevUploadTs && Date.now() - prevUploadTs < 86400000)) {
-      console.log('[중복 방어] 이미 Google 드라이브에 동일 계약(' + localUploadGuardKey + ') 완결본이 보관되어 있어 중복 전송을 차단합니다. (Trigger:', triggerSource, ')');
-      return;
+    // [철통 방어 2] 동일 세션 내 중복 클릭(동일 해시)만 차단 (실패 시 재시도 가능하도록 localStorage 선차단 제거)
+    if (isGoogleDriveUploading || (lastUploadedContractHash && lastUploadedContractHash === hash)) {
+      console.log('[중복 방어] 이미 현재 세션에서 Google 드라이브 업로드가 진행 중이거나 완료되었습니다. (Trigger:', triggerSource, ')');
+      return true;
     }
     isGoogleDriveUploading = true;
-    try { localStorage.setItem(localUploadGuardKey, String(Date.now())); } catch (e) {}
 
     const hasThreads = checked.some(p => p.value === 'threads');
     const hasConsulting = checked.some(p => p.value === 'consulting');
@@ -1518,6 +1514,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       consultingPrice,
       contractSaasPrice,
       geoSitePrice,
+      geoSiteSetup,
       now
     });
 
@@ -1538,20 +1535,41 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       trigger: triggerSource
     };
 
-    // Google Apps Script는 text/plain 전송 시 브라우저 CORS 차단(OPTIONS) 없이 100% 무결점 수신됨
-    fetch(GAS_WEBAPP_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    }).then(() => {
-      lastUploadedContractHash = hash;
-      isGoogleDriveUploading = false;
-      showToast(`Google 드라이브에 [${customerName}] 공식 3페이지 계약서가 단일 완결본으로 안전하게 저장되었습니다!`);
-    }).catch(err => {
-      isGoogleDriveUploading = false;
+    // Google Apps Script text/plain 전송 + 응답 완료까지 await (모바일 window.print() 중단 원천 방지)
+    let uploadedOk = false;
+    try {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+      const res = await fetch(GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow',
+        keepalive: true,
+        signal: controller ? controller.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        try {
+          const json = await res.json();
+          uploadedOk = !json || json.status === 'success';
+          if (!uploadedOk) console.warn('Google Drive Upload Server Error:', json);
+        } catch (_parseErr) {
+          uploadedOk = true;
+        }
+      }
+    } catch (err) {
       console.warn('Google Drive Sync Notice:', err);
-    });
+    } finally {
+      isGoogleDriveUploading = false;
+    }
+
+    if (uploadedOk) {
+      lastUploadedContractHash = hash;
+      showToast(`Google 드라이브에 [${customerName}] 공식 3페이지 계약서가 안전하게 저장되었습니다!`);
+    } else {
+      showToast(`Google 드라이브 자동 저장 응답이 지연되었습니다. 인쇄창에서 PDF 저장 후 다시 시도해 주세요.`);
+    }
 
     // CRM 대장 로컬스토리지 누적 업데이트
     try {
@@ -1615,22 +1633,23 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
 // 10. 공식 계약서·거래명세표·약관동의서 3페이지 합본 PDF 저장 (인쇄)
 const completeBtn = document.querySelector('#completeContract');
 if (completeBtn) {
-  completeBtn.addEventListener('click', () => {
+  completeBtn.addEventListener('click', async () => {
     clearErrors();
     const finalConfirm = document.querySelector('#finalConfirm');
     if (!finalConfirm.checked) {
       fail(finalConfirm.parentElement, '계약서, 거래명세표 및 약관동의서 내역에 대한 최종 확인 체크가 필요합니다.');
       return;
     }
-    // 구글 드라이브 동기화 트리거
-    uploadContractToGoogleDrive('pdf_save');
-
     const msg = document.querySelector('#completeMessage');
+    msg.textContent = 'Google 드라이브에 공식 3페이지 계약서를 저장하는 중입니다... 잠시만 기다려 주세요.';
+    // 구글 드라이브 업로드 완료 후 인쇄창 호출 (모바일 요청 중단 방지)
+    await uploadContractToGoogleDrive('pdf_save');
+
     msg.textContent = '계약서(1P), 거래명세표(2P), 약관 및 개인정보동의서(3P) 공식 3페이지 세트 출력이 준비되었습니다. 인쇄창에서 "PDF로 저장"을 선택해 주세요.';
     document.title = contractFileTitle();
     setTimeout(() => {
       window.print();
-    }, 400);
+    }, 250);
   });
 }
 
@@ -1704,7 +1723,7 @@ DNA AI SUITE / 투어티플레이스 드림
 
 const btnSendGmail = document.querySelector('#btnSendGmail');
 if (btnSendGmail) {
-  btnSendGmail.addEventListener('click', () => {
+  btnSendGmail.addEventListener('click', async () => {
     clearErrors();
     const finalConfirm = document.querySelector('#finalConfirm');
     if (!finalConfirm.checked) {
@@ -1721,14 +1740,17 @@ if (btnSendGmail) {
       navigator.clipboard.writeText(fullBody).catch(() => {});
     }
 
-    // 1) Google Apps Script 웹앱으로 구글 드라이브에 안전하게 자동 업로드
-    uploadContractToGoogleDrive('gmail_send');
+    const msg = document.querySelector('#completeMessage');
+    msg.textContent = 'Google 드라이브에 계약서 PDF를 저장하는 중입니다... 잠시만 기다려 주세요.';
 
-    // 2) 파일명 설정 및 PDF 저장 대화상자 선제적 호출
+    // 1) Google Apps Script 웹앱 업로드 완료까지 await (모바일 중단 방지)
+    await uploadContractToGoogleDrive('gmail_send');
+
+    // 2) 파일명 설정 및 PDF 저장 대화상자 호출
     document.title = contractFileTitle();
     setTimeout(() => {
       window.print();
-    }, 300);
+    }, 250);
 
     // 3) 모달 파일명 표시 및 모달 노출
     if (modalFileName) modalFileName.textContent = fileName;
@@ -1737,9 +1759,8 @@ if (btnSendGmail) {
     // 4) Gmail 웹 작성창 오픈 (400 에러 없이 즉시 정상 오픈)
     setTimeout(() => {
       window.open(gmailUrl, '_blank');
-    }, 600);
+    }, 500);
 
-    const msg = document.querySelector('#completeMessage');
     msg.innerHTML = `Gmail 작성 창이 열렸습니다. 하단의 <strong>Google 드라이브 아이콘(▲)</strong>을 눌러 첨부해 주세요!`;
     showToast('Gmail 작성 창이 열렸습니다.');
   });
