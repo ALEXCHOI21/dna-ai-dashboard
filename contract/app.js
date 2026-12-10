@@ -1442,7 +1442,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     const email = (fd.get('email') || '').trim();
     const bizNumber = (fd.get('businessNumber') || '').trim() || '개인 고객 (해당없음)';
     const address = (fd.get('businessAddress') || '').trim() || '-';
-    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice } = calculatePricing();
+    const { subtotal, vat, total, checked, threadsPrice, threadsSetup, consultingPrice, contractSaasPrice, geoSitePrice, geoSiteSetup } = calculatePricing();
     const products = checked.map(c => c.dataset.label).join(' + ');
     const hash = document.querySelector('#cryptoHash')?.textContent || '';
     const now = new Date();
@@ -1468,7 +1468,6 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       return;
     }
     isGoogleDriveUploading = true;
-    try { localStorage.setItem(localUploadGuardKey, String(Date.now())); } catch (e) {}
 
     const hasThreads = checked.some(p => p.value === 'threads');
     const hasConsulting = checked.some(p => p.value === 'consulting');
@@ -1518,6 +1517,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
       consultingPrice,
       contractSaasPrice,
       geoSitePrice,
+      geoSiteSetup,
       now
     });
 
@@ -1547,6 +1547,7 @@ async function uploadContractToGoogleDrive(triggerSource = 'auto') {
     }).then(() => {
       lastUploadedContractHash = hash;
       isGoogleDriveUploading = false;
+      try { localStorage.setItem(localUploadGuardKey, String(Date.now())); } catch (e) {}
       showToast(`Google 드라이브에 [${customerName}] 공식 3페이지 계약서가 단일 완결본으로 안전하게 저장되었습니다!`);
     }).catch(err => {
       isGoogleDriveUploading = false;
