@@ -4372,23 +4372,23 @@
           repName: "이현정",
           phone: "010-6485-9736",
           category: "카페 (대전 서구 월평동)",
-          status: "온보딩 진행 중 (입금·OAuth 대기)",
-          monthlyFee: "190,000원",
-          feeNumber: 190000,
+          status: "셋팅 완료 (스레드 자동화 환불)",
+          monthlyFee: "0원 (스레드 환불)",
+          feeNumber: 0,
           setupFee: 100000,
-          planType: "[02] 스레드 + 인스타 SNS 자동 홍보 (월 19만)",
+          planType: "네이버 스마트플레이스 + 구글 비즈니스 셋팅 (일회성)",
           isDiscounted: false,
           commitmentMonths: 0,
           startDate: "2026-12-10",
-          paymentCycle: "월 정기구독 (의무 약정 없음)",
-          paymentDay: "매월 10일",
-          alertDay: "매월 7일 (D-3 알림)",
-          paymentMethod: "계좌이체",
-          paymentStatus: "입금대기 (319,000원 VAT포함 · 48시간 기한)",
-          updatedAt: "2026-12-10",
-          platformUrl: "https://growth.104-207-80-198.sslip.io/luludaisy/",
+          paymentCycle: "일회성 셋팅비 (정기구독 없음)",
+          paymentDay: "-",
+          alertDay: "-",
+          paymentMethod: "현금",
+          paymentStatus: "입금완료 (셋팅비 100,000원 · 현금)",
+          updatedAt: "2026-12-11",
+          platformUrl: "",
           accessCode: "",
-          memo: "12/10 전자계약 체결 (16:21:13 KST · 사업자번호 339-01-04158 · kirini27@naver.com · 대전 서구 월평동 30-1번지 1층). [02] SNS 자동 홍보 월 19만+셋팅 10만 (총 319,000원). Supabase 등록·전용 포털 /luludaisy/ 발급 완료."
+          memo: "12/11 스레드 자동화 환불 처리. 네이버 스마트플레이스 + 구글 비즈니스 프로필(GBP) 셋팅만 진행 완료 (셋팅비 100,000원 현금 수령 · 사업자번호 339-01-04158)."
         }
       ];
 
@@ -4879,7 +4879,7 @@
               ${isCash ? '<span style="font-size:10.5px;color:#d97706;font-weight:700;display:block;margin-top:2px;">(현금 결제)</span>' : ''}
             </td>
             <td>${escapeHtml(c.updatedAt || cycle.start)}</td>
-            <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/', '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/', '룰루데이지 카페': 'https://growth.104-207-80-198.sslip.io/luludaisy/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
+            <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/', '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
             <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.memo || '')}">${escapeHtml(c.memo || '-')}</td>
             <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
           `;
@@ -7046,13 +7046,13 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-client-name="룰루데이지 카페" data-name="룰루데이지 카페 월평동 카페 이현정 VIP 전용관 대전 서구" href="https://growth.104-207-80-198.sslip.io/luludaisy/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="소망투어" data-name="소망투어 VIP 전용관 대전전세버스 대전버스대절 리무진" href="https://growth.104-207-80-198.sslip.io/somangtueo/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <strong style="font-size:14.5px;color:#0f172a;">룰루데이지 카페 VIP 전용관</strong>
+              <strong style="font-size:14.5px;color:#0f172a;">소망투어 VIP 전용관</strong>
               <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
             </div>
-            <p style="margin:0;font-size:12px;color:#64748b;">대전 서구 월평동 카페 · 이현정 대표 · [02] SNS 자동 홍보 · OAuth 대기</p>
+            <p style="margin:0;font-size:12px;color:#64748b;">대전·충청 전세버스·리무진 · OAuth 연동 대기</p>
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
