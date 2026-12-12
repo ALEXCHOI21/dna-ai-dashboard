@@ -2013,7 +2013,7 @@
           <span class="launch">가동 중 (200) · 밝은 테마 반영 대기 · 열기 ↗</span>
         </a>
         <a class="service-link" href="#vip-hub" id="btn-open-vip-hub" style="border-color:#fde68a;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);">
-          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (6개사 등록 · 4개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·알프스·에버투어 운영 · 용인대·대전하수구막힘 대기/온보딩</small></span>
+          <span><strong id="vip-hub-title" style="color:#b45309;">👑 고객사 VIP 전용관 허브 (8개사 등록 · 6개사 운영)</strong><br><small id="vip-hub-desc" style="color:#92400e;">디에르·양식당·용인대·알프스·에버투어·대전하수구막힘 운영 · 고래밥·소망투어 대기/점검</small></span>
           <span class="launch" style="color:#d97706;font-weight:800;">전용관 허브 열기 ↗</span>
         </a>
         <script>
@@ -4879,7 +4879,7 @@
               ${isCash ? '<span style="font-size:10.5px;color:#d97706;font-weight:700;display:block;margin-top:2px;">(현금 결제)</span>' : ''}
             </td>
             <td>${escapeHtml(c.updatedAt || cycle.start)}</td>
-            <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/', '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
+            <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/', '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/', '소망투어': 'https://growth.104-207-80-198.sslip.io/somang/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
             <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.memo || '')}">${escapeHtml(c.memo || '-')}</td>
             <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
           `;
@@ -7046,17 +7046,7 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
           </div>
           <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
         </a>
-        <a class="vip-hub-card" data-client-name="소망투어" data-name="소망투어 VIP 전용관 대전전세버스 대전버스대절 리무진" href="https://growth.104-207-80-198.sslip.io/somangtueo/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <strong style="font-size:14.5px;color:#0f172a;">소망투어 VIP 전용관</strong>
-              <span class="vip-status-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700;">온보딩</span>
-            </div>
-            <p style="margin:0;font-size:12px;color:#64748b;">대전·충청 전세버스·리무진 · OAuth 연동 대기</p>
-          </div>
-          <span style="margin-top:10px;font-size:12px;color:#2563eb;font-weight:700;">전용관 열기 ↗</span>
-        </a>
-        <a class="vip-hub-card" data-client-name="소망투어" data-name="소망투어 VIP 전용관 대전전세버스 대전버스대절 리무진" href="https://growth.104-207-80-198.sslip.io/somangtueo/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
+        <a class="vip-hub-card" data-client-name="소망투어" data-name="소망투어 VIP 전용관 대전전세버스 대전버스대절 리무진" href="https://growth.104-207-80-198.sslip.io/somang/" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;background:#fff;transition:all 0.15s;">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <strong style="font-size:14.5px;color:#0f172a;">소망투어 VIP 전용관</strong>
