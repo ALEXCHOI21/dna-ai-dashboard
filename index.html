@@ -664,10 +664,10 @@
     }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Service Launchpad (3x2 balanced grid) */
+    /* Service Launchpad (2-column balanced grid) */
     .service-launchpad {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -1888,14 +1888,14 @@
 
         <!-- DANI 전속 AI 비서 컨시어지 케어 위젯 -->
         <div style="display:flex;align-items:center;gap:14px;background:rgba(20,19,18,0.6);border:1px solid rgba(243,112,33,0.4);border-radius:14px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.3);backdrop-filter:blur(8px);max-width:440px;">
-          <img src="contract/dani-mascot.png" alt="전속 AI 비서 DANI" style="width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 10%;border:2px solid #F37021;box-shadow:0 0 12px rgba(243,112,33,0.4);background:#0B1B33;flex-shrink:0;">
+          <img src="./dani-mascot.png" alt="전속 AI 비서 DANI" style="width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 10%;border:2px solid #F37021;box-shadow:0 0 12px rgba(243,112,33,0.4);background:#0B1B33;flex-shrink:0;">
           <div>
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
               <span style="font-size:13px;font-weight:800;color:#FFF;">AI 비서 실장 <strong style="color:#F37021;">DANI</strong></span>
               <span style="font-size:10px;background:rgba(243,112,33,0.25);color:#FFB380;padding:2px 6px;border-radius:4px;font-weight:700;">LIVE CARE</span>
             </div>
             <p style="margin:0;font-size:12px;color:#E8E2D8;line-height:1.45;">
-              대표님, DNA AI 전 권역 마케팅 및 전자계약 솔루션이 에르메스 럭셔리 표준에 맞춰 안전하게 가동 중입니다.
+              대표님, DNA AI 전 권역 마케팅 및 고객사 통합 관리 솔루션이 에르메스 럭셔리 표준에 맞춰 안전하게 가동 중입니다.
             </p>
           </div>
         </div>
@@ -2113,10 +2113,6 @@
           <span><strong>DNA Mobility 실서버</strong><br><small>대전↔서울 40석 셔틀 MVP</small></span>
           <span class="launch">가동 중 (200) · 고도화 시나리오 대기 · 열기 ↗</span>
         </a>
-        <a class="service-link security-highlight" href="./contract/index.html" target="_blank" rel="noopener noreferrer">
-          <span><strong>📑 서비스 전자계약 & 거래명세표 (🔒 보안)</strong><br><small>DANI 비서 인터랙티브 계약 · 홈택스 엑셀 · 인가된 관리자 전용</small></span>
-          <span class="launch">보안 게이트웨이 구역 · 입장 ↗</span>
-        </a>
         <a class="service-link security-highlight" href="#crm" id="btn-quick-crm" style="border-color:#93c5fd;background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);">
           <span><strong style="color:#1d4ed8;">🏢 고객사 CRM · 실질 영업이익 대장 (🔒 보안)</strong><br><small style="color:#1e40af;">월 약정 매출 · 실질 영업이익 · 50% 수익 정산 · 실시간 SNS 연동 현황</small></span>
           <span class="launch" style="color:#2563eb;font-weight:800;">보안 구역 · 대장 바로 열기 ↗</span>
@@ -2310,7 +2306,6 @@
             <button type="button" class="crm-btn success" id="btn-export-crm-csv">📥 엑셀(CSV) 다운로드</button>
             <button type="button" class="crm-btn" id="btn-export-hometax-csv" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:700;">🧾 홈택스 일괄 CSV</button>
             <button type="button" class="crm-btn" id="btn-refresh-crm">🔄 실시간 동기화</button>
-            <a href="./contract/index.html" target="_blank" class="crm-btn primary">➕ 신규 전자계약 체결</a>
           </div>
         </div>
 
@@ -2811,7 +2806,6 @@
           </div>
 
           <div class="proc-quick-links">
-            <a class="proc-qlink" href="./contract/index.html" target="_blank" rel="noopener">📝 전자계약서 바로가기 ↗</a>
             <a class="proc-qlink" href="https://geo.104-207-80-198.sslip.io/" target="_blank" rel="noopener">🔍 10초 사전정밀진단기 ↗</a>
             <a class="proc-qlink" href="https://growth.104-207-80-198.sslip.io/monitor/" target="_blank" rel="noopener">📡 실시간 스레드 모니터링 ↗</a>
           </div>
@@ -4566,7 +4560,7 @@
             <td>${escapeHtml(c.updatedAt || cycle.start)}</td>
             <td>${(() => { const pUrl = c.platformUrl || ({ '디에르치과': 'https://growth.104-207-80-198.sslip.io/dier/', '양식당': 'https://growth.104-207-80-198.sslip.io/yangsikdang/', '용인대현대태권도': 'https://growth.104-207-80-198.sslip.io/yongindae-hyundai/', '알프스투어&골프': 'https://growth.104-207-80-198.sslip.io/alps/', '(주)에버투어': 'https://growth.104-207-80-198.sslip.io/ever-tour/', '대전하수구막힘': 'https://growth.104-207-80-198.sslip.io/daejeon-hasugumakhim/', '고래밥': 'https://growth.104-207-80-198.sslip.io/goraebab/', '소망투어': 'https://growth.104-207-80-198.sslip.io/somang/' }[c.customerName] || ''); return pUrl ? `<a href="${pUrl}" target="_blank" style="font-size:11px;font-weight:600;">접속 ↗</a>` : '-'; })()}</td>
             <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(c.memo || '')}">${escapeHtml(c.memo || '-')}</td>
-            <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<a href="./contract/index.html" target="_blank" style="font-weight:600;color:var(--accent);">계약서 작성 ↗</a>`; })()}</td>
+            <td>${(() => { const n = String(c.customerName || ''); const pdfRules = [['용인대', 'https://drive.google.com/file/d/1z27ZVaP74l7GNV_euGRvlgMyEj_KgiXI/view?usp=drivesdk'], ['알프스', 'https://drive.google.com/file/d/1RsLHVJtbBRV20ZgJQ9m2nYvu78846pFj/view?usp=drivesdk'], ['에버투어', 'https://drive.google.com/file/d/1UPu-xiLIjKVgpREsy6oxeHFM7RqsFxrn/view?usp=drivesdk'], ['대전하수구', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk'], ['으랏차차', 'https://drive.google.com/file/d/1AWoeGAsVUY1O4rLsZwDu0kLlv2uywas5/view?usp=drivesdk']]; const hit = pdfRules.find(([k]) => n.includes(k)); const pdfUrl = c.contractPdfUrl || (c.contractUrl && String(c.contractUrl).includes('drive.google.com') ? c.contractUrl : '') || (hit ? hit[1] : ''); return pdfUrl ? `<a href="${pdfUrl}" target="_blank" style="font-weight:700;color:#0f766e;">계약서 PDF ↗</a>` : `<span style="color:var(--ink-muted);font-size:12px;">-</span>`; })()}</td>
           `;
           tableBody.appendChild(tr);
         });
