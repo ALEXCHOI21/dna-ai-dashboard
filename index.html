@@ -1868,9 +1868,49 @@
 </style>
 
   </style>
+  <script>
+    (function () {
+      var SUNSET_MS = Date.parse('2027-01-01T00:00:00+09:00');
+      function renderSunsetPage() {
+        try { window.stop(); } catch (e) {}
+        document.title = '서비스 운영 종료 안내';
+        document.documentElement.innerHTML =
+          '<head>' +
+          '<meta charset="UTF-8">' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+          '<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">' +
+          '<title>서비스 운영 종료 안내</title>' +
+          '<style>html,body{margin:0;height:100%;font-family:"Pretendard Variable","Pretendard","Noto Sans KR",sans-serif;background:#F8F9FA;color:#111215;display:flex;align-items:center;justify-content:center;word-break:keep-all;}' +
+          '.box{max-width:460px;margin:24px;padding:36px 32px;background:#FFFFFF;border:1px solid #E2E5EA;border-radius:10px;text-align:left;}' +
+          '.tag{font-size:12px;letter-spacing:.06em;color:#646873;margin-bottom:12px;font-family:ui-monospace,monospace;}' +
+          'h1{font-size:20px;font-weight:600;margin:0 0 12px;letter-spacing:-.02em;}' +
+          'p{font-size:14px;line-height:1.65;color:#4B505B;margin:0 0 10px;}' +
+          '.meta{margin-top:20px;padding-top:16px;border-top:1px solid #ECEEF2;font-size:12.5px;color:#646873;}</style>' +
+          '</head>' +
+          '<body><main class="box">' +
+          '<div class="tag">NOTICE / SERVICE ENDED</div>' +
+          '<h1>본 대시보드 서비스 운영이 종료되었습니다.</h1>' +
+          '<p>2026년 12월 31일 23:59:59부로 본 주소의 대시보드 및 자동화 서비스 제공이 종료되었습니다.</p>' +
+          '<p>관련 문의는 담당자에게 직접 연락해 주시기 바랍니다.</p>' +
+          '<div class="meta">종료 기준 시각: 2027-01-01 00:00:00 KST</div>' +
+          '</main></body>';
+      }
+      if (Date.now() >= SUNSET_MS) {
+        renderSunsetPage();
+        return;
+      }
+      var remain = SUNSET_MS - Date.now();
+      if (remain > 0 && remain <= 86400000) {
+        setTimeout(renderSunsetPage, remain + 250);
+      }
+    })();
+  </script>
   <script src="./contract/dani-asset.js?v=20261128"></script>
 </head>
 <body>
+  <div id="sunset-notice-bar" style="background:#18181B;color:#F4F4F5;font-size:13px;padding:10px 16px;text-align:center;border-bottom:1px solid #27272A;">
+    <strong style="color:#FBBF24;">운영 종료 사전 안내</strong> — 대시보드 신규 자동화 및 동기화가 중단되었습니다. 기존 데이터 열람은 <strong>2026년 12월 31일 23:59:59</strong>까지 유지되며, 새해 00:00:00부로 본 주소의 서비스가 종료됩니다.
+  </div>
 
   <header class="hero-banner">
     <div class="container">
@@ -4745,9 +4785,16 @@ ${client.customerName}의 Threads SNS 자동 홍보 익월 서비스 유지를 �
         });
       }
 
-      // Google Apps Script (구글 시트) 클라우드 CRM 신규 계약 목록 자동 병합 엔진
+      // Google Apps Script (구글 시트) 클라우드 CRM 신규 계약 목록 자동 병합 엔진 — 2026-12-31 자동화 우선 중단
       const CRM_GAS_URL = 'https://script.google.com/macros/s/AKfycbx4egYxEbr7iWv_dskwzeC40T5XzrQLXfo2j65IEf-en_vong7B0DdTWvdUi_xMT9hZDg/exec';
       async function syncCloudCrmFromGas(silent = true) {
+        // [2026-12-31] 대시보드 자동화 우선 중단 정책에 따라 GAS 신규 계약 자동 병합 비활성화
+        if (!silent) {
+          console.info('대시보드 자동화가 중단되어 클라우드 CRM 신규 동기화를 건너뜁니다.');
+        }
+        return 0;
+      }
+      async function _legacySyncCloudCrmFromGasDisabled(silent = true) {
         try {
           const gasUrl = localStorage.getItem('dna_custom_gas_url') || CRM_GAS_URL;
           const resp = await fetch(`${gasUrl}?action=crm_list`, {
@@ -6585,6 +6632,10 @@ DNA AI 기술팀에서 대표님 매장의 팩트 시트를 바탕으로 고전�
       document.getElementById('ob-phone')?.focus();
       return;
     }
+
+    // [2026-12-31] 대시보드 자동화 우선 중단 정책: 외부 GAS 자동 전송 중단
+    alert('본 대시보드의 신규 온보딩 자동화 전송이 중단되었습니다. (2026-12-31 23:59:59 서비스 종료 예정)');
+    return;
 
     const submitBtn = document.getElementById('btn-submit-onboarding');
     const originalText = submitBtn ? submitBtn.innerHTML : '';
